@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "beforedayone",
+  "version": "${version}",
+  "name": "Before Day One",
+  "description": "Configure a frozen world before starting Survival.",
+  "authors": ["Cillian Berragan"],
+  "license": "MIT",
+  "icon": "assets/beforedayone/icon.png",
+  "contact": {"sources": "https://github.com/cjber/before-day-one", "issues": "https://github.com/cjber/before-day-one/issues"},
+  "environment": "*",
+  "entrypoints": {"client": ["dev.cjber.beforedayone.BeforeDayOneClient"]},
+  "mixins": ["beforedayone.mixins.json"],
+  "depends": {"minecraft": "1.20.1", "fabricloader": ">=0.20.1", "fabric-api": "*", "java": ">=17"},
+  "suggests": {"modmenu": "7.x"}
+}
