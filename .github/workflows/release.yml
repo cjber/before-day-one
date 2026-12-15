@@ -1,0 +1,40 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            25
+      - name: Match release version and extract notes
+        id: release
+        run: |
+          version=$(sed -n 's/^version=//p' gradle.properties)
+          test "$GITHUB_REF_NAME" = "v$version"
+          awk -v heading="## [$version]" '$0 == heading {found=1; next} found && /^## / {exit} found {print}' CHANGELOG.md > release-notes.md
+          test -s release-notes.md
+          echo "jar=build/libs/before-day-one-$version.jar" >> "$GITHUB_OUTPUT"
+      - run: ./gradlew build runGametest
+      - uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: TODO
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          files: ${{ steps.release.outputs.jar }}
+          loaders: fabric
+          game-versions: 1.20.1
+          changelog-file: release-notes.md

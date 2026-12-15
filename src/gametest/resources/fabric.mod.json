@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "beforedayone_tests",
+  "name": "Before Day One GameTests",
+  "version": "1",
+  "entrypoints": {"fabric-gametest": ["dev.cjber.beforedayone.PreparationTests"]}
+}
