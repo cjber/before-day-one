@@ -1,6 +1,16 @@
 # Changelog
 
+All notable changes to this project are documented here, in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) form.
+
 ## [Unreleased]
+
+### Added
+
+- Starting conditions screen to pick when day one begins (Morning, Noon, Sunset or Midnight) and its weather (Clear, Rain or Thunder); the time of day shows in the frozen world and both apply when Survival starts.
+- Starter kits (Traveller, Builder, Farmer and none) with an item preview; the chosen kit items are added to the player's inventory on Start Survival.
+- Rule presets screen with Default rules, Builder rules and Challenging rules; every rule remains editable afterwards.
+- Preparation summary line; start time, weather and starter kit choices are saved with the world and restored when it reloads.
+- Screenshot capture mode and `scripts/capture.sh` to rebuild the gallery from a fixed seed world on Xvfb.
 
 ## [1.0.0]
 
