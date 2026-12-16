@@ -12,3 +12,11 @@ updates:
     cooldown: {default-days: 7}
     groups:
       gradle: {patterns: ['*']}
+    # Dependabot's proxy blocks maven.terraformersmc.com, so lookups fail with
+    # private_source_authentication_failure for these dependencies (issue #4).
+    ignore:
+      - dependency-name: "com.mojang:minecraft"
+      - dependency-name: "net.fabricmc:fabric-loader"
+      - dependency-name: "net.fabricmc.fabric-api:fabric-api"
+      - dependency-name: "com.terraformersmc:modmenu"
+      - dependency-name: "net.fabricmc.fabric-loom-remap"
