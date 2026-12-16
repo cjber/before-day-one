@@ -4,6 +4,8 @@ Before Day One lets you edit world rules and compatible mod settings in a frozen
 
 [![CI](https://github.com/cjber/before-day-one/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/before-day-one/actions/workflows/ci.yml)
 
+**[Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/before-day-one)**
+
 ![Preparation screen at spawn with world rules, mod settings and Start Survival](docs/screenshots/preparation.png)
 
 ## Play
