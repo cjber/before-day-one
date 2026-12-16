@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class MinecraftServerMixin implements Preparation.Session {
   @Unique private volatile Preparation beforedayone$state = new Preparation();
 
+  // Fabric API has no hook for a new integrated world's spawn setup or session load.
   @Inject(method = "setupSpawn", at = @At("RETURN"))
   private static void beforedayone$prepareNewWorld(
       ServerWorld world,
@@ -25,7 +26,9 @@ abstract class MinecraftServerMixin implements Preparation.Session {
     if (world.getServer().isSingleplayer()
         && properties.getGameMode() == GameMode.SURVIVAL
         && !debugWorld) {
-      Preparation.load(world.getPersistentStateManager()).begin();
+      Preparation state = Preparation.load(world.getPersistentStateManager());
+      state.begin();
+      state.applyStartConditions(world);
     }
   }
 
@@ -34,6 +37,9 @@ abstract class MinecraftServerMixin implements Preparation.Session {
     MinecraftServer server = (MinecraftServer) (Object) this;
     if (server.isSingleplayer()) {
       beforedayone$state = Preparation.load(server.getOverworld().getPersistentStateManager());
+      if (beforedayone$state.isPreparing()) {
+        beforedayone$state.applyStartConditions(server.getOverworld());
+      }
     }
   }
 
