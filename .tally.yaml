@@ -1,0 +1,11 @@
+sources:
+  - github: cjber/before-day-one
+keys:
+  - id: curseforge-token
+    service: curseforge
+    group: before-day-one
+    owner: cjber
+    locations:
+      - github: CURSEFORGE_TOKEN
+    expires: unknown
+    limit: unknown
