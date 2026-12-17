@@ -41,6 +41,17 @@ final class RulePresetTest {
   }
 
   @Test
+  void presetsOnlyReferenceKnownRules() {
+    for (RulePreset preset : RulePreset.values()) {
+      for (WorldRule rule : preset.changes().keySet()) {
+        assertTrue(rule != null, "Preset has a null rule: " + preset);
+        assertEquals("beforedayone.preset." + preset.id(), preset.translationKey());
+        assertEquals(preset.translationKey() + ".desc", preset.descriptionKey());
+      }
+    }
+  }
+
+  @Test
   void challengingPresetTurnsRegenerationOffAndHazardsOn() {
     var changes = RulePreset.CHALLENGING.changes();
     assertEquals(Boolean.FALSE, changes.get(WorldRule.KEEP_INVENTORY));

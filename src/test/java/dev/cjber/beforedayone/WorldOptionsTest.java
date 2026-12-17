@@ -2,6 +2,7 @@ package dev.cjber.beforedayone;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
@@ -70,5 +71,32 @@ final class WorldOptionsTest {
     }
     assertEquals(StarterKit.NONE, StarterKit.fromStored(""));
     assertEquals(StarterKit.NONE, StarterKit.fromStored("unknown"));
+  }
+
+  @Test
+  void starterKitsCycleThroughEveryOption() {
+    StarterKit kit = StarterKit.values()[0];
+    for (int i = 0; i < StarterKit.values().length; i++) {
+      kit = kit.next();
+    }
+    assertEquals(StarterKit.values()[0], kit, "next() must cycle through every starter kit");
+  }
+
+  @Test
+  void starterKitItemSpecsRejectInvalidValues() {
+    for (String id : new String[] {"", "stone", "Stone:Stone", "minecraft:", ":torch"}) {
+      assertThrows(
+          IllegalArgumentException.class,
+          () -> new StarterKit.ItemSpec(id, 1),
+          "Expected item id to be rejected: " + id);
+    }
+    for (int count : new int[] {0, -1, 65}) {
+      assertThrows(
+          IllegalArgumentException.class,
+          () -> new StarterKit.ItemSpec("minecraft:torch", count),
+          "Expected count to be rejected: " + count);
+    }
+    assertEquals(
+        "minecraft:oak_planks", new StarterKit.ItemSpec("minecraft:oak_planks", 64).itemId());
   }
 }

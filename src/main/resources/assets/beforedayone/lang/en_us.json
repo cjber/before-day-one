@@ -35,5 +35,13 @@
   "beforedayone.preset.builder": "Builder rules",
   "beforedayone.preset.builder.desc": "Keep inventory on. Mob griefing, fire spread and raids off.",
   "beforedayone.preset.challenging": "Challenging rules",
-  "beforedayone.preset.challenging.desc": "Keep inventory and natural regeneration off. Raids and mob griefing on."
+  "beforedayone.preset.challenging.desc": "Keep inventory and natural regeneration off. Raids and mob griefing on.",
+  "beforedayone.config.title": "Before Day One settings",
+  "beforedayone.config.hint": "Defaults for new Survival worlds. Each world can still change them.",
+  "beforedayone.config.prepare": "Prepare new worlds: %s",
+  "beforedayone.config.on": "On",
+  "beforedayone.config.off": "Off",
+  "beforedayone.config.time": "Default start time: %s",
+  "beforedayone.config.weather": "Default weather: %s",
+  "beforedayone.config.kit": "Default starter kit: %s"
 }

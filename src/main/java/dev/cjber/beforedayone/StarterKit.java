@@ -51,6 +51,11 @@ public enum StarterKit {
     return translationKey() + ".desc";
   }
 
+  public StarterKit next() {
+    StarterKit[] values = values();
+    return values[(ordinal() + 1) % values.length];
+  }
+
   public static StarterKit fromStored(String value) {
     for (StarterKit kit : values()) {
       if (kit.id.equals(value)) {

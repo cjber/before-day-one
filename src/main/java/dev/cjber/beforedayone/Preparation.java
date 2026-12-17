@@ -62,6 +62,13 @@ public final class Preparation extends PersistentState {
     markDirty();
   }
 
+  public void begin(StartTime time, StartWeather weather, StarterKit kit) {
+    startTime = time;
+    this.weather = weather;
+    this.kit = kit;
+    begin();
+  }
+
   public void setStartTime(MinecraftServer server, StartTime value) {
     startTime = value;
     markDirty();

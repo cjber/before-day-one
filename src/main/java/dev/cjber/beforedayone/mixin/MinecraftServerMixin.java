@@ -1,6 +1,10 @@
 package dev.cjber.beforedayone.mixin;
 
+import dev.cjber.beforedayone.ModConfig;
+import dev.cjber.beforedayone.ModConfigFile;
 import dev.cjber.beforedayone.Preparation;
+import java.nio.file.Path;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.GameMode;
@@ -26,8 +30,13 @@ abstract class MinecraftServerMixin implements Preparation.Session {
     if (world.getServer().isSingleplayer()
         && properties.getGameMode() == GameMode.SURVIVAL
         && !debugWorld) {
+      Path configPath = FabricLoader.getInstance().getConfigDir().resolve(ModConfigFile.FILE_NAME);
+      ModConfig config = ModConfigFile.load(configPath);
+      if (!config.prepareNewWorlds()) {
+        return;
+      }
       Preparation state = Preparation.load(world.getPersistentStateManager());
-      state.begin();
+      state.begin(config.startTime(), config.weather(), config.starterKit());
       state.applyStartConditions(world);
     }
   }

@@ -35,7 +35,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-setsid env BEFORE_DAYONE_CAPTURE=1 LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null \
+setsid env BEFORE_DAYONE_CAPTURE=1 LIBGL_ALWAYS_SOFTWARE=1 SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null \
   timeout --signal=TERM --kill-after=15s 900s \
   xvfb-run -a -s "-screen 0 1600x900x24" nice ./gradlew --no-daemon runCaptureClient --console=plain \
   > run/capture.log 2>&1 &

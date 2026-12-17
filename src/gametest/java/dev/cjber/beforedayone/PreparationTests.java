@@ -117,6 +117,35 @@ public final class PreparationTests implements FabricGameTest {
     context.complete();
   }
 
+  @GameTest(templateName = EMPTY_STRUCTURE, batchId = "defaults")
+  public void configDefaultsSeedANewSession(TestContext context) {
+    var world = context.getWorld();
+    var server = world.getServer();
+    var state = Preparation.of(server);
+    var properties = world.getLevelProperties();
+    long originalTime = world.getTimeOfDay();
+    boolean originalRaining = properties.isRaining();
+    boolean originalThundering = properties.isThundering();
+    ModConfig config = new ModConfig(true, StartTime.SUNSET, StartWeather.RAIN, StarterKit.FARMER);
+    state.begin(config.startTime(), config.weather(), config.starterKit());
+    try {
+      context.assertTrue(state.isPreparing(), "Configured new world must start preparing");
+      context.assertTrue(state.startTime() == StartTime.SUNSET, "Configured start time was lost");
+      context.assertTrue(state.weather() == StartWeather.RAIN, "Configured weather was lost");
+      context.assertTrue(state.kit() == StarterKit.FARMER, "Configured starter kit was lost");
+      state.applyStartConditions(world);
+      context.assertTrue(
+          world.getTimeOfDay() == StartTime.SUNSET.ticks(), "Configured time did not apply");
+      context.assertTrue(properties.isRaining(), "Configured rain did not apply");
+      context.assertTrue(!properties.isThundering(), "Configured rain must not thunder");
+    } finally {
+      state.finish(server);
+      world.setTimeOfDay(originalTime);
+      world.setWeather(6000, 0, originalRaining, originalThundering);
+    }
+    context.complete();
+  }
+
   @GameTest(templateName = EMPTY_STRUCTURE, batchId = "kit")
   public void starterKitItemsReachThePlayer(TestContext context) {
     var world = context.getWorld();
