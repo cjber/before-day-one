@@ -17,12 +17,15 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.resource.DataConfiguration;
 import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraft.text.Text;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.GameMode;
 import net.minecraft.world.GameRules;
 import net.minecraft.world.gen.GeneratorOptions;
 import net.minecraft.world.gen.WorldPresets;
 import net.minecraft.world.level.LevelInfo;
+import org.lwjgl.glfw.GLFW;
+import org.lwjgl.glfw.GLFWCursorPosCallback;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -35,13 +38,15 @@ public final class CaptureClient implements ClientModInitializer {
   private static final String WORLD_DIRECTORY = "bd-capture";
   private static final int STEP_TIMEOUT = 2400;
   private static final int EMPTY_HOTBAR_SLOT = 8;
+  private static final int VIEW_DISTANCE = 12;
+  private static final int LOADED_RADIUS = VIEW_DISTANCE - 1;
 
   private static final long SEED = 20261216L;
-  private static final Viewpoint CHERRY_SLOPE = new Viewpoint(672.5, 122, -735.5, 180, 5);
-  private static final Viewpoint CHERRY_RIDGE = new Viewpoint(672.5, 122, -735.5, 0, 5);
-  private static final Viewpoint CHERRY_VALLEY = new Viewpoint(672.5, 122, -735.5, 270, 5);
+  private static final Viewpoint CHERRY_SLOPE = new Viewpoint(672.5, 122, -735.5, 195, 5);
+  private static final Viewpoint CHERRY_RIDGE = new Viewpoint(672.5, 122, -735.5, 330, 5);
+  private static final Viewpoint CHERRY_VALLEY = new Viewpoint(672.5, 122, -735.5, 290, 5);
   private static final Viewpoint FLOWER_LAKE = new Viewpoint(576.5, 84, -527.5, 180, 5);
-  private static final Viewpoint WEST_COAST = new Viewpoint(576.5, 83, -495.5, 70, 0);
+  private static final Viewpoint WEST_COAST = new Viewpoint(576.5, 83, -495.5, 50, 5);
 
   /** Runs once {@code settle} ticks have passed, then every tick until the action returns true. */
   private record Step(String name, int settle, Predicate<MinecraftClient> action) {}
@@ -60,8 +65,13 @@ public final class CaptureClient implements ClientModInitializer {
     then(
         "preparation screen",
         80,
-        client ->
-            findButton(client.currentScreen, Text.translatable("beforedayone.start")) != null);
+        client -> {
+          if (findButton(client.currentScreen, Text.translatable("beforedayone.start")) == null) {
+            return false;
+          }
+          parkCursor(client);
+          return true;
+        });
 
     look(WEST_COAST);
     press("beforedayone.starting");
@@ -110,6 +120,7 @@ public final class CaptureClient implements ClientModInitializer {
         5,
         client -> {
           client.player.getInventory().selectedSlot = EMPTY_HOTBAR_SLOT;
+          client.options.hudHidden = false;
           client.gameRenderer.setRenderHand(false);
           return client.currentScreen == null;
         });
@@ -191,7 +202,10 @@ public final class CaptureClient implements ClientModInitializer {
                   .executeWithPrefix(server.getCommandSource().withSilent(), command));
           return true;
         });
-    then("terrain", 100, client -> client.worldRenderer.isTerrainRenderComplete());
+    then(
+        "terrain",
+        60,
+        client -> terrainLoaded(client) && client.worldRenderer.isTerrainRenderComplete());
   }
 
   private void shoot(String name) {
@@ -209,13 +223,29 @@ public final class CaptureClient implements ClientModInitializer {
         client -> new File(client.runDirectory, "screenshots/" + name + ".png").length() > 0);
   }
 
+  private static boolean terrainLoaded(MinecraftClient client) {
+    ChunkPos centre = client.player.getChunkPos();
+    return ChunkPos.stream(centre, LOADED_RADIUS)
+        .filter(pos -> pos.getSquaredDistance(centre) <= LOADED_RADIUS * LOADED_RADIUS)
+        .allMatch(pos -> client.world.getChunkManager().isChunkLoaded(pos.x, pos.z));
+  }
+
+  /** Opening a screen leaves the cursor in the centre, where it hovers rows and shows tooltips. */
+  private static void parkCursor(MinecraftClient client) {
+    long window = client.getWindow().getHandle();
+    GLFWCursorPosCallback callback = GLFW.glfwSetCursorPosCallback(window, null);
+    GLFW.glfwSetCursorPosCallback(window, callback);
+    callback.invoke(window, 1, 1);
+  }
+
   private static boolean createWorld(MinecraftClient client) {
     if (client.currentScreen == null || client.getOverlay() != null) {
       return false;
     }
     client.getWindow().setWindowedSize(1600, 900);
     client.options.pauseOnLostFocus = false;
-    client.options.getViewDistance().setValue(12);
+    client.options.getViewDistance().setValue(VIEW_DISTANCE);
+    client.options.hudHidden = true;
     client
         .createIntegratedServerLoader()
         .createAndStart(

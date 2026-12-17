@@ -13,10 +13,10 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
 final class StarterKitScreen extends PanelScreen {
-  private static final Identifier SLOTS_TEXTURE =
-      new Identifier("textures/gui/container/generic_54.png");
-  private static final int SLOT_SIZE = 18;
-  private static final int SLOT_ROW_WIDTH = 9 * SLOT_SIZE;
+  private static final Identifier HOTBAR_TEXTURE = new Identifier("textures/gui/widgets.png");
+  private static final int SLOT_SIZE = 20;
+  private static final int HOTBAR_WIDTH = 182;
+  private static final int HOTBAR_HEIGHT = 22;
 
   private final IntegratedServer server;
   private final Map<StarterKit, ButtonWidget> kitButtons = new EnumMap<>(StarterKit.class);
@@ -39,7 +39,7 @@ final class StarterKitScreen extends PanelScreen {
     buttonRow(4, kitButtons.get(StarterKit.BUILDER), kitButtons.get(StarterKit.FARMER));
     row(
         12,
-        SLOT_SIZE,
+        HOTBAR_HEIGHT,
         y -> addDrawable((context, mouseX, mouseY, delta) -> drawKit(context, y, mouseX, mouseY)));
     int tallestDescription =
         Stream.of(StarterKit.values())
@@ -57,14 +57,14 @@ final class StarterKitScreen extends PanelScreen {
   }
 
   private void drawKit(DrawContext context, int y, int mouseX, int mouseY) {
-    int left = (width - SLOT_ROW_WIDTH) / 2;
-    context.drawTexture(SLOTS_TEXTURE, left, y, 7, 17, SLOT_ROW_WIDTH, SLOT_SIZE);
+    int left = (width - HOTBAR_WIDTH) / 2;
+    context.drawTexture(HOTBAR_TEXTURE, left, y, 0, 0, HOTBAR_WIDTH, HOTBAR_HEIGHT);
     for (int i = 0; i < preview.size(); i++) {
       ItemStack stack = preview.get(i);
-      int x = left + i * SLOT_SIZE;
-      context.drawItem(stack, x + 1, y + 1);
-      context.drawItemInSlot(textRenderer, stack, x + 1, y + 1);
-      if (mouseX >= x && mouseX < x + SLOT_SIZE && mouseY >= y && mouseY < y + SLOT_SIZE) {
+      int x = left + 1 + i * SLOT_SIZE;
+      context.drawItem(stack, x + 2, y + 3);
+      context.drawItemInSlot(textRenderer, stack, x + 2, y + 3);
+      if (mouseX >= x && mouseX < x + SLOT_SIZE && mouseY > y && mouseY <= y + SLOT_SIZE) {
         context.drawItemTooltip(textRenderer, stack, mouseX, mouseY);
       }
     }

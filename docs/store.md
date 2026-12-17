@@ -27,7 +27,7 @@ Choose Starter kit to start Survival with a small set of vanilla items. The scre
 - Builder kit: oak planks x32, cobblestone x32, stone pickaxe x1, stone axe x1, crafting table x1, torches x8.
 - Farmer kit: wheat seeds x12, bone meal x8, wooden hoe x1, bread x2, water bucket x1.
 
-![The starter kit screen with Traveller kit selected and its bread, torches, oak planks and compass shown in inventory slots.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/starter-kit.png)
+![The starter kit screen with Traveller kit selected and its bread, torches, oak planks and compass shown in a hotbar.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/starter-kit.png)
 
 The Starter kit screen with the Traveller kit selected.
 
@@ -41,7 +41,7 @@ The Rule presets screen with Builder rules applied.
 
 ![The game's rule editor, opened from World rules after applying Builder rules, with a list of rules and their values.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/world-rules.png)
 
-World rules opens the full rule editor. Here it shows the values Builder rules set.
+World rules opens the full rule editor. Here Builder rules have turned Keep inventory after death on.
 
 ## Settings and mod settings
 

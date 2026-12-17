@@ -130,7 +130,7 @@ abstract class PanelScreen extends Screen {
     if (client.world == null) {
       renderBackgroundTexture(context);
     } else {
-      context.fillGradient(0, 0, width, height, 0x60101010, 0x70101010);
+      context.fill(0, 0, width, height, 0x40101010);
     }
     context.drawNineSlicedTexture(
         PANEL_TEXTURE, layout.x(), layout.y(), layout.width(), layout.height(), 8, 236, 34, 1, 1);
