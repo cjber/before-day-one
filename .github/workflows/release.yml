@@ -25,7 +25,7 @@ jobs:
         run: |
           version=$(sed -n 's/^version=//p' gradle.properties)
           test "$GITHUB_REF_NAME" = "v$version"
-          awk -v heading="## [$version]" '$0 == heading {found=1; next} found && /^## / {exit} found {print}' CHANGELOG.md > release-notes.md
+          awk -v heading="## [$version]" '$0 == heading || index($0, heading " - ") == 1 {found=1; next} found && /^## / {exit} found {print}' CHANGELOG.md > release-notes.md
           test -s release-notes.md
           echo "jar=build/libs/before-day-one-$version.jar" >> "$GITHUB_OUTPUT"
       - run: ./gradlew build runGametest
