@@ -1,8 +1,17 @@
 {
   "name": "Before Day One",
+  "curseforge_project_id": 1879286,
   "modrinth_project_id": "NWtTdmnv",
   "summary": "Holds a new single-player Survival world frozen at spawn to set world rules, starting conditions, a starter kit and compatible mod settings before day one begins.",
   "categories": ["game-mechanics", "utility", "management"],
   "game_versions": ["1.20.1"],
-  "loaders": ["fabric"]
+  "loaders": ["fabric"],
+  "gallery": [
+    {"file": "docs/screenshots/preparation.png", "title": "Preparation"},
+    {"file": "docs/screenshots/starting-conditions.png", "title": "Starting conditions"},
+    {"file": "docs/screenshots/starter-kit.png", "title": "Starter kit"},
+    {"file": "docs/screenshots/rule-presets.png", "title": "Rule presets"},
+    {"file": "docs/screenshots/settings.png", "title": "Settings"},
+    {"file": "docs/screenshots/day-one.png", "title": "Day one"}
+  ]
 }
