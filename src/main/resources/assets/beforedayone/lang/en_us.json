@@ -36,7 +36,7 @@
   "beforedayone.preset.challenging": "Challenging rules",
   "beforedayone.preset.challenging.desc": "Keep inventory and natural regeneration off. Raids and mob griefing on.",
   "beforedayone.config.title": "Before Day One settings",
-  "beforedayone.config.hint": "Defaults for new Survival worlds. Each can change them.",
+  "beforedayone.config.hint": "Used for new Survival worlds. Each world can change them.",
   "beforedayone.config.prepare": "Prepare new worlds: %s",
   "beforedayone.config.on": "On",
   "beforedayone.config.off": "Off",

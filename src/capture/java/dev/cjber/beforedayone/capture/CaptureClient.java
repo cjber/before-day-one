@@ -47,7 +47,7 @@ public final class CaptureClient implements ClientModInitializer {
   private static final Viewpoint CHERRY_RIDGE = new Viewpoint(672.5, 122, -735.5, 330, 5);
   private static final Viewpoint CHERRY_VALLEY = new Viewpoint(672.5, 122, -735.5, 290, 5);
   private static final Viewpoint FLOWER_LAKE = new Viewpoint(576.5, 84, -527.5, 180, 5);
-  private static final Viewpoint WEST_COAST = new Viewpoint(576.5, 83, -495.5, 50, 5);
+  private static final Viewpoint WEST_COAST = new Viewpoint(576.5, 83, -495.5, 50, 10);
 
   /** Runs once {@code settle} ticks have passed, then every tick until the action returns true. */
   private record Step(String name, int settle, Predicate<MinecraftClient> action) {}
