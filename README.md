@@ -5,7 +5,7 @@ Before Day One is a Fabric mod for Minecraft Java Edition 1.20.1. It holds a new
 [![CI](https://github.com/cjber/before-day-one/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/before-day-one/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/before-day-one)](https://github.com/cjber/before-day-one/releases)
 
-[Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/before-day-one)
+Download on [Modrinth](https://modrinth.com/mod/before-day-one) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/before-day-one)
 
 ![The preparation screen over a frozen plains field showing Day one: Noon, Clear, Traveller kit and the preparation buttons.](docs/screenshots/preparation.png)
 
