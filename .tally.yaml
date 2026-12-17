@@ -9,3 +9,11 @@ keys:
       - github: CURSEFORGE_TOKEN
     expires: unknown
     limit: unknown
+  - id: curseforge-core-api-key
+    service: curseforge
+    group: before-day-one
+    owner: cjber
+    locations:
+      - github: CURSEFORGE_CORE_API_KEY
+    expires: unknown
+    limit: unknown

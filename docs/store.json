@@ -1,6 +1,6 @@
 {
   "name": "Before Day One",
-  "summary": "Holds a new single-player Survival world frozen at spawn to set world rules, starting conditions, a starter kit and mod settings before day one.",
+  "summary": "Holds a new single-player Survival world frozen at spawn to set world rules, starting conditions, a starter kit and compatible mod settings before day one begins.",
   "categories": ["game-mechanics", "utility", "management"],
   "game_versions": ["1.20.1"],
   "loaders": ["fabric"]

@@ -1,0 +1,21 @@
+name: Credential metadata
+
+on:
+  schedule:
+    - cron: '36 8 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  tally:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: agent-labs-dev/tally@4a4201e50513a063b16d8ac4c012bc47ae97bf11 # v0.6.0

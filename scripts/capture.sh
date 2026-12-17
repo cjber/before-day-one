@@ -13,6 +13,7 @@ shots=(
   starting-conditions
   starter-kit
   rule-presets
+  settings
   day-one
 )
 rm -rf run/saves/bd-capture

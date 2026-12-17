@@ -45,15 +45,16 @@ final class PreparationScreen extends Screen {
         top + 22,
         halfWidth,
         () -> client.setScreen(new RulePresetsScreen(this, server)));
-    boolean modMenu = FabricLoader.getInstance().isModLoaded("modmenu");
-    button(
-                modMenu ? "beforedayone.mods" : "beforedayone.modmenu",
-                center - 100,
-                top + 44,
-                200,
-                () -> client.setScreen(ModMenuIntegration.screen(this)))
-            .active =
-        modMenu;
+    if (FabricLoader.getInstance().isModLoaded("modmenu")) {
+      button(
+          "beforedayone.mods",
+          center - 100,
+          top + 44,
+          200,
+          () -> client.setScreen(ModMenuIntegration.screen(this)));
+    } else {
+      button("beforedayone.modmenu", center - 100, top + 44, 200, () -> {}).active = false;
+    }
     button(
         "beforedayone.start",
         center - 100,

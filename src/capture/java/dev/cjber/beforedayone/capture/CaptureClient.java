@@ -1,5 +1,6 @@
 package dev.cjber.beforedayone.capture;
 
+import dev.cjber.beforedayone.ModMenuIntegration;
 import java.io.File;
 import java.util.HashMap;
 import java.util.Locale;
@@ -79,7 +80,7 @@ public final class CaptureClient implements ClientModInitializer {
       fail(client, "Timed out in capture state " + state);
       return;
     }
-    if (client.player != null && client.world != null && state >= 1 && state <= 14) {
+    if (client.player != null && client.world != null && state >= 1 && state <= 19) {
       client.options.tutorialStep = TutorialStep.NONE;
       client.getTutorialManager().setStep(TutorialStep.NONE);
       client.getToastManager().clear();
@@ -151,9 +152,8 @@ public final class CaptureClient implements ClientModInitializer {
         if (!screenshotReady(client)) {
           return;
         }
-        if (pressKey(client, "beforedayone.start")) {
-          go(13);
-        }
+        client.setScreen(ModMenuIntegration.configScreen(client.currentScreen));
+        go(17);
       }
       case 13 -> tickDayOne(client);
       case 14 -> {
@@ -167,6 +167,23 @@ public final class CaptureClient implements ClientModInitializer {
           LOGGER.info("Before Day One screenshots captured");
           state = 16;
           client.scheduleStop();
+        }
+      }
+      case 17 -> tickConfig(client);
+      case 18 -> {
+        if (!screenshotReady(client)) {
+          return;
+        }
+        if (pressKey(client, "gui.done")) {
+          go(19);
+        }
+      }
+      case 19 -> {
+        if (ticks < 10) {
+          return;
+        }
+        if (pressKey(client, "beforedayone.start")) {
+          go(13);
         }
       }
       default -> {}
@@ -273,6 +290,36 @@ public final class CaptureClient implements ClientModInitializer {
     clearOverlays(client);
     beginScreenshot(client, "rule-presets");
     go(10);
+  }
+
+  private static void tickConfig(MinecraftClient client) {
+    if (ticks == 5) {
+      String timeKey =
+          Text.translatable(
+                  "beforedayone.config.time", Text.translatable("beforedayone.time.morning"))
+              .getString();
+      if (!pressText(client, timeKey)) {
+        return;
+      }
+      LOGGER.info("Set default start time to Noon");
+      return;
+    }
+    if (ticks == 10) {
+      String kitKey =
+          Text.translatable("beforedayone.config.kit", Text.translatable("beforedayone.kit.none"))
+              .getString();
+      if (!pressText(client, kitKey)) {
+        return;
+      }
+      LOGGER.info("Set default starter kit to Traveller kit");
+      return;
+    }
+    if (ticks < 20) {
+      return;
+    }
+    clearOverlays(client);
+    beginScreenshot(client, "settings");
+    go(18);
   }
 
   private static void tickDayOne(MinecraftClient client) {
