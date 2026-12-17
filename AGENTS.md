@@ -11,7 +11,7 @@ Before Day One is a Fabric mod for Minecraft 1.20.1 (Java 17) that freezes a new
 scripts/capture.sh                           # rebuild docs/screenshots on Xvfb with muted audio from a fixed seed world
 ```
 
-Use a Java 25 or newer JVM to run Gradle; the jar targets Java 17. Release: set `version` in `gradle.properties`, move the `## [Unreleased]` notes under `## [x.y.z]` in `CHANGELOG.md`, merge to `main`, then push a signed `vX.Y.Z` tag. `release.yml` checks the tag against `gradle.properties` and `fabric.mod.json`, builds the jar, publishes the GitHub release with notes from `CHANGELOG.md`, and uploads to CurseForge when `CURSEFORGE_TOKEN` is set.
+Use a Java 25 or newer JVM to run Gradle; the jar targets Java 17. Release: set `version` in `gradle.properties`, move the `## [Unreleased]` notes under `## [x.y.z]` in `CHANGELOG.md`, merge to `main`, then push a signed `vX.Y.Z` tag. `release.yml` checks the tag against `gradle.properties` and `fabric.mod.json`, builds the jar, publishes the GitHub release with notes from `CHANGELOG.md`, and uploads to CurseForge when `CURSEFORGE_TOKEN` is set. The store copy is `docs/store.md` and `docs/store.json`; `store-drift.yml` compares this copy with the live store pages and reports any difference in the `store-drift` issue.
 
 ## Conventions
 
