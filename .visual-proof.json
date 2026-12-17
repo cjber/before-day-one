@@ -1,0 +1,142 @@
+{
+  "schema": "mod-visual-proof/1",
+  "standard": "mod-look/1",
+  "input_digest": "90a019f4eddd8b57f3902304ab16c7a705ad19d716c2f283dbb2fcb468b18fbe",
+  "source_commit": "c47bda0305ec8fc1ab0982299ecc4e25413be923",
+  "capture": {
+    "script": "scripts/capture.sh",
+    "where": "https://github.com/cjber/before-day-one/actions/runs/50122226067",
+    "finished_at": "2026-12-17T18:11:31Z"
+  },
+  "review": {
+    "reviewer": "model:claude-opus-5-5",
+    "reviewed_at": "2026-12-17T18:13:06Z",
+    "coverage": {
+      "verdict": "pass",
+      "note": "One image for each feature the README lists: preparation, starting conditions, starter kit, rule presets, world rules, settings and the start of Survival. Preparation and day one share a camera as a before and after pair; every other scene differs."
+    }
+  },
+  "images": [
+    {
+      "path": "docs/screenshots/day-one.png",
+      "kind": "capture",
+      "sha256": "7100de57e37b3e55b06f768e05ef73e1ebdac3cd0e7cea544139c4e675cdacc5",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Survival at noon in the cherry grove with the Traveller kit in the hotbar, full hearts and hunger, no hand or chat. The HUD is part of the subject."
+    },
+    {
+      "path": "docs/screenshots/preparation.png",
+      "kind": "capture",
+      "sha256": "af20bd73af4c911f79cde3f460b5fe9bdc30434049826909b9a75d40aef70146",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Preparation panel centred over a cherry grove hillside, summary line and all seven buttons readable, HUD hidden."
+    },
+    {
+      "path": "docs/screenshots/rule-presets.png",
+      "kind": "capture",
+      "sha256": "a68221c94d4ae2233125e7a9744fcf5b871464b259d05834c1590a7696d40600",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Builder rules applied and outlined, each description beside its own button with clear spacing, cherry trees and petals behind."
+    },
+    {
+      "path": "docs/screenshots/settings.png",
+      "kind": "capture",
+      "sha256": "c7937fc07ec44dcd4b252c023f0ac7b6b4011ff1dd4b40329257bfeb3cfcb9df",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Settings panel with four default buttons and Done, evenly spaced, over a cherry ridge with petals in front and a rabbit at the right."
+    },
+    {
+      "path": "docs/screenshots/starter-kit.png",
+      "kind": "capture",
+      "sha256": "86b46d994bef8c24e9f71d0a0119ee0884b070a9e3e37aa3d146119d9e8858f1",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Traveller kit outlined, its four items and counts shown in a vanilla hotbar with one description line. Forest hills and a birch behind. Empty slots take a slight olive tint from the translucent vanilla texture."
+    },
+    {
+      "path": "docs/screenshots/starting-conditions.png",
+      "kind": "capture",
+      "sha256": "3dc1c6789bb51bedae0623b116664a2aa1db0b610f871b92a397642e690a1a56",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Day starts: Sunset selected with the whole square sun and orange sky visible beside the panel and the sea below it. The ground is dusky but still readable."
+    },
+    {
+      "path": "docs/screenshots/world-rules.png",
+      "kind": "capture",
+      "sha256": "16543a9eb235da2237fc14fbe7f42bfc9f65261eb97f9560cb12623c4e80ad30",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "The vanilla rule editor the World rules button opens, with Keep inventory after death on from Builder rules. Plain and dark because it is the vanilla dirt screen, but every row is readable."
+    },
+    {
+      "path": "media/icon-400.png",
+      "kind": "icon",
+      "sha256": "eaa6e575f2109164056b14ee8428feecac60f121d7eae4a21b29a85391669ad8",
+      "checks": {
+        "LOOK-10": "pass"
+      },
+      "note": "One large pixel art rising sun on a grass strip with a flat navy background. Reads clearly at 64 px."
+    }
+  ]
+}
