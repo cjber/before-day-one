@@ -18,6 +18,7 @@ import net.minecraft.resource.DataConfiguration;
 import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.ChunkPos;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.GameMode;
 import net.minecraft.world.GameRules;
@@ -226,7 +227,9 @@ public final class CaptureClient implements ClientModInitializer {
   private static boolean terrainLoaded(MinecraftClient client) {
     ChunkPos centre = client.player.getChunkPos();
     return ChunkPos.stream(centre, LOADED_RADIUS)
-        .filter(pos -> pos.getSquaredDistance(centre) <= LOADED_RADIUS * LOADED_RADIUS)
+        .filter(pos ->
+            MathHelper.square(pos.x - centre.x) + MathHelper.square(pos.z - centre.z)
+                <= MathHelper.square(LOADED_RADIUS))
         .allMatch(pos -> client.world.getChunkManager().isChunkLoaded(pos.x, pos.z));
   }
 
