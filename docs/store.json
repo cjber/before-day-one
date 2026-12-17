@@ -7,12 +7,12 @@
   "game_versions": ["1.20.1"],
   "loaders": ["fabric"],
   "gallery": [
+    {"file": "docs/screenshots/lead.png", "title": "First sunrise", "description": "The first sunrise after a Midnight start, with the Builder kit set up as a small camp on a cherry grove ridge. The camp was built for the shot."},
     {"file": "docs/screenshots/preparation.png", "title": "Preparation"},
     {"file": "docs/screenshots/starting-conditions.png", "title": "Starting conditions"},
     {"file": "docs/screenshots/starter-kit.png", "title": "Starter kit"},
     {"file": "docs/screenshots/rule-presets.png", "title": "Rule presets"},
     {"file": "docs/screenshots/world-rules.png", "title": "World rules"},
-    {"file": "docs/screenshots/settings.png", "title": "Settings"},
-    {"file": "docs/screenshots/day-one.png", "title": "Day one"}
+    {"file": "docs/screenshots/settings.png", "title": "Settings"}
   ]
 }

@@ -1,5 +1,9 @@
 Before Day One is a Fabric mod for Minecraft Java Edition 1.20.1. It holds a new single-player Survival world frozen at spawn while you set world rules, starting conditions, a starter kit and compatible mod settings, then starts day one when you choose Start Survival. Only new Survival worlds pause, and only while Prepare new worlds is on: Creative and debug worlds skip it.
 
+![A player holding a stone axe at a small plank and cobblestone camp with torches, a crafting table and the rest of the Builder kit laid out on a deck, under a cherry tree as the sun rises over a cherry grove ridge.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/lead.png)
+
+The first sunrise after a Midnight start, with the Builder kit set up as a small camp on a cherry grove ridge. The camp was built for the shot.
+
 ## What it does
 
 Create a single-player Survival world with Fabric Loader and Fabric API. Before Day One opens as you join and holds the world before it starts running: time, weather, crops, mobs, block updates and player timers stay where they are while you use the screens. Terrain still loads around you so you can see the world you will start in, and nothing changes until you choose Start Survival.
@@ -56,10 +60,6 @@ The Before Day One settings screen with defaults selected for new worlds.
 ## Start Survival
 
 Choose Start Survival to apply the starting time and weather, grant the kit and let the world tick. Day one begins.
-
-![Survival at noon beside cherry trees, with the Traveller kit in the hotbar.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/day-one.png)
-
-Day one after choosing Start Survival with the Traveller kit.
 
 ## Requirements and compatibility
 

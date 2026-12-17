@@ -12,6 +12,9 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.option.ParticlesMode;
+import net.minecraft.client.option.Perspective;
 import net.minecraft.client.tutorial.TutorialStep;
 import net.minecraft.client.util.ScreenshotRecorder;
 import net.minecraft.registry.RegistryKeys;
@@ -20,6 +23,7 @@ import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.GameMode;
 import net.minecraft.world.GameRules;
@@ -39,8 +43,7 @@ public final class CaptureClient implements ClientModInitializer {
   private static final Logger LOGGER = LoggerFactory.getLogger("beforedayone-capture");
   private static final String WORLD_DIRECTORY = "bd-capture";
   private static final int STEP_TIMEOUT = 2400;
-  private static final int EMPTY_HOTBAR_SLOT = 8;
-  private static final int VIEW_DISTANCE = 12;
+  private static final int VIEW_DISTANCE = 16;
   private static final int LOADED_RADIUS = VIEW_DISTANCE - 1;
 
   private static final long SEED = 20261216L;
@@ -49,6 +52,10 @@ public final class CaptureClient implements ClientModInitializer {
   private static final Viewpoint CHERRY_VALLEY = new Viewpoint(672.5, 122, -735.5, 290, 5);
   private static final Viewpoint FLOWER_LAKE = new Viewpoint(576.5, 84, -527.5, 180, 5);
   private static final Viewpoint WEST_COAST = new Viewpoint(576.5, 83, -495.5, 50, 10);
+  private static final Viewpoint LEAD_CAMP = new Viewpoint(681.5, 111, -751.4, -40, 0);
+  private static final CaptureCamera LEAD_CAMERA =
+      new CaptureCamera(new Vec3d(674.5, 113.8, -752.5), -78, 5);
+  private static final int LEAD_FOV = 50;
 
   /** Runs once {@code settle} ticks have passed, then every tick until the action returns true. */
   private record Step(String name, int settle, Predicate<MinecraftClient> action) {}
@@ -60,7 +67,8 @@ public final class CaptureClient implements ClientModInitializer {
 
   @Override
   public void onInitializeClient() {
-    if (System.getenv("BEFORE_DAYONE_CAPTURE") == null) {
+    String scenes = System.getenv("BEFORE_DAYONE_CAPTURE");
+    if (scenes == null) {
       return;
     }
     then("title screen", 60, CaptureClient::createWorld);
@@ -75,15 +83,28 @@ public final class CaptureClient implements ClientModInitializer {
           return true;
         });
 
+    if (!scenes.equals("lead")) {
+      galleryScenes();
+    }
+    leadScene();
+    then(
+        "finish",
+        20,
+        client -> {
+          LOGGER.info("Before Day One screenshots captured");
+          client.scheduleStop();
+          return true;
+        });
+    ClientTickEvents.END_CLIENT_TICK.register(this::tick);
+  }
+
+  private void galleryScenes() {
     look(WEST_COAST);
     press("beforedayone.starting");
-    press("beforedayone.time.button", "beforedayone.time.morning");
-    press("beforedayone.time.button", "beforedayone.time.noon");
+    chooseStart(StartTime.SUNSET);
     then("sunset sky", 5, client -> client.world.getTimeOfDay() >= StartTime.SUNSET.ticks());
     shoot("starting-conditions");
-    press("beforedayone.time.button", "beforedayone.time.sunset");
-    press("beforedayone.time.button", "beforedayone.time.midnight");
-    press("beforedayone.time.button", "beforedayone.time.morning");
+    chooseStart(StartTime.NOON);
     press("gui.done");
 
     look(FLOWER_LAKE);
@@ -116,28 +137,35 @@ public final class CaptureClient implements ClientModInitializer {
 
     look(CHERRY_SLOPE);
     shoot("preparation");
+  }
 
+  /** The first sunrise after a Midnight start, at a camp made from the Builder kit. */
+  private void leadScene() {
+    look(CHERRY_SLOPE);
+    press("beforedayone.starting");
+    chooseStart(StartTime.MIDNIGHT);
+    press("gui.done");
+    press("beforedayone.kit");
+    press("beforedayone.kit.builder");
+    press("gui.done");
     press("beforedayone.start");
+    command("function beforedayone_capture:lead_camp");
+    look(LEAD_CAMP);
     then(
-        "day one",
+        "lead camera",
         5,
         client -> {
-          client.player.getInventory().selectedSlot = EMPTY_HOTBAR_SLOT;
-          client.options.hudHidden = false;
-          client.gameRenderer.setRenderHand(false);
-          return client.currentScreen == null;
-        });
-    then("inventory sync", 60, client -> true);
-    shoot("day-one");
-    then(
-        "finish",
-        20,
-        client -> {
-          LOGGER.info("Before Day One screenshots captured");
-          client.scheduleStop();
+          // A teleport turns only the head; the body keeps its old yaw and can hide the held axe.
+          ClientPlayerEntity player = client.player;
+          player.setBodyYaw(player.getYaw());
+          player.prevBodyYaw = player.getYaw();
+          client.options.setPerspective(Perspective.THIRD_PERSON_BACK);
+          client.options.getFov().setValue(LEAD_FOV);
+          LEAD_CAMERA.activate();
           return true;
         });
-    ClientTickEvents.END_CLIENT_TICK.register(this::tick);
+    awaitTerrain();
+    shoot("lead");
   }
 
   private void tick(MinecraftClient client) {
@@ -183,28 +211,59 @@ public final class CaptureClient implements ClientModInitializer {
     press(Text.translatable(key, Text.translatable(valueKey)));
   }
 
+  /** Cycles the start time button round to this choice. */
+  private void chooseStart(StartTime time) {
+    then(
+        "start at " + time,
+        5,
+        client -> {
+          for (StartTime shown : StartTime.values()) {
+            ButtonWidget button =
+                findButton(
+                    client.currentScreen,
+                    Text.translatable(
+                        "beforedayone.time.button", Text.translatable(shown.translationKey())));
+            if (button != null) {
+              if (shown == time) {
+                return true;
+              }
+              button.onPress();
+              return false;
+            }
+          }
+          return false;
+        });
+  }
+
   /** Moves the player and waits until the terrain in view has been drawn. */
   private void look(Viewpoint view) {
+    command(
+        String.format(
+            Locale.ROOT,
+            "tp @a %.2f %.2f %.2f %.2f %.2f",
+            view.x(),
+            view.y(),
+            view.z(),
+            view.yaw(),
+            view.pitch()));
+    awaitTerrain();
+  }
+
+  private void command(String command) {
     then(
-        "viewpoint",
+        command,
         5,
         client -> {
           IntegratedServer server = client.getServer();
-          String command =
-              String.format(
-                  Locale.ROOT,
-                  "tp @a %.2f %.2f %.2f %.2f %.2f",
-                  view.x(),
-                  view.y(),
-                  view.z(),
-                  view.yaw(),
-                  view.pitch());
           server.execute(() ->
               server
                   .getCommandManager()
                   .executeWithPrefix(server.getCommandSource().withSilent(), command));
           return true;
         });
+  }
+
+  private void awaitTerrain() {
     then(
         "terrain",
         60,
@@ -251,6 +310,8 @@ public final class CaptureClient implements ClientModInitializer {
     client.options.pauseOnLostFocus = false;
     client.options.getViewDistance().setValue(VIEW_DISTANCE);
     client.options.hudHidden = true;
+    // Torch smoke reads as black specks in a still image.
+    client.options.getParticles().setValue(ParticlesMode.MINIMAL);
     client
         .createIntegratedServerLoader()
         .createAndStart(

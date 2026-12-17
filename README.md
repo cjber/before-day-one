@@ -7,9 +7,9 @@ Before Day One is a Fabric mod for Minecraft Java Edition 1.20.1. It holds a new
 
 Download on [Modrinth](https://modrinth.com/mod/before-day-one) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/before-day-one)
 
-![The preparation screen over a frozen cherry grove, showing Day one: Noon, Clear, Traveller kit above the preparation buttons.](docs/screenshots/preparation.png)
+![A player holding a stone axe at a small plank and cobblestone camp with torches, a crafting table and the rest of the Builder kit laid out on a deck, under a cherry tree as the sun rises over a cherry grove ridge.](docs/screenshots/lead.png)
 
-The preparation screen over the frozen world, with the choices for day one under the title.
+The first sunrise after a Midnight start, with the Builder kit set up as a small camp on a cherry grove ridge. The camp was built for the shot.
 
 ## Install
 
@@ -18,6 +18,10 @@ Install Fabric Loader 0.20.1 or newer for Minecraft Java Edition 1.20.1. Put Fab
 ## How preparation works
 
 Create a single-player Survival world. Before Day One opens as you join and holds the world before it ticks: time, weather, crops, mobs, block updates and player timers stay where they are while you use the screens. Chunks and terrain still load around you, so you can see the world you will start in. Nothing changes until you choose **Start Survival**.
+
+![The preparation screen over a frozen cherry grove, showing Day one: Noon, Clear, Traveller kit above the preparation buttons.](docs/screenshots/preparation.png)
+
+The preparation screen over the frozen world, with the choices for day one under the title.
 
 If you choose **Save and Quit to Title** before starting, your choices stay with the save and the preparation screen returns when you reopen it. Opening the world to LAN is blocked while the world is frozen, then works again after you start. Existing worlds and dedicated servers are left alone.
 
@@ -90,10 +94,6 @@ With Mod Menu installed, choose **Mod settings** on the preparation screen to op
 - Opening the world to LAN is blocked while frozen and works after **Start Survival**.
 - Preparation state and choices are stored in the save with defaults if missing. Removing the mod leaves worlds loadable.
 - Mod Menu is optional. It provides the **Mod settings** button in preparation and the **Before Day One settings** screen for defaults.
-
-![Survival at noon beside cherry trees, with the Traveller kit in the hotbar.](docs/screenshots/day-one.png)
-
-Day one after choosing Start Survival with the Traveller kit.
 
 ## Build from source
 
