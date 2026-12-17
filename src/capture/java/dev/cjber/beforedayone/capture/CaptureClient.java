@@ -1,6 +1,7 @@
 package dev.cjber.beforedayone.capture;
 
 import dev.cjber.beforedayone.ModMenuIntegration;
+import dev.cjber.beforedayone.StartTime;
 import java.io.File;
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -78,6 +79,7 @@ public final class CaptureClient implements ClientModInitializer {
     press("beforedayone.starting");
     press("beforedayone.time.button", "beforedayone.time.morning");
     press("beforedayone.time.button", "beforedayone.time.noon");
+    then("sunset sky", 5, client -> client.world.getTimeOfDay() == StartTime.SUNSET.ticks());
     shoot("starting-conditions");
     press("beforedayone.time.button", "beforedayone.time.sunset");
     press("beforedayone.time.button", "beforedayone.time.midnight");
