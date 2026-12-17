@@ -15,6 +15,7 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ### Changed
 
+- New hand-drawn sunrise icon.
 - Lighter backdrop on the preparation screens so the frozen world shows through.
 
 ## [1.0.0]
