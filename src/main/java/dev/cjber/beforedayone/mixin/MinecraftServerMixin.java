@@ -1,6 +1,10 @@
 package dev.cjber.beforedayone.mixin;
 
+import dev.cjber.beforedayone.ModConfig;
+import dev.cjber.beforedayone.ModConfigFile;
 import dev.cjber.beforedayone.Preparation;
+import java.nio.file.Path;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.GameMode;
@@ -15,6 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class MinecraftServerMixin implements Preparation.Session {
   @Unique private volatile Preparation beforedayone$state = new Preparation();
 
+  // Fabric API has no hook for a new integrated world's spawn setup or session load.
   @Inject(method = "setupSpawn", at = @At("RETURN"))
   private static void beforedayone$prepareNewWorld(
       ServerWorld world,
@@ -25,7 +30,14 @@ abstract class MinecraftServerMixin implements Preparation.Session {
     if (world.getServer().isSingleplayer()
         && properties.getGameMode() == GameMode.SURVIVAL
         && !debugWorld) {
-      Preparation.load(world.getPersistentStateManager()).begin();
+      Path configPath = FabricLoader.getInstance().getConfigDir().resolve(ModConfigFile.FILE_NAME);
+      ModConfig config = ModConfigFile.load(configPath);
+      if (!config.prepareNewWorlds()) {
+        return;
+      }
+      Preparation state = Preparation.load(world.getPersistentStateManager());
+      state.begin(config.startTime(), config.weather(), config.starterKit());
+      state.applyStartConditions(world);
     }
   }
 
@@ -34,6 +46,9 @@ abstract class MinecraftServerMixin implements Preparation.Session {
     MinecraftServer server = (MinecraftServer) (Object) this;
     if (server.isSingleplayer()) {
       beforedayone$state = Preparation.load(server.getOverworld().getPersistentStateManager());
+      if (beforedayone$state.isPreparing()) {
+        beforedayone$state.applyStartConditions(server.getOverworld());
+      }
     }
   }
 

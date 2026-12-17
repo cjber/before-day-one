@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ServerWorld.class)
 abstract class ServerWorldMixin {
+  // Fabric API has no event that can skip a world tick while still delivering chunks to the client.
   @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
   private void beforedayone$holdSimulation(BooleanSupplier keepTicking, CallbackInfo ci) {
     ServerWorld world = (ServerWorld) (Object) this;

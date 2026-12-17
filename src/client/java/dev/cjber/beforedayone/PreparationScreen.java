@@ -20,28 +20,58 @@ final class PreparationScreen extends Screen {
 
   @Override
   protected void init() {
-    int top = height / 2 - 35;
-    button("beforedayone.rules", top, this::editRules);
-    boolean modMenu = FabricLoader.getInstance().isModLoaded("modmenu");
+    int center = width / 2;
+    int top = Math.max(64, height / 2 - 56);
+    int halfWidth = 146;
+    int gap = 8;
+    int left = center - halfWidth - gap / 2;
+    int right = center + gap / 2;
     button(
-                modMenu ? "beforedayone.mods" : "beforedayone.modmenu",
-                top + 24,
-                () -> client.setScreen(ModMenuIntegration.screen(this)))
-            .active =
-        modMenu;
+        "beforedayone.starting",
+        left,
+        top,
+        halfWidth,
+        () -> client.setScreen(new StartingConditionsScreen(this, server)));
+    button(
+        "beforedayone.kit",
+        right,
+        top,
+        halfWidth,
+        () -> client.setScreen(new StarterKitScreen(this, server)));
+    button("beforedayone.rules", left, top + 22, halfWidth, this::editRules);
+    button(
+        "beforedayone.presets",
+        right,
+        top + 22,
+        halfWidth,
+        () -> client.setScreen(new RulePresetsScreen(this, server)));
+    if (FabricLoader.getInstance().isModLoaded("modmenu")) {
+      button(
+          "beforedayone.mods",
+          center - 100,
+          top + 44,
+          200,
+          () -> client.setScreen(ModMenuIntegration.screen(this)));
+    } else {
+      button("beforedayone.modmenu", center - 100, top + 44, 200, () -> {}).active = false;
+    }
     button(
         "beforedayone.start",
-        top + 56,
+        center - 100,
+        top + 74,
+        200,
         () ->
             server.execute(() -> {
-              Preparation.of(server).finish();
+              Preparation.of(server).finish(server);
               client.execute(() -> {
                 if (client.currentScreen == this) client.setScreen(null);
               });
             }));
     button(
         "menu.returnToMenu",
-        top + 80,
+        center - 100,
+        top + 98,
+        200,
         () -> {
           if (client.world != null) client.world.disconnect();
           client.disconnect(new MessageScreen(Text.translatable("menu.savingLevel")));
@@ -49,10 +79,10 @@ final class PreparationScreen extends Screen {
         });
   }
 
-  private ButtonWidget button(String key, int y, Runnable action) {
+  private ButtonWidget button(String key, int x, int y, int width, Runnable action) {
     return addDrawableChild(
         ButtonWidget.builder(Text.translatable(key), b -> action.run())
-            .dimensions(width / 2 - 100, y, 200, 20)
+            .dimensions(x, y, width, 20)
             .build());
   }
 
@@ -89,11 +119,23 @@ final class PreparationScreen extends Screen {
 
   @Override
   public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-    renderBackground(context);
+    Backdrop.render(context, width, height);
     int center = width / 2;
-    context.drawCenteredTextWithShadow(textRenderer, title, center, height / 2 - 73, 0xffffff);
+    int top = Math.max(64, height / 2 - 56);
+    context.drawCenteredTextWithShadow(textRenderer, title, center, top - 48, 0xffffff);
     context.drawCenteredTextWithShadow(
-        textRenderer, Text.translatable("beforedayone.frozen"), center, height / 2 - 55, 0xcbded9);
+        textRenderer, Text.translatable("beforedayone.frozen"), center, top - 32, 0xcbded9);
+    Preparation state = Preparation.of(server);
+    context.drawCenteredTextWithShadow(
+        textRenderer,
+        Text.translatable(
+            "beforedayone.summary",
+            Text.translatable(state.startTime().translationKey()),
+            Text.translatable(state.weather().translationKey()),
+            Text.translatable(state.kit().translationKey())),
+        center,
+        top - 14,
+        0xe6e6e6);
     super.render(context, mouseX, mouseY, delta);
   }
 }

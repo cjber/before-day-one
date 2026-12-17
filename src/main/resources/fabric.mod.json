@@ -9,7 +9,7 @@
   "icon": "assets/beforedayone/icon.png",
   "contact": {"sources": "https://github.com/cjber/before-day-one", "issues": "https://github.com/cjber/before-day-one/issues"},
   "environment": "*",
-  "entrypoints": {"client": ["dev.cjber.beforedayone.BeforeDayOneClient"]},
+  "entrypoints": {"client": ["dev.cjber.beforedayone.BeforeDayOneClient"], "modmenu": ["dev.cjber.beforedayone.ModMenuIntegration"]},
   "mixins": ["beforedayone.mixins.json", {"config": "beforedayone.client.mixins.json", "environment": "client"}],
   "depends": {"minecraft": "1.20.1", "fabricloader": ">=0.20.1", "fabric-api": "*", "java": ">=17"},
   "suggests": {"modmenu": "7.x"}
