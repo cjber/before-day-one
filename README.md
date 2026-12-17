@@ -7,9 +7,9 @@ Before Day One is a Fabric mod for Minecraft Java Edition 1.20.1. It holds a new
 
 Download on [Modrinth](https://modrinth.com/mod/before-day-one) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/before-day-one)
 
-![The preparation screen over a frozen plains field showing Day one: Noon, Clear, Traveller kit and the preparation buttons.](docs/screenshots/preparation.png)
+![The preparation screen over a frozen cherry grove, showing Day one: Noon, Clear, Traveller kit above the preparation buttons.](docs/screenshots/preparation.png)
 
-The preparation screen at spawn, with the frozen plains field behind it.
+The preparation screen over the frozen world, with the choices for day one under the title.
 
 ## Install
 
@@ -25,13 +25,13 @@ If you choose **Save and Quit to Title** before starting, your choices stay with
 
 Choose **Starting conditions** to set when day one begins and its weather. Pick Morning, Noon, Sunset or Midnight and Clear, Rain or Thunder. The frozen world shows the chosen time of day behind the screen, and both the time and weather are applied when you choose **Start Survival**.
 
-![The starting conditions screen with Day starts: Noon and Weather: Clear over a frozen plains field in daylight.](docs/screenshots/starting-conditions.png)
+![The starting conditions screen with Day starts: Sunset and Weather: Clear, and a sunset sky over the frozen coast behind it.](docs/screenshots/starting-conditions.png)
 
-The Starting conditions screen over the frozen field.
+Choosing Sunset changes the sky behind the screen straight away.
 
 ## Starter kits
 
-Choose **Starter kit** to start Survival with a small set of vanilla items. The screen shows the item icons, counts and names before you choose, and the kit is added to your inventory when you choose **Start Survival**. Any items that do not fit in your inventory are dropped at your feet.
+Choose **Starter kit** to start Survival with a small set of vanilla items. The screen shows the items and their counts before you choose, with each name on hover, and the kit is added to your inventory when you choose **Start Survival**. Any items that do not fit in your inventory are dropped at your feet.
 
 | Kit | Items |
 |---|---|
@@ -40,9 +40,9 @@ Choose **Starter kit** to start Survival with a small set of vanilla items. The 
 | Builder kit | Oak planks x32, cobblestone x32, stone pickaxe x1, stone axe x1, crafting table x1, torches x8 |
 | Farmer kit | Wheat seeds x12, bone meal x8, wooden hoe x1, bread x2, water bucket x1 |
 
-![The starter kit screen with Traveller kit selected and the item preview showing Bread x4, Torch x8, Oak Planks x16, Compass x1.](docs/screenshots/starter-kit.png)
+![The starter kit screen with Traveller kit selected and its bread, torches, oak planks and compass shown in a hotbar.](docs/screenshots/starter-kit.png)
 
-The Starter kit screen with the Traveller kit preview.
+The Starter kit screen with the Traveller kit selected.
 
 ## World rules and presets
 
@@ -54,9 +54,13 @@ Choose **World rules** to open the game's rule editor and change any rule by han
 
 Every rule stays editable from **World rules** after you apply a preset.
 
-![The rule presets screen with Builder rules applied and highlighted.](docs/screenshots/rule-presets.png)
+![The rule presets screen with Builder rules applied and a description beside each preset.](docs/screenshots/rule-presets.png)
 
 The Rule presets screen with Builder rules applied.
+
+![The game's rule editor, opened from World rules after applying Builder rules, with a list of rules and their values.](docs/screenshots/world-rules.png)
+
+World rules opens the full rule editor. Here Builder rules have turned Keep inventory after death on.
 
 ## Configuration
 
@@ -71,7 +75,7 @@ The mod writes `config/before-dayone.json` the first time a new single-player Su
 
 Unknown values fall back to the default for that field, and choice names ignore case and surrounding spaces. The Mod Menu screen has the same settings.
 
-![The Before Day One settings screen with default start time Noon and default starter kit Traveller kit over the frozen plains field.](docs/screenshots/settings.png)
+![The Before Day One settings screen with default start time Noon and default starter kit Traveller kit.](docs/screenshots/settings.png)
 
 The Before Day One settings screen with defaults selected for new worlds.
 
@@ -87,9 +91,9 @@ With Mod Menu installed, choose **Mod settings** on the preparation screen to op
 - Preparation state and choices are stored in the save with defaults if missing. Removing the mod leaves worlds loadable.
 - Mod Menu is optional. It provides the **Mod settings** button in preparation and the **Before Day One settings** screen for defaults.
 
-![Day one in Survival at noon in a plains landscape with the Traveller kit in the hotbar after Start Survival.](docs/screenshots/day-one.png)
+![Survival at noon beside cherry trees, with the Traveller kit in the hotbar.](docs/screenshots/day-one.png)
 
-Day one in Survival after choosing Start Survival with the Traveller kit.
+Day one after choosing Start Survival with the Traveller kit.
 
 ## Build from source
 

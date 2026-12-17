@@ -13,6 +13,7 @@ shots=(
   starting-conditions
   starter-kit
   rule-presets
+  world-rules
   settings
   day-one
 )

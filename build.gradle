@@ -22,6 +22,11 @@ sourceSets {
     }
 }
 
+sourceSets.test {
+    compileClasspath += sourceSets.client.output
+    runtimeClasspath += sourceSets.client.output
+}
+
 loom {
     mods {
         beforedayone_capture {

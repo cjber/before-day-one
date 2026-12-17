@@ -3,53 +3,51 @@ package dev.cjber.beforedayone;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 
-final class StarterKitScreen extends Screen {
-  private final Screen parent;
+final class StarterKitScreen extends PanelScreen {
+  private static final Identifier HOTBAR_TEXTURE = new Identifier("textures/gui/widgets.png");
+  private static final int SLOT_SIZE = 20;
+  private static final int HOTBAR_WIDTH = 182;
+  private static final int HOTBAR_HEIGHT = 22;
+
   private final IntegratedServer server;
   private final Map<StarterKit, ButtonWidget> kitButtons = new EnumMap<>(StarterKit.class);
   private StarterKit selected;
   private List<ItemStack> preview;
 
   StarterKitScreen(Screen parent, IntegratedServer server) {
-    super(Text.translatable("beforedayone.kit"));
-    this.parent = parent;
+    super(Text.translatable("beforedayone.kit"), parent);
     this.server = server;
     this.selected = Preparation.of(server).kit();
     this.preview = StarterKitItems.stacks(selected);
   }
 
   @Override
-  protected void init() {
-    kitButtons.clear();
-    preview = StarterKitItems.stacks(selected);
-    int center = width / 2;
-    int top = height / 2 - 78;
-    int buttonWidth = 96;
-    int gap = 4;
-    int kitCount = StarterKit.values().length;
-    int startX = center - (kitCount * buttonWidth + (kitCount - 1) * gap) / 2;
-    int index = 0;
+  protected void addRows() {
     for (StarterKit kit : StarterKit.values()) {
-      ButtonWidget button =
-          addDrawableChild(
-              ButtonWidget.builder(Text.translatable(kit.translationKey()), b -> select(kit))
-                  .dimensions(startX + index * (buttonWidth + gap), top, buttonWidth, 20)
-                  .build());
-      kitButtons.put(kit, button);
-      index++;
+      kitButtons.put(kit, button(Text.translatable(kit.translationKey()), () -> select(kit)));
     }
-    addDrawableChild(
-        ButtonWidget.builder(Text.translatable("gui.done"), b -> close())
-            .dimensions(center - 100, top + 138, 200, 20)
-            .build());
+    buttonRow(12, kitButtons.get(StarterKit.NONE), kitButtons.get(StarterKit.TRAVELLER));
+    buttonRow(4, kitButtons.get(StarterKit.BUILDER), kitButtons.get(StarterKit.FARMER));
+    row(
+        12,
+        HOTBAR_HEIGHT,
+        y -> addDrawable((context, mouseX, mouseY, delta) -> drawKit(context, y, mouseX, mouseY)));
+    int tallestDescription =
+        Stream.of(StarterKit.values())
+            .mapToInt(kit -> textHeight(Text.translatable(kit.descriptionKey()), contentWidth()))
+            .max()
+            .orElseThrow();
+    textRow(8, tallestDescription, () -> Text.translatable(selected.descriptionKey()), TEXT_COLOUR);
+    doneRow();
   }
 
   private void select(StarterKit kit) {
@@ -58,63 +56,23 @@ final class StarterKitScreen extends Screen {
     server.execute(() -> Preparation.of(server).setKit(kit));
   }
 
-  @Override
-  public void close() {
-    client.setScreen(parent);
-  }
-
-  @Override
-  public boolean shouldPause() {
-    return false;
+  private void drawKit(DrawContext context, int y, int mouseX, int mouseY) {
+    int left = (width - HOTBAR_WIDTH) / 2;
+    context.drawTexture(HOTBAR_TEXTURE, left, y, 0, 0, HOTBAR_WIDTH, HOTBAR_HEIGHT);
+    for (int i = 0; i < preview.size(); i++) {
+      ItemStack stack = preview.get(i);
+      int x = left + 1 + i * SLOT_SIZE;
+      context.drawItem(stack, x + 2, y + 3);
+      context.drawItemInSlot(textRenderer, stack, x + 2, y + 3);
+      if (mouseX >= x && mouseX < x + SLOT_SIZE && mouseY > y && mouseY <= y + SLOT_SIZE) {
+        context.drawItemTooltip(textRenderer, stack, mouseX, mouseY);
+      }
+    }
   }
 
   @Override
   public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-    Backdrop.render(context, width, height);
-    int center = width / 2;
-    int top = height / 2 - 78;
-    context.drawCenteredTextWithShadow(textRenderer, title, center, top - 22, 0xffffff);
-    context.drawCenteredTextWithShadow(
-        textRenderer, Text.translatable(selected.descriptionKey()), center, top + 30, 0xcbded9);
-    int boxWidth = 340;
-    int boxHeight = 78;
-    int boxX = center - boxWidth / 2;
-    int boxY = top + 44;
-    context.fill(boxX, boxY, boxX + boxWidth, boxY + boxHeight, 0x60000000);
-    context.drawBorder(boxX, boxY, boxWidth, boxHeight, 0xff808080);
-    if (selected == StarterKit.NONE) {
-      context.drawCenteredTextWithShadow(
-          textRenderer,
-          Text.translatable("beforedayone.kit.none.preview"),
-          center,
-          boxY + boxHeight / 2 - 4,
-          0xaaaaaa);
-    } else {
-      int slotSize = 22;
-      int startX = center - preview.size() * slotSize / 2;
-      int iconY = boxY + 12;
-      for (int i = 0; i < preview.size(); i++) {
-        int x = startX + i * slotSize;
-        context.fill(x, iconY - 2, x + 18, iconY + 18, 0x40000000);
-        context.drawItem(preview.get(i), x + 1, iconY);
-        context.drawItemInSlot(textRenderer, preview.get(i), x + 1, iconY);
-      }
-      String names =
-          preview.stream()
-              .map(stack -> stack.getName().getString() + " x" + stack.getCount())
-              .collect(Collectors.joining(", "));
-      context.drawTextWrapped(
-          textRenderer, Text.literal(names), boxX + 12, boxY + 44, boxWidth - 24, 0xffffff);
-    }
     super.render(context, mouseX, mouseY, delta);
-    ButtonWidget selectedButton = kitButtons.get(selected);
-    if (selectedButton != null) {
-      context.drawBorder(
-          selectedButton.getX() - 1,
-          selectedButton.getY() - 1,
-          selectedButton.getWidth() + 2,
-          selectedButton.getHeight() + 2,
-          0xffffffff);
-    }
+    outline(context, kitButtons.get(selected));
   }
 }
