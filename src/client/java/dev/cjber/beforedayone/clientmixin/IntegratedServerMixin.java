@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(IntegratedServer.class)
 abstract class IntegratedServerMixin {
+  // Fabric API exposes no event that can veto opening the integrated server to LAN.
   @Inject(method = "openToLan", at = @At("HEAD"), cancellable = true)
   private void beforedayone$waitForSurvival(
       GameMode mode, boolean cheatsAllowed, int port, CallbackInfoReturnable<Boolean> ci) {
