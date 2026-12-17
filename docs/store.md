@@ -1,8 +1,8 @@
-Before Day One is a Fabric mod for Minecraft Java Edition 1.20.1. It holds a new single-player Survival world frozen at spawn while you set world rules, starting conditions, a starter kit and compatible mod settings, then starts day one when you choose Start Survival.
+Before Day One is a Fabric mod for Minecraft Java Edition 1.20.1. It holds a new single-player Survival world frozen at spawn while you set world rules, starting conditions, a starter kit and compatible mod settings, then starts day one when you choose Start Survival. Only new Survival worlds pause, and only while Prepare new worlds is on: Creative and debug worlds skip it.
 
 ## What it does
 
-Create a single-player Survival world with Fabric Loader and Fabric API. Before Day One opens as you join and holds the world before it ticks: time, weather, crops, mobs, block updates and player timers stay where they are while you use the screens. Terrain still loads around you so you can see the world you will start in, and nothing changes until you choose Start Survival.
+Create a single-player Survival world with Fabric Loader and Fabric API. Before Day One opens as you join and holds the world before it starts running: time, weather, crops, mobs, block updates and player timers stay where they are while you use the screens. Terrain still loads around you so you can see the world you will start in, and nothing changes until you choose Start Survival.
 
 Choose Save and Quit to Title before starting and your choices stay with the save; the preparation screen returns when you reopen the world. Opening the world to LAN is blocked while frozen and works after Start Survival. Existing worlds and dedicated servers run normally.
 
@@ -33,7 +33,7 @@ The Starter kit screen with the Traveller kit preview.
 
 ## World rules and presets
 
-World rules opens the game's rule editor so you can change any rule by hand. Rule presets sets a group of rules in one click. Default rules resets every game rule to its vanilla value. Builder rules starts from the vanilla rules, then turns keep inventory on and turns mob griefing, fire spread and raids off. Challenging rules starts from the vanilla rules, then turns keep inventory, natural regeneration and immediate respawn off, and turns mob griefing, fire spread, raids, damage rules, insomnia, patrols and traders on. You can edit individual rules after a preset.
+World rules opens the game's rule editor so you can change any rule by hand. Rule presets sets a group of rules in one click. Default rules resets every game rule to its vanilla value. Builder rules starts from the vanilla rules, then turns keep inventory on and turns mob griefing, fire spread and raids off. Challenging rules starts from the vanilla rules, then turns keep inventory, natural regeneration and immediate respawn off, and turns mob griefing, fire spread, raids, fall, fire, drowning and freeze damage, insomnia, pillager patrols and wandering traders on. You can edit individual rules after a preset.
 
 ![The rule presets screen with Builder rules applied and highlighted.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/rule-presets.png)
 
@@ -41,11 +41,11 @@ The Rule presets screen with Builder rules applied.
 
 ## Settings and mod settings
 
-The mod writes `config/before-dayone.json` on first use with defaults for new worlds. With Mod Menu installed, Before Day One settings sets whether new worlds open the preparation screen and the default start time, weather and starter kit. Changes apply to the next new world you create; existing saves keep their choices. Unknown values fall back to defaults.
+The mod writes `config/before-dayone.json` with defaults for new worlds when you create a new Survival world or open its settings screen. With Mod Menu installed, Before Day One settings sets whether new worlds open the preparation screen and the default start time, weather and starter kit. Changes apply to the next new world you create; existing saves keep their choices. Unknown values fall back to defaults.
 
 With Mod Menu installed, Mod settings on the preparation screen opens Mod Menu so you can change compatible mods before starting. Each mod controls whether its settings need a restart or apply to other saves.
 
-![The Before Day One settings screen with default start time Noon and default starter kit Traveller kit over the frozen plains field.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/settings.png)
+![The Before Day One settings screen with Prepare new worlds On, start time Noon, weather Clear and starter kit Traveller kit over a plains field.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/settings.png)
 
 The Before Day One settings screen with defaults for new worlds.
 
@@ -60,3 +60,5 @@ Day one in Survival with the Traveller kit.
 ## Requirements and compatibility
 
 Requires Minecraft Java Edition 1.20.1, Fabric Loader 0.20.1 or newer, Fabric API and Java 17 or newer. Mod Menu is optional. The mod works in single-player only: dedicated servers and existing worlds run normally. Opening to LAN is blocked while frozen and works after Start Survival. Preparation state and choices are saved with the world, and removing the mod leaves worlds loadable.
+
+Source and issues: https://github.com/cjber/before-day-one
