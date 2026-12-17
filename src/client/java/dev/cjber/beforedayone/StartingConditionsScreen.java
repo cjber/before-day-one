@@ -1,20 +1,17 @@
 package dev.cjber.beforedayone;
 
-import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraft.text.Text;
 
-final class StartingConditionsScreen extends Screen {
-  private final Screen parent;
+final class StartingConditionsScreen extends PanelScreen {
   private final IntegratedServer server;
   private StartTime startTime;
   private StartWeather weather;
 
   StartingConditionsScreen(Screen parent, IntegratedServer server) {
-    super(Text.translatable("beforedayone.starting"));
-    this.parent = parent;
+    super(Text.translatable("beforedayone.starting"), parent);
     this.server = server;
     Preparation state = Preparation.of(server);
     this.startTime = state.startTime();
@@ -22,60 +19,38 @@ final class StartingConditionsScreen extends Screen {
   }
 
   @Override
-  protected void init() {
-    int center = width / 2;
-    int top = height / 2 - 36;
-    addDrawableChild(
+  protected void addRows() {
+    textRow(6, Text.translatable("beforedayone.starting.hint"), TEXT_COLOUR);
+    buttonRow(
+        12,
         ButtonWidget.builder(
-                Text.translatable(
-                    "beforedayone.time.button", Text.translatable(startTime.translationKey())),
+                timeLabel(),
                 b -> {
                   StartTime next = startTime.next();
                   startTime = next;
                   server.execute(() -> Preparation.of(server).setStartTime(server, next));
-                  clearAndInit();
+                  b.setMessage(timeLabel());
                 })
-            .dimensions(center - 100, top, 200, 20)
-            .build());
-    addDrawableChild(
+            .build(),
         ButtonWidget.builder(
-                Text.translatable(
-                    "beforedayone.weather.button", Text.translatable(weather.translationKey())),
+                weatherLabel(),
                 b -> {
                   StartWeather next = weather.next();
                   weather = next;
                   server.execute(() -> Preparation.of(server).setWeather(server, next));
-                  clearAndInit();
+                  b.setMessage(weatherLabel());
                 })
-            .dimensions(center - 100, top + 24, 200, 20)
             .build());
-    addDrawableChild(
-        ButtonWidget.builder(Text.translatable("gui.done"), b -> close())
-            .dimensions(center - 100, top + 56, 200, 20)
-            .build());
+    doneRow();
   }
 
-  @Override
-  public void close() {
-    client.setScreen(parent);
+  private Text timeLabel() {
+    return Text.translatable(
+        "beforedayone.time.button", Text.translatable(startTime.translationKey()));
   }
 
-  @Override
-  public boolean shouldPause() {
-    return false;
-  }
-
-  @Override
-  public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-    Backdrop.render(context, width, height);
-    int center = width / 2;
-    context.drawCenteredTextWithShadow(textRenderer, title, center, height / 2 - 72, 0xffffff);
-    context.drawCenteredTextWithShadow(
-        textRenderer,
-        Text.translatable("beforedayone.starting.hint"),
-        center,
-        height / 2 - 56,
-        0xcbded9);
-    super.render(context, mouseX, mouseY, delta);
+  private Text weatherLabel() {
+    return Text.translatable(
+        "beforedayone.weather.button", Text.translatable(weather.translationKey()));
   }
 }
