@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "90a019f4eddd8b57f3902304ab16c7a705ad19d716c2f283dbb2fcb468b18fbe",
-  "source_commit": "c47bda0305ec8fc1ab0982299ecc4e25413be923",
+  "input_digest": "0ac1cccdccadb6abfcfede5449e7ad31246768acd86bf10ce9930de9b5b06e8a",
+  "source_commit": "e744b15f544d2843a9a60f676b379d1c87e4bbe3",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/before-day-one/actions/runs/50122226067",
-    "finished_at": "2026-12-17T18:11:31Z"
+    "where": "https://github.com/cjber/before-day-one/actions/runs/50184474077",
+    "finished_at": "2026-12-17T23:39:52Z"
   },
   "review": {
     "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-17T18:13:06Z",
+    "reviewed_at": "2026-12-17T23:41:10Z",
     "coverage": {
       "verdict": "pass",
-      "note": "One image for each feature the README lists: preparation, starting conditions, starter kit, rule presets, world rules, settings and the start of Survival. Preparation and day one share a camera as a before and after pair; every other scene differs."
+      "note": "One image for each feature the README lists: the lead shows the start of Survival with the Builder kit, then preparation, starting conditions, starter kit, rule presets, world rules and settings. Every scene differs."
     }
   },
   "images": [
     {
-      "path": "docs/screenshots/day-one.png",
+      "path": "docs/screenshots/lead.png",
       "kind": "capture",
-      "sha256": "7100de57e37b3e55b06f768e05ef73e1ebdac3cd0e7cea544139c4e675cdacc5",
+      "sha256": "b643ef4e2ca51dc0f1c90155a0b9a149e942421aef761a06616307ef00ca92b7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -31,12 +31,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Survival at noon in the cherry grove with the Traveller kit in the hotbar, full hearts and hunger, no hand or chat. The HUD is part of the subject."
+      "note": "First sunrise after a Midnight start: the player holds the stone axe beside a plank and cobblestone lean-to with torches and a crafting table, the rest of the Builder kit laid out on a deck, a cherry tree behind and the sun rising over a cherry ridge. No HUD, no specks."
     },
     {
       "path": "docs/screenshots/preparation.png",
       "kind": "capture",
-      "sha256": "af20bd73af4c911f79cde3f460b5fe9bdc30434049826909b9a75d40aef70146",
+      "sha256": "62a5f7bd30600d2bce3649411f0d7c60fea47b1feafa682b29f76dc6b9f804d5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -52,7 +52,7 @@
     {
       "path": "docs/screenshots/rule-presets.png",
       "kind": "capture",
-      "sha256": "a68221c94d4ae2233125e7a9744fcf5b871464b259d05834c1590a7696d40600",
+      "sha256": "1387cb080b5686462abad525682681a1d47486f88ebe1037fe38213d153f4b0a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -63,12 +63,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Builder rules applied and outlined, each description beside its own button with clear spacing, cherry trees and petals behind."
+      "note": "Builder rules applied and outlined, each description beside its own button, cherry trees and petals behind."
     },
     {
       "path": "docs/screenshots/settings.png",
       "kind": "capture",
-      "sha256": "c7937fc07ec44dcd4b252c023f0ac7b6b4011ff1dd4b40329257bfeb3cfcb9df",
+      "sha256": "18f283ce73770e16e13e55b667967ddbb4c35df09a7cce33f9821eeef40454a2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -79,12 +79,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Settings panel with four default buttons and Done, evenly spaced, over a cherry ridge with petals in front and a rabbit at the right."
+      "note": "Settings panel with four default buttons and Done, evenly spaced, over a cherry ridge with petals in front."
     },
     {
       "path": "docs/screenshots/starter-kit.png",
       "kind": "capture",
-      "sha256": "86b46d994bef8c24e9f71d0a0119ee0884b070a9e3e37aa3d146119d9e8858f1",
+      "sha256": "fac434d1754bd84d3094bddd716c0b2c71ce9b43de2837d573bc2d90098ab3bc",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -95,12 +95,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Traveller kit outlined, its four items and counts shown in a vanilla hotbar with one description line. Forest hills and a birch behind. Empty slots take a slight olive tint from the translucent vanilla texture."
+      "note": "Traveller kit outlined, its four items and counts in a vanilla hotbar with one description line, forest hills and a birch behind."
     },
     {
       "path": "docs/screenshots/starting-conditions.png",
       "kind": "capture",
-      "sha256": "3dc1c6789bb51bedae0623b116664a2aa1db0b610f871b92a397642e690a1a56",
+      "sha256": "f332655dc10a7af1147d2c0b0a5c08fe13dfef4e8d4e009f71ab064d12fa5dc0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -111,7 +111,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Day starts: Sunset selected with the whole square sun and orange sky visible beside the panel and the sea below it. The ground is dusky but still readable."
+      "note": "Day starts: Sunset selected with the low sun and warm sky beside the panel and the sea below. The ground is dusky but readable."
     },
     {
       "path": "docs/screenshots/world-rules.png",
