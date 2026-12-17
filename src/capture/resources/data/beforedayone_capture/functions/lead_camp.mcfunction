@@ -470,7 +470,9 @@ kill @e[type=item]
 summon item 680.5 111.1 -749.4 {Item:{id:"minecraft:oak_planks",Count:8b},PickupDelay:32767s,Motion:[0.0d,0.0d,0.0d]}
 summon item 680.7 111.1 -748.4 {Item:{id:"minecraft:cobblestone",Count:19b},PickupDelay:32767s,Motion:[0.0d,0.0d,0.0d]}
 summon item 681.2 111.1 -747.5 {Item:{id:"minecraft:torch",Count:3b},PickupDelay:32767s,Motion:[0.0d,0.0d,0.0d]}
-summon item 681.6 111.1 -748.9 {Item:{id:"minecraft:stone_pickaxe",Count:1b},PickupDelay:32767s,Motion:[0.0d,0.0d,0.0d]}
+# A dropped tool spins from a random angle and can face the camera edge on, so the pickaxe is a
+# display with a fixed angle, shown and shadowed the way a dropped item is.
+summon item_display 681.6 111.25 -748.9 {item:{id:"minecraft:stone_pickaxe",Count:1b},item_display:"ground",Rotation:[140.0f,0.0f],shadow_radius:0.15f,shadow_strength:0.75f}
 
 # The player holds the axe and has laid the rest of the kit out.
 clear @a
