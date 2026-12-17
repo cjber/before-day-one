@@ -1,12 +1,15 @@
 # The lead store scene: the first sunrise after a Midnight start with the Builder kit.
 # Every block and item here comes out of that kit: 32 oak planks, 32 cobblestone, 8 torches, a crafting table,
 # a stone pickaxe and a stone axe. Placed and laid out counts add up to exactly those numbers.
+kill @e[type=!player]
 gamerule doDaylightCycle false
 gamerule doWeatherCycle false
 gamerule doMobSpawning false
+# Leaves cut off from their trunks below would otherwise decay and drop saplings into the shot.
+gamerule randomTickSpeed 0
 time set 23600
 
-# Cut a level shelf with a gentle bank into the natural slope, and open the sky above the camp.
+# Cut a level shelf with a gentle bank into the natural slope.
 fill 677 111 -755 689 125 -747 air replace #beforedayone_capture:hillside
 fill 677 111 -746 678 125 -746 air replace #beforedayone_capture:hillside
 fill 680 111 -746 680 125 -746 air replace #beforedayone_capture:hillside
@@ -263,10 +266,106 @@ fill 688 118 -738 688 118 -738 grass_block replace #beforedayone_capture:hillsid
 fill 674 119 -739 674 119 -739 grass_block replace #beforedayone_capture:hillside
 fill 676 119 -738 676 119 -738 grass_block replace #beforedayone_capture:hillside
 fill 674 120 -738 674 120 -738 grass_block replace #beforedayone_capture:hillside
-fill 679 112 -756 693 135 -733 air replace #minecraft:cherry_logs
-fill 679 112 -756 693 135 -733 air replace minecraft:cherry_leaves
 
-# Wild plants on the shelf and the bank.
+# Cherry trees in this grove generate differently depending on chunk load order,
+# so clear the ones around the camp and grow a single tree behind the lean-to.
+fill 662 111 -770 700 140 -761 air replace minecraft:cherry_log
+fill 662 111 -760 700 140 -751 air replace minecraft:cherry_log
+fill 662 111 -750 700 140 -741 air replace minecraft:cherry_log
+fill 662 111 -740 700 140 -730 air replace minecraft:cherry_log
+fill 662 111 -770 700 140 -761 air replace minecraft:cherry_leaves
+fill 662 111 -760 700 140 -751 air replace minecraft:cherry_leaves
+fill 662 111 -750 700 140 -741 air replace minecraft:cherry_leaves
+fill 662 111 -740 700 140 -730 air replace minecraft:cherry_leaves
+fill 689 112 -745 689 116 -745 cherry_log[axis=y]
+setblock 686 117 -745 cherry_leaves[persistent=true] keep
+setblock 687 117 -748 cherry_leaves[persistent=true] keep
+setblock 687 116 -747 cherry_leaves[persistent=true] keep
+setblock 687 117 -747 cherry_leaves[persistent=true] keep
+setblock 687 118 -747 cherry_leaves[persistent=true] keep
+setblock 687 116 -746 cherry_leaves[persistent=true] keep
+setblock 687 117 -746 cherry_leaves[persistent=true] keep
+setblock 687 118 -746 cherry_leaves[persistent=true] keep
+setblock 687 116 -745 cherry_leaves[persistent=true] keep
+setblock 687 117 -745 cherry_leaves[persistent=true] keep
+setblock 687 118 -745 cherry_leaves[persistent=true] keep
+setblock 687 117 -744 cherry_leaves[persistent=true] keep
+setblock 687 116 -743 cherry_leaves[persistent=true] keep
+setblock 687 117 -743 cherry_leaves[persistent=true] keep
+setblock 687 118 -743 cherry_leaves[persistent=true] keep
+setblock 687 117 -742 cherry_leaves[persistent=true] keep
+setblock 688 117 -748 cherry_leaves[persistent=true] keep
+setblock 688 116 -747 cherry_leaves[persistent=true] keep
+setblock 688 117 -747 cherry_leaves[persistent=true] keep
+setblock 688 116 -746 cherry_leaves[persistent=true] keep
+setblock 688 117 -746 cherry_leaves[persistent=true] keep
+setblock 688 118 -746 cherry_leaves[persistent=true] keep
+setblock 688 116 -745 cherry_leaves[persistent=true] keep
+setblock 688 117 -745 cherry_leaves[persistent=true] keep
+setblock 688 118 -745 cherry_leaves[persistent=true] keep
+setblock 688 116 -744 cherry_leaves[persistent=true] keep
+setblock 688 117 -744 cherry_leaves[persistent=true] keep
+setblock 688 118 -744 cherry_leaves[persistent=true] keep
+setblock 688 117 -743 cherry_leaves[persistent=true] keep
+setblock 688 117 -742 cherry_leaves[persistent=true] keep
+setblock 689 116 -748 cherry_leaves[persistent=true] keep
+setblock 689 117 -748 cherry_leaves[persistent=true] keep
+setblock 689 116 -747 cherry_leaves[persistent=true] keep
+setblock 689 117 -747 cherry_leaves[persistent=true] keep
+setblock 689 118 -747 cherry_leaves[persistent=true] keep
+setblock 689 116 -746 cherry_leaves[persistent=true] keep
+setblock 689 117 -746 cherry_leaves[persistent=true] keep
+setblock 689 118 -746 cherry_leaves[persistent=true] keep
+setblock 689 117 -745 cherry_leaves[persistent=true] keep
+setblock 689 118 -745 cherry_leaves[persistent=true] keep
+setblock 689 116 -744 cherry_leaves[persistent=true] keep
+setblock 689 117 -744 cherry_leaves[persistent=true] keep
+setblock 689 118 -744 cherry_leaves[persistent=true] keep
+setblock 689 116 -743 cherry_leaves[persistent=true] keep
+setblock 689 117 -743 cherry_leaves[persistent=true] keep
+setblock 689 118 -743 cherry_leaves[persistent=true] keep
+setblock 689 116 -742 cherry_leaves[persistent=true] keep
+setblock 689 117 -742 cherry_leaves[persistent=true] keep
+setblock 690 116 -747 cherry_leaves[persistent=true] keep
+setblock 690 117 -747 cherry_leaves[persistent=true] keep
+setblock 690 118 -747 cherry_leaves[persistent=true] keep
+setblock 690 116 -746 cherry_leaves[persistent=true] keep
+setblock 690 117 -746 cherry_leaves[persistent=true] keep
+setblock 690 118 -746 cherry_leaves[persistent=true] keep
+setblock 690 116 -745 cherry_leaves[persistent=true] keep
+setblock 690 117 -745 cherry_leaves[persistent=true] keep
+setblock 690 118 -745 cherry_leaves[persistent=true] keep
+setblock 690 116 -744 cherry_leaves[persistent=true] keep
+setblock 690 117 -744 cherry_leaves[persistent=true] keep
+setblock 690 118 -744 cherry_leaves[persistent=true] keep
+setblock 690 117 -743 cherry_leaves[persistent=true] keep
+setblock 691 117 -748 cherry_leaves[persistent=true] keep
+setblock 691 117 -747 cherry_leaves[persistent=true] keep
+setblock 691 118 -747 cherry_leaves[persistent=true] keep
+setblock 691 116 -746 cherry_leaves[persistent=true] keep
+setblock 691 117 -746 cherry_leaves[persistent=true] keep
+setblock 691 118 -746 cherry_leaves[persistent=true] keep
+setblock 691 116 -745 cherry_leaves[persistent=true] keep
+setblock 691 117 -745 cherry_leaves[persistent=true] keep
+setblock 691 118 -745 cherry_leaves[persistent=true] keep
+setblock 691 116 -744 cherry_leaves[persistent=true] keep
+setblock 691 117 -744 cherry_leaves[persistent=true] keep
+setblock 691 118 -744 cherry_leaves[persistent=true] keep
+setblock 691 116 -743 cherry_leaves[persistent=true] keep
+setblock 691 117 -743 cherry_leaves[persistent=true] keep
+setblock 691 118 -743 cherry_leaves[persistent=true] keep
+setblock 691 117 -742 cherry_leaves[persistent=true] keep
+setblock 692 117 -746 cherry_leaves[persistent=true] keep
+setblock 692 116 -745 cherry_leaves[persistent=true] keep
+setblock 692 117 -745 cherry_leaves[persistent=true] keep
+setblock 692 118 -745 cherry_leaves[persistent=true] keep
+setblock 692 117 -744 cherry_leaves[persistent=true] keep
+setblock 687 115 -745 cherry_leaves[persistent=true] keep
+setblock 688 115 -744 cherry_leaves[persistent=true] keep
+setblock 689 115 -747 cherry_leaves[persistent=true] keep
+setblock 691 115 -745 cherry_leaves[persistent=true] keep
+
+# Wild plants on the shelf and the bank. Where the natural slope sits below the cut there is no grass to grow on.
 setblock 679 111 -752 pink_petals[flower_amount=2]
 setblock 678 111 -749 grass
 setblock 678 111 -753 pink_petals[flower_amount=4]
@@ -277,75 +376,75 @@ setblock 686 111 -751 grass
 setblock 680 111 -752 pink_petals[flower_amount=4]
 setblock 687 111 -753 pink_petals[flower_amount=4]
 setblock 681 111 -754 pink_petals[flower_amount=2]
-setblock 674 115 -745 grass keep
-setblock 674 116 -744 grass keep
-setblock 674 118 -741 pink_petals[flower_amount=4] keep
-setblock 674 119 -740 grass keep
-setblock 675 114 -744 pink_petals[flower_amount=4] keep
-setblock 675 115 -743 grass keep
-setblock 675 117 -740 grass keep
-setblock 675 118 -739 pink_petals[flower_amount=4] keep
-setblock 676 113 -746 grass keep
-setblock 676 116 -743 grass keep
-setblock 676 116 -742 pink_petals[flower_amount=4] keep
-setblock 676 119 -739 grass keep
-setblock 676 120 -738 grass keep
-setblock 677 111 -746 grass keep
-setblock 677 111 -745 pink_petals[flower_amount=4] keep
-setblock 677 114 -742 grass keep
-setblock 677 115 -741 grass keep
-setblock 677 117 -738 grass keep
-setblock 678 112 -745 grass keep
-setblock 678 113 -744 grass keep
-setblock 678 115 -741 grass keep
-setblock 678 116 -740 grass keep
-setblock 679 114 -744 grass keep
-setblock 679 115 -743 grass keep
-setblock 679 117 -740 grass keep
-setblock 679 118 -739 grass keep
-setblock 680 114 -743 grass keep
-setblock 680 115 -742 grass keep
-setblock 680 117 -739 pink_petals[flower_amount=4] keep
-setblock 680 118 -738 grass keep
-setblock 681 113 -745 grass keep
-setblock 681 115 -742 pink_petals[flower_amount=4] keep
-setblock 681 116 -741 grass keep
-setblock 681 119 -738 grass keep
-setblock 682 111 -745 pink_petals[flower_amount=4] keep
-setblock 682 112 -744 grass keep
-setblock 682 115 -741 grass keep
-setblock 682 115 -740 pink_petals[flower_amount=4] keep
-setblock 683 113 -744 grass keep
-setblock 683 114 -743 pink_petals[flower_amount=4] keep
-setblock 683 116 -740 grass keep
-setblock 683 117 -739 grass keep
-setblock 684 115 -743 grass keep
-setblock 684 115 -742 grass keep
-setblock 684 118 -739 grass keep
-setblock 684 119 -738 grass keep
-setblock 685 111 -746 grass keep
-setblock 685 112 -745 grass keep
-setblock 685 115 -742 grass keep
-setblock 685 115 -741 grass keep
-setblock 685 118 -738 grass keep
-setblock 686 111 -745 grass keep
-setblock 686 112 -744 grass keep
-setblock 686 115 -741 grass keep
-setblock 686 115 -740 grass keep
-setblock 687 113 -744 grass keep
-setblock 687 114 -743 grass keep
-setblock 687 116 -740 pink_petals[flower_amount=4] keep
-setblock 687 117 -739 grass keep
-setblock 688 112 -746 grass keep
-setblock 688 115 -743 pink_petals[flower_amount=4] keep
-setblock 688 115 -742 grass keep
-setblock 688 118 -739 grass keep
-setblock 688 119 -738 pink_petals[flower_amount=4] keep
-setblock 689 111 -746 pink_petals[flower_amount=4] keep
-setblock 689 112 -745 grass keep
-setblock 689 115 -742 grass keep
-setblock 689 115 -741 pink_petals[flower_amount=4] keep
-setblock 689 118 -738 grass keep
+execute if block 674 114 -745 grass_block run setblock 674 115 -745 grass keep
+execute if block 674 115 -744 grass_block run setblock 674 116 -744 grass keep
+execute if block 674 117 -741 grass_block run setblock 674 118 -741 pink_petals[flower_amount=4] keep
+execute if block 674 118 -740 grass_block run setblock 674 119 -740 grass keep
+execute if block 675 113 -744 grass_block run setblock 675 114 -744 pink_petals[flower_amount=4] keep
+execute if block 675 114 -743 grass_block run setblock 675 115 -743 grass keep
+execute if block 675 116 -740 grass_block run setblock 675 117 -740 grass keep
+execute if block 675 117 -739 grass_block run setblock 675 118 -739 pink_petals[flower_amount=4] keep
+execute if block 676 112 -746 grass_block run setblock 676 113 -746 grass keep
+execute if block 676 115 -743 grass_block run setblock 676 116 -743 grass keep
+execute if block 676 115 -742 grass_block run setblock 676 116 -742 pink_petals[flower_amount=4] keep
+execute if block 676 118 -739 grass_block run setblock 676 119 -739 grass keep
+execute if block 676 119 -738 grass_block run setblock 676 120 -738 grass keep
+execute if block 677 110 -746 grass_block run setblock 677 111 -746 grass keep
+execute if block 677 110 -745 grass_block run setblock 677 111 -745 pink_petals[flower_amount=4] keep
+execute if block 677 113 -742 grass_block run setblock 677 114 -742 grass keep
+execute if block 677 114 -741 grass_block run setblock 677 115 -741 grass keep
+execute if block 677 116 -738 grass_block run setblock 677 117 -738 grass keep
+execute if block 678 111 -745 grass_block run setblock 678 112 -745 grass keep
+execute if block 678 112 -744 grass_block run setblock 678 113 -744 grass keep
+execute if block 678 114 -741 grass_block run setblock 678 115 -741 grass keep
+execute if block 678 115 -740 grass_block run setblock 678 116 -740 grass keep
+execute if block 679 113 -744 grass_block run setblock 679 114 -744 grass keep
+execute if block 679 114 -743 grass_block run setblock 679 115 -743 grass keep
+execute if block 679 116 -740 grass_block run setblock 679 117 -740 grass keep
+execute if block 679 117 -739 grass_block run setblock 679 118 -739 grass keep
+execute if block 680 113 -743 grass_block run setblock 680 114 -743 grass keep
+execute if block 680 114 -742 grass_block run setblock 680 115 -742 grass keep
+execute if block 680 116 -739 grass_block run setblock 680 117 -739 pink_petals[flower_amount=4] keep
+execute if block 680 117 -738 grass_block run setblock 680 118 -738 grass keep
+execute if block 681 112 -745 grass_block run setblock 681 113 -745 grass keep
+execute if block 681 114 -742 grass_block run setblock 681 115 -742 pink_petals[flower_amount=4] keep
+execute if block 681 115 -741 grass_block run setblock 681 116 -741 grass keep
+execute if block 681 118 -738 grass_block run setblock 681 119 -738 grass keep
+execute if block 682 110 -745 grass_block run setblock 682 111 -745 pink_petals[flower_amount=4] keep
+execute if block 682 111 -744 grass_block run setblock 682 112 -744 grass keep
+execute if block 682 114 -741 grass_block run setblock 682 115 -741 grass keep
+execute if block 682 114 -740 grass_block run setblock 682 115 -740 pink_petals[flower_amount=4] keep
+execute if block 683 112 -744 grass_block run setblock 683 113 -744 grass keep
+execute if block 683 113 -743 grass_block run setblock 683 114 -743 pink_petals[flower_amount=4] keep
+execute if block 683 115 -740 grass_block run setblock 683 116 -740 grass keep
+execute if block 683 116 -739 grass_block run setblock 683 117 -739 grass keep
+execute if block 684 114 -743 grass_block run setblock 684 115 -743 grass keep
+execute if block 684 114 -742 grass_block run setblock 684 115 -742 grass keep
+execute if block 684 117 -739 grass_block run setblock 684 118 -739 grass keep
+execute if block 684 118 -738 grass_block run setblock 684 119 -738 grass keep
+execute if block 685 110 -746 grass_block run setblock 685 111 -746 grass keep
+execute if block 685 111 -745 grass_block run setblock 685 112 -745 grass keep
+execute if block 685 114 -742 grass_block run setblock 685 115 -742 grass keep
+execute if block 685 114 -741 grass_block run setblock 685 115 -741 grass keep
+execute if block 685 117 -738 grass_block run setblock 685 118 -738 grass keep
+execute if block 686 110 -745 grass_block run setblock 686 111 -745 grass keep
+execute if block 686 111 -744 grass_block run setblock 686 112 -744 grass keep
+execute if block 686 114 -741 grass_block run setblock 686 115 -741 grass keep
+execute if block 686 114 -740 grass_block run setblock 686 115 -740 grass keep
+execute if block 687 112 -744 grass_block run setblock 687 113 -744 grass keep
+execute if block 687 113 -743 grass_block run setblock 687 114 -743 grass keep
+execute if block 687 115 -740 grass_block run setblock 687 116 -740 pink_petals[flower_amount=4] keep
+execute if block 687 116 -739 grass_block run setblock 687 117 -739 grass keep
+execute if block 688 111 -746 grass_block run setblock 688 112 -746 grass keep
+execute if block 688 114 -743 grass_block run setblock 688 115 -743 pink_petals[flower_amount=4] keep
+execute if block 688 114 -742 grass_block run setblock 688 115 -742 grass keep
+execute if block 688 117 -739 grass_block run setblock 688 118 -739 grass keep
+execute if block 688 118 -738 grass_block run setblock 688 119 -738 pink_petals[flower_amount=4] keep
+execute if block 689 110 -746 grass_block run setblock 689 111 -746 pink_petals[flower_amount=4] keep
+execute if block 689 111 -745 grass_block run setblock 689 112 -745 grass keep
+execute if block 689 114 -742 grass_block run setblock 689 115 -742 grass keep
+execute if block 689 114 -741 grass_block run setblock 689 115 -741 pink_petals[flower_amount=4] keep
+execute if block 689 117 -738 grass_block run setblock 689 118 -738 grass keep
 
 # Shelter: 18 planks and 11 cobblestone.
 fill 684 114 -750 685 114 -747 oak_planks
@@ -372,7 +471,7 @@ summon item 680.5 111.1 -749.4 {Item:{id:"minecraft:oak_planks",Count:8b},Pickup
 summon item 680.7 111.1 -748.4 {Item:{id:"minecraft:cobblestone",Count:19b},PickupDelay:32767s,Motion:[0.0d,0.0d,0.0d]}
 summon item 681.2 111.1 -747.5 {Item:{id:"minecraft:torch",Count:3b},PickupDelay:32767s,Motion:[0.0d,0.0d,0.0d]}
 summon item 681.6 111.1 -748.9 {Item:{id:"minecraft:stone_pickaxe",Count:1b},PickupDelay:32767s,Motion:[0.0d,0.0d,0.0d]}
-summon item 680.3 111.1 -749.0 {Item:{id:"minecraft:stone_axe",Count:1b},PickupDelay:32767s,Motion:[0.0d,0.0d,0.0d]}
 
-# The player has laid the whole kit out.
+# The player holds the axe and has laid the rest of the kit out.
 clear @a
+give @a stone_axe

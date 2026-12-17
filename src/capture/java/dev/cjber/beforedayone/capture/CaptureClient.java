@@ -12,6 +12,8 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.option.ParticlesMode;
 import net.minecraft.client.option.Perspective;
 import net.minecraft.client.tutorial.TutorialStep;
 import net.minecraft.client.util.ScreenshotRecorder;
@@ -50,10 +52,10 @@ public final class CaptureClient implements ClientModInitializer {
   private static final Viewpoint CHERRY_VALLEY = new Viewpoint(672.5, 122, -735.5, 290, 5);
   private static final Viewpoint FLOWER_LAKE = new Viewpoint(576.5, 84, -527.5, 180, 5);
   private static final Viewpoint WEST_COAST = new Viewpoint(576.5, 83, -495.5, 50, 10);
-  private static final Viewpoint LEAD_CAMP = new Viewpoint(681.5, 111, -751.4, -95, 0);
+  private static final Viewpoint LEAD_CAMP = new Viewpoint(681.5, 111, -751.4, -40, 0);
   private static final CaptureCamera LEAD_CAMERA =
-      new CaptureCamera(new Vec3d(676, 112.7, -752.9), -72, -1);
-  private static final int LEAD_FOV = 55;
+      new CaptureCamera(new Vec3d(674.5, 113.8, -752.5), -78, 5);
+  private static final int LEAD_FOV = 50;
 
   /** Runs once {@code settle} ticks have passed, then every tick until the action returns true. */
   private record Step(String name, int settle, Predicate<MinecraftClient> action) {}
@@ -153,6 +155,10 @@ public final class CaptureClient implements ClientModInitializer {
         "lead camera",
         5,
         client -> {
+          // A teleport turns only the head; the body keeps its old yaw and can hide the held axe.
+          ClientPlayerEntity player = client.player;
+          player.setBodyYaw(player.getYaw());
+          player.prevBodyYaw = player.getYaw();
           client.options.setPerspective(Perspective.THIRD_PERSON_BACK);
           client.options.getFov().setValue(LEAD_FOV);
           LEAD_CAMERA.activate();
@@ -304,6 +310,8 @@ public final class CaptureClient implements ClientModInitializer {
     client.options.pauseOnLostFocus = false;
     client.options.getViewDistance().setValue(VIEW_DISTANCE);
     client.options.hudHidden = true;
+    // Torch smoke reads as black specks in a still image.
+    client.options.getParticles().setValue(ParticlesMode.MINIMAL);
     client
         .createIntegratedServerLoader()
         .createAndStart(
