@@ -118,7 +118,7 @@ final class PreparationScreen extends Screen {
 
   @Override
   public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-    renderBackground(context);
+    Backdrop.render(context, width, height);
     int center = width / 2;
     int top = Math.max(64, height / 2 - 56);
     context.drawCenteredTextWithShadow(textRenderer, title, center, top - 48, 0xffffff);

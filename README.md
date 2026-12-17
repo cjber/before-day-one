@@ -7,7 +7,7 @@ Before Day One holds a new single-player Survival world frozen at spawn while yo
 
 [Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/before-day-one)
 
-![The preparation screen at spawn with starting conditions, starter kit, world rules, rule presets, mod settings and Start Survival](docs/screenshots/preparation.png)
+![The preparation screen over a frozen plains field showing Day one: Noon, Clear, Traveller kit and the preparation buttons.](docs/screenshots/preparation.png)
 
 ## Play
 
@@ -23,7 +23,7 @@ Before Day One holds a new single-player Survival world frozen at spawn while yo
 
 Choose Morning, Noon, Sunset or Midnight for the start of day one, and Clear, Rain or Thunder for its weather. The frozen world shows the chosen time of day behind the screen. The saved time and weather are applied when you choose Start Survival.
 
-![The starting conditions screen with day start and weather options over the frozen world](docs/screenshots/starting-conditions.png)
+![The starting conditions screen with Day starts: Noon and Weather: Clear over a frozen plains field in daylight.](docs/screenshots/starting-conditions.png)
 
 ## Starter kits
 
@@ -37,7 +37,7 @@ Kits give a small set of vanilla items on Start Survival:
 
 No starter kit leaves your inventory empty. The screen shows the items and counts for each kit before you choose.
 
-![The starter kit screen with Traveller kit selected and its item preview](docs/screenshots/starter-kit.png)
+![The starter kit screen with Traveller kit selected and the item preview showing Bread x4, Torch x8, Oak Planks x16, Compass x1.](docs/screenshots/starter-kit.png)
 
 ## Rule presets
 
@@ -49,7 +49,7 @@ Rule presets set a group of vanilla game rules in one click:
 
 After a preset you can open **World rules** and change any rule by hand.
 
-![The rule presets screen with Builder rules applied](docs/screenshots/rule-presets.png)
+![The rule presets screen with Builder rules applied and highlighted.](docs/screenshots/rule-presets.png)
 
 ## Compatibility
 
@@ -59,7 +59,7 @@ After a preset you can open **World rules** and change any rule by hand.
 - Opening the world to LAN is blocked while your world is frozen, then works after Start Survival.
 - Preparation state and choices are stored in the save with defaults if missing. Removing the mod leaves existing worlds loadable.
 
-![Day one in Survival with the Traveller kit in the hotbar after Start Survival](docs/screenshots/day-one.png)
+![Day one in Survival at noon in a plains landscape with the Traveller kit in the hotbar after Start Survival.](docs/screenshots/day-one.png)
 
 ## Build from source
 

@@ -10,7 +10,11 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 - Starter kits (Traveller, Builder, Farmer and none) with an item preview; the chosen kit items are added to the player's inventory on Start Survival.
 - Rule presets screen with Default rules, Builder rules and Challenging rules; every rule remains editable afterwards.
 - Preparation summary line; start time, weather and starter kit choices are saved with the world and restored when it reloads.
-- Screenshot capture mode and `scripts/capture.sh` to rebuild the gallery from a fixed seed world on Xvfb.
+- Test-only capture client and `scripts/capture.sh` to rebuild the gallery from a fixed seed world on Xvfb.
+
+### Changed
+
+- Lighter backdrop on the preparation screens so the frozen world shows through.
 
 ## [1.0.0]
 

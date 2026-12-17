@@ -70,7 +70,7 @@ final class StarterKitScreen extends Screen {
 
   @Override
   public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-    renderBackground(context);
+    Backdrop.render(context, width, height);
     int center = width / 2;
     int top = height / 2 - 78;
     context.drawCenteredTextWithShadow(textRenderer, title, center, top - 22, 0xffffff);

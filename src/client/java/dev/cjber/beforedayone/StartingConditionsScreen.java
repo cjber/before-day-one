@@ -67,7 +67,7 @@ final class StartingConditionsScreen extends Screen {
 
   @Override
   public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-    renderBackground(context);
+    Backdrop.render(context, width, height);
     int center = width / 2;
     context.drawCenteredTextWithShadow(textRenderer, title, center, height / 2 - 72, 0xffffff);
     context.drawCenteredTextWithShadow(

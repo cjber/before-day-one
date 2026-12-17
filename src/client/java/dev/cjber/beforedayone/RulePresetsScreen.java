@@ -58,7 +58,7 @@ final class RulePresetsScreen extends Screen {
 
   @Override
   public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-    renderBackground(context);
+    Backdrop.render(context, width, height);
     int center = width / 2;
     int top = height / 2 - 64;
     context.drawCenteredTextWithShadow(textRenderer, title, center, top - 36, 0xffffff);

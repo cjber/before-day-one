@@ -7,7 +7,6 @@ import net.minecraft.server.integrated.IntegratedServer;
 public final class BeforeDayOneClient implements ClientModInitializer {
   @Override
   public void onInitializeClient() {
-    CaptureMode.init();
     ClientTickEvents.END_CLIENT_TICK.register(client -> {
       IntegratedServer server = client.getServer();
       if (server != null

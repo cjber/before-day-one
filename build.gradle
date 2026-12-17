@@ -13,6 +13,31 @@ loom {
     }
 }
 
+sourceSets {
+    capture {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+        runtimeClasspath += output + compileClasspath + sourceSets.main.runtimeClasspath
+        runtimeClasspath += sourceSets.client.runtimeClasspath
+    }
+}
+
+loom {
+    mods {
+        beforedayone_capture {
+            sourceSet sourceSets.capture
+        }
+    }
+    runs {
+        captureClient {
+            client()
+            name 'Before Day One Capture Client'
+            source sourceSets.capture
+            runDir 'run'
+        }
+    }
+}
+
 repositories {
     maven { url = 'https://maven.terraformersmc.com/releases/' }
 }

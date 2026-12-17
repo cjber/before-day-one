@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "beforedayone_capture",
+  "version": "1.0.0",
+  "name": "Before Day One Capture",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.cjber.beforedayone.capture.CaptureClient"
+    ]
+  },
+  "depends": {
+    "beforedayone": "*",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.20.1",
+    "fabric-api": "*"
+  }
+}
