@@ -13,7 +13,7 @@ public final class RulePresets {
       rules.setAllValues(new GameRules(), server);
       return;
     }
-    GameRules edited = rules.copy();
+    GameRules edited = new GameRules();
     for (Map.Entry<WorldRule, Boolean> change : preset.changes().entrySet()) {
       edited.get(key(change.getKey())).set(change.getValue(), null);
     }
@@ -23,11 +23,8 @@ public final class RulePresets {
   private static GameRules.Key<GameRules.BooleanRule> key(WorldRule rule) {
     return switch (rule) {
       case KEEP_INVENTORY -> GameRules.KEEP_INVENTORY;
-      case DO_MOB_SPAWNING -> GameRules.DO_MOB_SPAWNING;
       case DO_MOB_GRIEFING -> GameRules.DO_MOB_GRIEFING;
       case DO_FIRE_TICK -> GameRules.DO_FIRE_TICK;
-      case DO_DAYLIGHT_CYCLE -> GameRules.DO_DAYLIGHT_CYCLE;
-      case DO_WEATHER_CYCLE -> GameRules.DO_WEATHER_CYCLE;
       case NATURAL_REGENERATION -> GameRules.NATURAL_REGENERATION;
       case DO_IMMEDIATE_RESPAWN -> GameRules.DO_IMMEDIATE_RESPAWN;
       case DISABLE_RAIDS -> GameRules.DISABLE_RAIDS;

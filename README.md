@@ -49,8 +49,8 @@ The Starter kit screen with the Traveller kit preview.
 Choose **World rules** to open the game's rule editor and change any rule by hand. Choose **Rule presets** to set a group of rules in one click:
 
 - **Default rules** resets every game rule to its vanilla value.
-- **Builder rules** turns keep inventory on and turns mob griefing, fire spread and raids off.
-- **Challenging rules** turns keep inventory, natural regeneration and immediate respawn off, and turns mob griefing, fire spread, raids, damage rules, insomnia, patrols and traders on.
+- **Builder rules** starts from the vanilla rules, then turns keep inventory on and turns mob griefing, fire spread and raids off.
+- **Challenging rules** starts from the vanilla rules, then turns keep inventory, natural regeneration and immediate respawn off, and turns mob griefing, fire spread, raids, damage rules, insomnia, patrols and traders on.
 
 Every rule stays editable from **World rules** after you apply a preset.
 

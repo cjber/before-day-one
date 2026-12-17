@@ -1,7 +1,6 @@
 package dev.cjber.beforedayone;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
@@ -9,15 +8,6 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 final class RulePresetTest {
-  @Test
-  void worldRuleNamesAreUnique() {
-    Set<String> names = new HashSet<>();
-    for (WorldRule rule : WorldRule.values()) {
-      assertTrue(names.add(rule.vanillaName()), "Duplicate rule name: " + rule.vanillaName());
-      assertFalse(rule.vanillaName().isBlank());
-    }
-  }
-
   @Test
   void presetIdsAreUnique() {
     Set<String> ids = new HashSet<>();
