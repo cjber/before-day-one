@@ -9,6 +9,7 @@
       "dev.cjber.beforedayone.capture.CaptureClient"
     ]
   },
+  "mixins": ["beforedayone_capture.mixins.json"],
   "depends": {
     "beforedayone": "*",
     "fabricloader": ">=0.20.1",

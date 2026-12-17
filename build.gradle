@@ -39,6 +39,8 @@ loom {
             name 'Before Day One Capture Client'
             source sourceSets.capture
             runDir 'run'
+            // The offline name picks the default skin, so a fixed one keeps it the same in every run.
+            programArgs '--username', 'Ranger'
         }
     }
 }
