@@ -1,16 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "8f290333e9260ceae7b4d944ca306ef7e3ac730b0c91537afcba6d1392d2a685",
-  "source_commit": "0e33917ac6819b4d8cb0b41ca88ef9c9e1a23e72",
+  "input_digest": "457323d1be25cde9683940f2f246838d14f828eaa3025558ec38f686ae1fea52",
+  "digest_scheme": 3,
+  "source_commit": "14e315192eaa5101815d112886feb8eb9dd85a0e",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/before-day-one/actions/runs/50284434127",
-    "finished_at": "2026-12-18T11:23:34Z"
+    "where": "https://github.com/cjber/before-day-one/actions/runs/50377935398",
+    "finished_at": "2026-12-18T20:08:26Z"
   },
   "review": {
-    "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-18T11:29:40Z",
+    "reviewer": "model:claude-opus-5-5",
+    "reviewed_at": "2026-12-18T20:09:19Z",
     "coverage": {
       "verdict": "pass",
       "note": "the camp, crate, bedroll, preparation, conditions, kits, presets, rules and settings are each shown"
@@ -20,7 +21,7 @@
     {
       "path": "docs/screenshots/camp-crate.png",
       "kind": "capture",
-      "sha256": "5865b25ef95f05253029e0d8a649ef3f54bed79461e4d4340868b21a8221ea08",
+      "sha256": "9cfbabf3f27d812b9bee0d48b8fc49080d7da34a6c790a9aa8c32a2dde803e55",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +33,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Supply Crate screen holding the Builder kit over the dimmed camp."
+      "note": "Supply Crate screen holding the Builder kit (planks, cobblestone, tools, crafting table, torches) over the dimmed camp."
     },
     {
       "path": "docs/screenshots/lead.png",
       "kind": "capture",
-      "sha256": "3119dbffa843205b148adc178a94723c45823a074eafdffb8146bc8fc1b082f8",
+      "sha256": "6e1d57783f037e00122af9b965fc2cf967f0b1d389cd8079ec12dbbf618ebb7b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -54,7 +55,7 @@
     {
       "path": "docs/screenshots/preparation.png",
       "kind": "capture",
-      "sha256": "376444179df44a5b013804c3329e76192911d20f2e31170b79bc4a356f020e8c",
+      "sha256": "8d8977d1c79e2c76ce521869b3c46f41f2c67d6fc9cb358be390ae3e6437e19e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -71,7 +72,7 @@
     {
       "path": "docs/screenshots/rule-presets.png",
       "kind": "capture",
-      "sha256": "770bfefc5a5d27b10605dc02bc353ab96e3e07027c9ec69b3f6b22681dd47772",
+      "sha256": "e3b932e71e4ad4ec731ba9a4473faed9e991f7ea5882a72646714276b8c09a21",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -88,7 +89,7 @@
     {
       "path": "docs/screenshots/settings.png",
       "kind": "capture",
-      "sha256": "37f92f31afb882979f9990a3de73758a8c2b9b83a9d7ae21f1889ed374b7a244",
+      "sha256": "f8fd6553eb65fcbea9e1bab87f9f192f806d7112f0ae4d6fd766ffe9d1c7e294",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -105,7 +106,7 @@
     {
       "path": "docs/screenshots/starter-kit.png",
       "kind": "capture",
-      "sha256": "d0aca5d688aa073f4594626b32ae853f91dfd30d6f83ea00f4c56101da31471e",
+      "sha256": "8bf7e5d85e6e3a0b7c9aeb7ac73639047da6d2b1f2e3020d2d23c0bd153cee51",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -122,7 +123,7 @@
     {
       "path": "docs/screenshots/starting-conditions.png",
       "kind": "capture",
-      "sha256": "80399fbe527609d74c3478e9bc2dfe80634e1f462475b43d75e96b237eaf9185",
+      "sha256": "49b59f17344bcd6481629e1fe2d00de06fb221740c733b459f45279ac8adcd4c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
