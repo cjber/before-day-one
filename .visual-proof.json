@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "0ac1cccdccadb6abfcfede5449e7ad31246768acd86bf10ce9930de9b5b06e8a",
-  "source_commit": "e744b15f544d2843a9a60f676b379d1c87e4bbe3",
+  "input_digest": "8f290333e9260ceae7b4d944ca306ef7e3ac730b0c91537afcba6d1392d2a685",
+  "source_commit": "0e33917ac6819b4d8cb0b41ca88ef9c9e1a23e72",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/before-day-one/actions/runs/50184474077",
-    "finished_at": "2026-12-17T23:39:52Z"
+    "where": "https://github.com/cjber/before-day-one/actions/runs/50284434127",
+    "finished_at": "2026-12-18T11:23:34Z"
   },
   "review": {
-    "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-17T23:41:10Z",
+    "reviewer": "model:claude-sonnet-5-5",
+    "reviewed_at": "2026-12-18T11:29:40Z",
     "coverage": {
       "verdict": "pass",
-      "note": "One image for each feature the README lists: the lead shows the start of Survival with the Builder kit, then preparation, starting conditions, starter kit, rule presets, world rules and settings. Every scene differs."
+      "note": "the camp, crate, bedroll, preparation, conditions, kits, presets, rules and settings are each shown"
     }
   },
   "images": [
     {
-      "path": "docs/screenshots/lead.png",
+      "path": "docs/screenshots/camp-crate.png",
       "kind": "capture",
-      "sha256": "b643ef4e2ca51dc0f1c90155a0b9a149e942421aef761a06616307ef00ca92b7",
+      "sha256": "5865b25ef95f05253029e0d8a649ef3f54bed79461e4d4340868b21a8221ea08",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -29,14 +29,32 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "First sunrise after a Midnight start: the player holds the stone axe beside a plank and cobblestone lean-to with torches and a crafting table, the rest of the Builder kit laid out on a deck, a cherry tree behind and the sun rising over a cherry ridge. No HUD, no specks."
+      "note": "Supply Crate screen holding the Builder kit over the dimmed camp."
+    },
+    {
+      "path": "docs/screenshots/lead.png",
+      "kind": "capture",
+      "sha256": "3119dbffa843205b148adc178a94723c45823a074eafdffb8146bc8fc1b082f8",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
+      },
+      "note": "Camp at sunrise: campfire, Supply Crate, Bedroll and the player all clear, sun and smoke in the sky."
     },
     {
       "path": "docs/screenshots/preparation.png",
       "kind": "capture",
-      "sha256": "62a5f7bd30600d2bce3649411f0d7c60fea47b1feafa682b29f76dc6b9f804d5",
+      "sha256": "376444179df44a5b013804c3329e76192911d20f2e31170b79bc4a356f020e8c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -45,14 +63,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Preparation panel centred over a cherry grove hillside, summary line and all seven buttons readable, HUD hidden."
+      "note": "Preparation panel over the frozen cherry grove."
     },
     {
       "path": "docs/screenshots/rule-presets.png",
       "kind": "capture",
-      "sha256": "1387cb080b5686462abad525682681a1d47486f88ebe1037fe38213d153f4b0a",
+      "sha256": "770bfefc5a5d27b10605dc02bc353ab96e3e07027c9ec69b3f6b22681dd47772",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -61,14 +80,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Builder rules applied and outlined, each description beside its own button, cherry trees and petals behind."
+      "note": "Builder rules applied with descriptions."
     },
     {
       "path": "docs/screenshots/settings.png",
       "kind": "capture",
-      "sha256": "18f283ce73770e16e13e55b667967ddbb4c35df09a7cce33f9821eeef40454a2",
+      "sha256": "37f92f31afb882979f9990a3de73758a8c2b9b83a9d7ae21f1889ed374b7a244",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -77,14 +97,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Settings panel with four default buttons and Done, evenly spaced, over a cherry ridge with petals in front."
+      "note": "Settings with defaults including starting camp."
     },
     {
       "path": "docs/screenshots/starter-kit.png",
       "kind": "capture",
-      "sha256": "fac434d1754bd84d3094bddd716c0b2c71ce9b43de2837d573bc2d90098ab3bc",
+      "sha256": "d0aca5d688aa073f4594626b32ae853f91dfd30d6f83ea00f4c56101da31471e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -93,14 +114,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Traveller kit outlined, its four items and counts in a vanilla hotbar with one description line, forest hills and a birch behind."
+      "note": "Traveller kit shown in a hotbar."
     },
     {
       "path": "docs/screenshots/starting-conditions.png",
       "kind": "capture",
-      "sha256": "f332655dc10a7af1147d2c0b0a5c08fe13dfef4e8d4e009f71ab064d12fa5dc0",
+      "sha256": "80399fbe527609d74c3478e9bc2dfe80634e1f462475b43d75e96b237eaf9185",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -109,9 +131,10 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Day starts: Sunset selected with the low sun and warm sky beside the panel and the sea below. The ground is dusky but readable."
+      "note": "Starting conditions with Sunset and Starting camp On."
     },
     {
       "path": "docs/screenshots/world-rules.png",
@@ -125,18 +148,28 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "The vanilla rule editor the World rules button opens, with Keep inventory after death on from Builder rules. Plain and dark because it is the vanilla dirt screen, but every row is readable."
+      "note": "Vanilla rule editor."
     },
     {
       "path": "media/icon-400.png",
       "kind": "icon",
-      "sha256": "eaa6e575f2109164056b14ee8428feecac60f121d7eae4a21b29a85391669ad8",
+      "sha256": "3a2586a6dac705afe66990edee5b9f1388c643d79d778a0b66c94953ade32249",
       "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "One large pixel art rising sun on a grass strip with a flat navy background. Reads clearly at 64 px."
+      "note": "The Supply Crate sprite with the rolled Bedroll sprite in front on a flat dusk-blue background, readable at 64 px."
     }
   ]
 }

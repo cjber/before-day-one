@@ -36,7 +36,7 @@ abstract class MinecraftServerMixin implements Preparation.Session {
         return;
       }
       Preparation state = Preparation.load(world.getPersistentStateManager());
-      state.begin(config.startTime(), config.weather(), config.starterKit());
+      state.begin(config.startTime(), config.weather(), config.starterKit(), config.startingCamp());
       state.applyStartConditions(world);
     }
   }

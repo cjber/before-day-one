@@ -6,6 +6,9 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ### Added
 
+- Starting camp: a choice on the Starting conditions screen (and a `startingCamp` config default, off) that builds a camp beside you on Start Survival, with a Supply Crate holding the starter kit, a Bedroll set as your respawn point and a lit campfire.
+- Supply Crate block: a 27-slot crate that keeps its contents when mined. Craft it from four planks and four sticks.
+- Bedroll block: right-click to set your respawn point. It does not skip the night, and breaking it clears the respawn point. Craft it from three wool and three string.
 - Starting conditions screen to pick when day one begins (Morning, Noon, Sunset or Midnight) and its weather (Clear, Rain or Thunder); the time of day shows in the frozen world and both apply when Survival starts.
 - Starter kits (Traveller, Builder, Farmer and none) with an item preview that shows each name on hover; the chosen kit items are added to the player's inventory on Start Survival.
 - Rule presets screen with Default rules, Builder rules and Challenging rules; every rule remains editable afterwards.
@@ -15,7 +18,7 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ### Changed
 
-- New hand-drawn icon of the rising sun.
+- New icon made from the Supply Crate and Bedroll textures.
 - Every screen sits in a vanilla-style panel with readable, wrapped text and even spacing, and fits the smallest window at each GUI scale. The frozen world shows around the panel.
 
 ## [1.0.0]

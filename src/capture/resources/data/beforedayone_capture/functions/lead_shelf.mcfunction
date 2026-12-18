@@ -1,14 +1,5 @@
-# The lead store scene: the first sunrise after a Midnight start with the Builder kit.
-# Every block and item here comes out of that kit: 32 oak planks, 32 cobblestone, 8 torches, a crafting table,
-# a stone pickaxe and a stone axe. Placed and laid out counts add up to exactly those numbers.
-kill @e[type=!player]
-gamerule doDaylightCycle false
-gamerule doWeatherCycle false
-gamerule doMobSpawning false
-# Leaves cut off from their trunks below would otherwise decay and drop saplings into the shot.
-gamerule randomTickSpeed 0
-time set 23600
-
+# The level shelf, the lone cherry tree and the wild plants the lead scene is staged on.
+# It runs before Start Survival, so the camp the mod builds finds level ground beside the player.
 # Cut a level shelf with a gentle bank into the natural slope.
 fill 677 111 -755 689 125 -747 air replace #beforedayone_capture:hillside
 fill 677 111 -746 678 125 -746 air replace #beforedayone_capture:hillside
@@ -445,35 +436,3 @@ execute if block 689 111 -745 grass_block run setblock 689 112 -745 grass keep
 execute if block 689 114 -742 grass_block run setblock 689 115 -742 grass keep
 execute if block 689 114 -741 grass_block run setblock 689 115 -741 pink_petals[flower_amount=4] keep
 execute if block 689 117 -738 grass_block run setblock 689 118 -738 grass keep
-
-# Shelter: 18 planks and 11 cobblestone.
-fill 684 114 -750 685 114 -747 oak_planks
-fill 686 113 -750 686 113 -747 oak_planks
-fill 684 111 -750 684 113 -750 oak_planks
-fill 684 111 -747 684 113 -747 oak_planks
-fill 686 111 -750 686 112 -747 cobblestone
-fill 685 111 -747 685 113 -747 cobblestone
-setblock 683 113 -750 wall_torch[facing=west]
-setblock 685 112 -749 wall_torch[facing=west]
-setblock 685 112 -748 wall_torch[facing=west]
-setblock 683 111 -747 crafting_table
-
-# Torch posts: 2 cobblestone.
-setblock 682 111 -754 cobblestone
-setblock 682 112 -754 torch
-setblock 685 111 -753 cobblestone
-setblock 685 112 -753 torch
-
-# The rest of the kit laid out on a floor of 6 planks.
-fill 680 110 -750 681 110 -748 oak_planks
-kill @e[type=item]
-summon item 680.5 111.1 -749.4 {Item:{id:"minecraft:oak_planks",Count:8b},PickupDelay:32767s,Motion:[0.0d,0.0d,0.0d]}
-summon item 680.7 111.1 -748.4 {Item:{id:"minecraft:cobblestone",Count:19b},PickupDelay:32767s,Motion:[0.0d,0.0d,0.0d]}
-summon item 681.2 111.1 -747.5 {Item:{id:"minecraft:torch",Count:3b},PickupDelay:32767s,Motion:[0.0d,0.0d,0.0d]}
-# A dropped tool spins from a random angle and can face the camera edge on, so the pickaxe is a
-# display with a fixed angle, shown and shadowed the way a dropped item is.
-summon item_display 681.6 111.25 -748.9 {item:{id:"minecraft:stone_pickaxe",Count:1b},item_display:"ground",Rotation:[140.0f,0.0f],shadow_radius:0.15f,shadow_strength:0.75f}
-
-# The player holds the axe and has laid the rest of the kit out.
-clear @a
-give @a stone_axe

@@ -25,25 +25,57 @@ final class ConfigScreen extends PanelScreen {
         12,
         "beforedayone.config.prepare",
         () -> config.prepareNewWorlds() ? "beforedayone.config.on" : "beforedayone.config.off",
-        c -> new ModConfig(!c.prepareNewWorlds(), c.startTime(), c.weather(), c.starterKit()));
+        c ->
+            new ModConfig(
+                !c.prepareNewWorlds(),
+                c.startTime(),
+                c.weather(),
+                c.starterKit(),
+                c.startingCamp()));
     settingRow(
         4,
         "beforedayone.config.time",
         () -> config.startTime().translationKey(),
         c ->
-            new ModConfig(c.prepareNewWorlds(), c.startTime().next(), c.weather(), c.starterKit()));
+            new ModConfig(
+                c.prepareNewWorlds(),
+                c.startTime().next(),
+                c.weather(),
+                c.starterKit(),
+                c.startingCamp()));
     settingRow(
         4,
         "beforedayone.config.weather",
         () -> config.weather().translationKey(),
         c ->
-            new ModConfig(c.prepareNewWorlds(), c.startTime(), c.weather().next(), c.starterKit()));
+            new ModConfig(
+                c.prepareNewWorlds(),
+                c.startTime(),
+                c.weather().next(),
+                c.starterKit(),
+                c.startingCamp()));
     settingRow(
         4,
         "beforedayone.config.kit",
         () -> config.starterKit().translationKey(),
         c ->
-            new ModConfig(c.prepareNewWorlds(), c.startTime(), c.weather(), c.starterKit().next()));
+            new ModConfig(
+                c.prepareNewWorlds(),
+                c.startTime(),
+                c.weather(),
+                c.starterKit().next(),
+                c.startingCamp()));
+    settingRow(
+        4,
+        "beforedayone.config.camp",
+        () -> config.startingCamp() ? "beforedayone.config.on" : "beforedayone.config.off",
+        c ->
+            new ModConfig(
+                c.prepareNewWorlds(),
+                c.startTime(),
+                c.weather(),
+                c.starterKit(),
+                !c.startingCamp()));
     doneRow();
   }
 

@@ -2,17 +2,58 @@
   "name": "Before Day One",
   "curseforge_project_id": 1879286,
   "modrinth_project_id": "NWtTdmnv",
-  "summary": "Freezes a new Survival world at spawn while you choose its rules, start time, weather and starter kit, then starts day one when you are ready.",
-  "categories": ["game-mechanics", "utility", "management"],
-  "game_versions": ["1.20.1"],
-  "loaders": ["fabric"],
+  "summary": "Freezes a new Survival world at spawn while you choose its rules, start time, weather and starter kit, then starts day one at an optional camp with a Supply Crate and Bedroll.",
+  "categories": [
+    "game-mechanics",
+    "utility",
+    "management"
+  ],
+  "game_versions": [
+    "1.20.1"
+  ],
+  "loaders": [
+    "fabric"
+  ],
   "gallery": [
-    {"file": "docs/screenshots/lead.png", "title": "First sunrise", "description": "The first sunrise after a Midnight start, with the Builder kit set up as a small camp on a cherry grove ridge. The camp was built for the shot."},
-    {"file": "docs/screenshots/preparation.png", "title": "Preparation"},
-    {"file": "docs/screenshots/starting-conditions.png", "title": "Starting conditions"},
-    {"file": "docs/screenshots/starter-kit.png", "title": "Starter kit"},
-    {"file": "docs/screenshots/rule-presets.png", "title": "Rule presets"},
-    {"file": "docs/screenshots/world-rules.png", "title": "World rules"},
-    {"file": "docs/screenshots/settings.png", "title": "Settings"}
+    {
+      "file": "docs/screenshots/lead.png",
+      "title": "Starting camp",
+      "description": "A campfire, a Supply Crate and a Bedroll on a cherry grove ridge at the first sunrise."
+    },
+    {
+      "file": "docs/screenshots/camp-crate.png",
+      "title": "Supply Crate",
+      "description": "The crate at the camp holding the Builder kit."
+    },
+    {
+      "file": "docs/screenshots/preparation.png",
+      "title": "Preparation",
+      "description": "The preparation screen over the frozen world."
+    },
+    {
+      "file": "docs/screenshots/starting-conditions.png",
+      "title": "Starting conditions",
+      "description": "Start time, weather and the starting camp."
+    },
+    {
+      "file": "docs/screenshots/starter-kit.png",
+      "title": "Starter kit",
+      "description": "The Traveller kit shown in a hotbar before you choose."
+    },
+    {
+      "file": "docs/screenshots/rule-presets.png",
+      "title": "Rule presets",
+      "description": "Builder rules applied, with a description beside each preset."
+    },
+    {
+      "file": "docs/screenshots/world-rules.png",
+      "title": "World rules",
+      "description": "The full game rule editor, opened from World rules."
+    },
+    {
+      "file": "docs/screenshots/settings.png",
+      "title": "Settings",
+      "description": "Defaults for new worlds, edited from Mod Menu."
+    }
   ]
 }

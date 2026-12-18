@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {"end": "beforedayone:block/supply_crate_top", "side": "beforedayone:block/supply_crate_side"}
+}

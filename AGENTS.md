@@ -18,6 +18,7 @@ Use a Java 25 or newer JVM to run Gradle; the jar targets Java 17. Release: set 
 - Common code (`src/main`) never imports client classes; client-only code lives in `src/client`.
 - Starting time, weather, starter kit and preset tables stay free of Minecraft types in `StartTime`, `StartWeather`, `StarterKit`, `WorldRule` and `RulePreset` so JUnit covers them. Minecraft adapters live in `StarterKitItems`, `RulePresets` and `Preparation`.
 - Config parsing and file IO stay free of Minecraft types in `ModConfig` and `ModConfigFile`; the file is `config/before-dayone.json` and every invalid field falls back to its default. `MinecraftServerMixin` reads it when a new single-player Survival world is created, and the Mod Menu `ConfigScreen` edits it.
+- The starting camp: `CampLayout` (the ring of offsets, free of Minecraft types, JUnit-tested) and `Camp` (finds level ground and places the campfire, `SupplyCrateBlock` and `BedrollBlock`). The blocks register in `ModBlocks`; their art is hand-placed 16x16 pixels (see `THIRD_PARTY.md`). With no level ground the kit goes to the inventory.
 - Preparation state lives in `Preparation` under the `beforedayone` persistent state key, with a default for every field, so removing the mod leaves saves loadable.
 - Each mixin states why the loader API cannot do the job.
 - Every player-facing change adds a bullet under `## [Unreleased]` in CHANGELOG.md.

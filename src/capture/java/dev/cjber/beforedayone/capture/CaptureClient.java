@@ -1,5 +1,6 @@
 package dev.cjber.beforedayone.capture;
 
+import dev.cjber.beforedayone.ModBlocks;
 import dev.cjber.beforedayone.ModMenuIntegration;
 import dev.cjber.beforedayone.StartTime;
 import java.io.File;
@@ -11,6 +12,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.ingame.GenericContainerScreen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.option.ParticlesMode;
@@ -21,7 +23,11 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.resource.DataConfiguration;
 import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraft.text.Text;
+import net.minecraft.util.Hand;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
+import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.Difficulty;
@@ -52,10 +58,13 @@ public final class CaptureClient implements ClientModInitializer {
   private static final Viewpoint CHERRY_VALLEY = new Viewpoint(672.5, 122, -735.5, 290, 5);
   private static final Viewpoint FLOWER_LAKE = new Viewpoint(576.5, 84, -527.5, 180, 5);
   private static final Viewpoint WEST_COAST = new Viewpoint(576.5, 83, -495.5, 50, 10);
-  private static final Viewpoint LEAD_CAMP = new Viewpoint(681.5, 111, -751.4, -40, 0);
   private static final CaptureCamera LEAD_CAMERA =
-      new CaptureCamera(new Vec3d(674.5, 113.8, -752.5), -78, 5);
+      new CaptureCamera(new Vec3d(677, 113.6, -745), -130, 12);
   private static final int LEAD_FOV = 50;
+  private static final Viewpoint LEAD_SPOT = new Viewpoint(683.5, 111, -751.5, -40, 0);
+  // The camp pieces sit two blocks from the player's block: crate east, bedroll south.
+  private static final BlockPos LEAD_CRATE = new BlockPos(685, 111, -752);
+  private static final BlockPos LEAD_BEDROLL = new BlockPos(683, 111, -750);
 
   /** Runs once {@code settle} ticks have passed, then every tick until the action returns true. */
   private record Step(String name, int settle, Predicate<MinecraftClient> action) {}
@@ -103,6 +112,9 @@ public final class CaptureClient implements ClientModInitializer {
     press("beforedayone.starting");
     chooseStart(StartTime.SUNSET);
     then("sunset sky", 5, client -> client.world.getTimeOfDay() >= StartTime.SUNSET.ticks());
+    press(
+        Text.translatable(
+            "beforedayone.camp.button", Text.translatable("beforedayone.config.off")));
     shoot("starting-conditions");
     chooseStart(StartTime.NOON);
     press("gui.done");
@@ -139,23 +151,33 @@ public final class CaptureClient implements ClientModInitializer {
     shoot("preparation");
   }
 
-  /** The first sunrise after a Midnight start, at a camp made from the Builder kit. */
+  /** The first sunrise after a Midnight start, at the camp the mod builds beside the player. */
   private void leadScene() {
     look(CHERRY_SLOPE);
     press("beforedayone.starting");
     chooseStart(StartTime.MIDNIGHT);
+    campOn();
     press("gui.done");
     press("beforedayone.kit");
     press("beforedayone.kit.builder");
     press("gui.done");
+    // The camp goes up around the player when Survival starts, so the shelf comes first.
+    command("function beforedayone_capture:lead_shelf");
+    look(LEAD_SPOT);
     press("beforedayone.start");
-    command("function beforedayone_capture:lead_camp");
-    look(LEAD_CAMP);
+    then(
+        "camp built",
+        10,
+        client ->
+            client.world.getBlockState(LEAD_CRATE).isOf(ModBlocks.SUPPLY_CRATE)
+                && client.world.getBlockState(LEAD_BEDROLL).isOf(ModBlocks.BEDROLL));
+    // Starting Survival sets the Midnight clock, so the dawn is set once it has applied.
+    command("function beforedayone_capture:lead_light");
     then(
         "lead camera",
         5,
         client -> {
-          // A teleport turns only the head; the body keeps its old yaw and can hide the held axe.
+          // A teleport turns only the head; the body keeps its old yaw.
           ClientPlayerEntity player = client.player;
           player.setBodyYaw(player.getYaw());
           player.prevBodyYaw = player.getYaw();
@@ -166,6 +188,27 @@ public final class CaptureClient implements ClientModInitializer {
         });
     awaitTerrain();
     shoot("lead");
+    then(
+        "open the crate",
+        5,
+        client -> {
+          client.interactionManager.interactBlock(
+              client.player,
+              Hand.MAIN_HAND,
+              new BlockHitResult(Vec3d.ofCenter(LEAD_CRATE), Direction.UP, LEAD_CRATE, false));
+          return true;
+        });
+    then(
+        "crate screen",
+        20,
+        client -> {
+          if (!(client.currentScreen instanceof GenericContainerScreen)) {
+            return false;
+          }
+          parkCursor(client);
+          return true;
+        });
+    shoot("camp-crate");
   }
 
   private void tick(MinecraftClient client) {
@@ -209,6 +252,27 @@ public final class CaptureClient implements ClientModInitializer {
 
   private void press(String key, String valueKey) {
     press(Text.translatable(key, Text.translatable(valueKey)));
+  }
+
+  /** Turns the Starting camp button on if it is off. */
+  private void campOn() {
+    then(
+        "camp on",
+        5,
+        client -> {
+          Text off =
+              Text.translatable(
+                  "beforedayone.camp.button", Text.translatable("beforedayone.config.off"));
+          Text on =
+              Text.translatable(
+                  "beforedayone.camp.button", Text.translatable("beforedayone.config.on"));
+          ButtonWidget button = findButton(client.currentScreen, off);
+          if (button != null) {
+            button.onPress();
+            return false;
+          }
+          return findButton(client.currentScreen, on) != null;
+        });
   }
 
   /** Cycles the start time button round to this choice. */

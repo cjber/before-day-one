@@ -1,68 +1,114 @@
-Before Day One is a Fabric mod for Minecraft Java Edition 1.20.1. It holds a new single-player Survival world frozen at spawn while you set world rules, starting conditions, a starter kit and compatible mod settings, then starts day one when you choose Start Survival. Only new Survival worlds pause, and only while Prepare new worlds is on: Creative and debug worlds skip it.
+[![Source on GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/cjber/before-day-one) [![Discord](https://img.shields.io/badge/chat-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FpHugGxRJY)
 
-![A player holding a stone axe at a small plank and cobblestone camp with torches, a crafting table and the rest of the Builder kit laid out on a deck, under a cherry tree as the sun rises over a cherry grove ridge.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/lead.png)
+Before Day One freezes a new single-player Survival world at spawn while you choose its rules, start time, weather and starter kit, then starts day one when you are ready. Turn on a starting camp and you wake beside a campfire, a Supply Crate holding your kit and a Bedroll.
 
-The first sunrise after a Midnight start, with the Builder kit set up as a small camp on a cherry grove ridge. The camp was built for the shot.
+![The player at a camp on a cherry grove ridge at sunrise, with a lit campfire, a Supply Crate and a red Bedroll on the grass.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/lead.png)
 
-## What it does
+## A starting camp
 
-Create a single-player Survival world with Fabric Loader and Fabric API. Before Day One opens as you join and holds the world before it starts running: time, weather, crops, mobs, block updates and player timers stay where they are while you use the screens. Terrain still loads around you so you can see the world you will start in, and nothing changes until you choose Start Survival.
+Turn on **Starting camp** under Starting conditions and day one begins at a small camp instead of an inventory full of items. When you choose **Start Survival**, the mod builds a lit campfire, a Supply Crate holding your starter kit and a Bedroll within a few blocks of you, on the flattest ground it can find. If the ground around you is too steep or too wet, the kit goes into your inventory as usual.
 
-Choose Save and Quit to Title before starting and your choices stay with the save; the preparation screen returns when you reopen the world. Opening the world to LAN is blocked while frozen and works after Start Survival. Existing worlds and dedicated servers run normally.
+The camp at the first sunrise: a campfire, a Supply Crate and a Bedroll.
+
+## Supply Crate
+
+The Supply Crate is a wooden storage block with 27 slots. The camp's crate starts out holding your starter kit, and you can craft more crates from planks and sticks. Mine one with an axe and its contents drop where it stood.
+
+![The Supply Crate screen with the Builder kit in the first six slots: planks, cobblestone, a stone pickaxe, a stone axe, a crafting table and torches.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/camp-crate.png)
+
+The Supply Crate holding the Builder kit.
+
+## Bedroll
+
+Right-click the Bedroll to set your respawn point to it. It works at any time of day and does not skip the night. Break it and your respawn point returns to the world spawn. Craft one from three wool and three string.
+
+## Preparation
+
+Create a single-player Survival world. Before Day One opens as you join and holds the world before it ticks: time, weather, crops, mobs, block updates and player timers stay where they are while you use the screens. Chunks and terrain still load around you, so you can see the world you will start in. Nothing changes until you choose **Start Survival**.
 
 ![The preparation screen over a frozen cherry grove, showing Day one: Noon, Clear, Traveller kit above the preparation buttons.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/preparation.png)
 
-The preparation screen over the frozen world, with the choices for day one under the title.
+The preparation screen over the frozen world.
+
+If you choose **Save and Quit to Title** before starting, your choices stay with the save and the preparation screen returns when you reopen it. Opening the world to LAN is blocked while the world is frozen, then works again after you start. Existing worlds and dedicated servers are left alone.
 
 ## Starting conditions
 
-Choose Starting conditions to set when day one begins and its weather. Pick Morning, Noon, Sunset or Midnight and Clear, Rain or Thunder. The frozen world shows the chosen time of day behind the screen, and both the time and weather apply when you choose Start Survival.
+Choose **Starting conditions** to set when day one begins, its weather and whether you start at a camp. Pick Morning, Noon, Sunset or Midnight and Clear, Rain or Thunder. The frozen world shows the chosen time of day behind the screen, and both are applied when you choose **Start Survival**.
 
-![The starting conditions screen with Day starts: Sunset and Weather: Clear, and a sunset sky over the frozen coast behind it.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/starting-conditions.png)
+![The starting conditions screen with Day starts: Sunset, Weather: Clear and Starting camp: On, and a sunset sky behind it.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/starting-conditions.png)
 
 Choosing Sunset changes the sky behind the screen straight away.
 
 ## Starter kits
 
-Choose Starter kit to start Survival with a small set of vanilla items. The screen shows the items and their counts before you choose, with each name on hover, and the kit is added to your inventory on Start Survival. Any items that do not fit are dropped at your feet.
+Choose **Starter kit** to start Survival with a small set of vanilla items. The screen shows the items and their counts before you choose, with each name on hover. The kit goes into your inventory when you choose **Start Survival**, or into the Supply Crate if you have a starting camp. Items that do not fit in your inventory are dropped at your feet.
 
-- No starter kit: nothing.
-- Traveller kit: bread x4, torches x8, oak planks x16, compass x1.
-- Builder kit: oak planks x32, cobblestone x32, stone pickaxe x1, stone axe x1, crafting table x1, torches x8.
-- Farmer kit: wheat seeds x12, bone meal x8, wooden hoe x1, bread x2, water bucket x1.
+| Kit | Items |
+|---|---|
+| No starter kit | Nothing |
+| Traveller kit | Bread x4, torches x8, oak planks x16, compass x1 |
+| Builder kit | Oak planks x32, cobblestone x32, stone pickaxe x1, stone axe x1, crafting table x1, torches x8 |
+| Farmer kit | Wheat seeds x12, bone meal x8, wooden hoe x1, bread x2, water bucket x1 |
 
 ![The starter kit screen with Traveller kit selected and its bread, torches, oak planks and compass shown in a hotbar.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/starter-kit.png)
 
 The Starter kit screen with the Traveller kit selected.
 
-## World rules and presets
+## Rule presets
 
-World rules opens the game's rule editor so you can change any rule by hand. Rule presets sets a group of rules in one click. Default rules resets every game rule to its vanilla value. Builder rules starts from the vanilla rules, then turns keep inventory on and turns mob griefing, fire spread and raids off. Challenging rules starts from the vanilla rules, then turns keep inventory, natural regeneration and immediate respawn off, and turns mob griefing, fire spread, raids, fall, fire, drowning and freeze damage, insomnia, pillager patrols and wandering traders on. You can edit individual rules after a preset.
+Choose **Rule presets** to set a group of rules in one click:
+
+- **Default rules** resets every game rule to its vanilla value.
+- **Builder rules** starts from the vanilla rules, then turns keep inventory on and turns mob griefing, fire spread and raids off.
+- **Challenging rules** starts from the vanilla rules, then turns keep inventory, natural regeneration and immediate respawn off, and turns mob griefing, fire spread, raids, damage rules, insomnia, patrols and traders on.
 
 ![The rule presets screen with Builder rules applied and a description beside each preset.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/rule-presets.png)
 
 The Rule presets screen with Builder rules applied.
 
+## World rules
+
+Choose **World rules** to open the game's rule editor and change any rule by hand. Every rule stays editable after you apply a preset.
+
 ![The game's rule editor, opened from World rules after applying Builder rules, with a list of rules and their values.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/world-rules.png)
 
-World rules opens the full rule editor. Here Builder rules have turned Keep inventory after death on.
+Builder rules have turned Keep inventory after death on.
 
-## Settings and mod settings
+## Settings
 
-The mod writes `config/before-dayone.json` with defaults for new worlds when you create a new Survival world or open its settings screen. With Mod Menu installed, Before Day One settings sets whether new worlds open the preparation screen and the default start time, weather and starter kit. Changes apply to the next new world you create; existing saves keep their choices. Unknown values fall back to defaults.
+The mod writes `config/before-dayone.json` the first time a new single-player Survival world opens. It works without editing the file. Change the file or use the **Before Day One settings** screen from Mod Menu, and the values apply to the next new world you create. Existing saves keep their own choices.
 
-With Mod Menu installed, Mod settings on the preparation screen opens Mod Menu so you can change compatible mods before starting. Each mod controls whether its settings need a restart or apply to other saves.
+| Field | Default | Meaning |
+|---|---|---|
+| `prepareNewWorlds` | `true` | Whether a new single-player Survival world opens the preparation screen. Turn this off to start new worlds without stopping at spawn. |
+| `startTime` | `"morning"` | Default starting condition: `morning`, `noon`, `sunset` or `midnight`. |
+| `weather` | `"clear"` | Default starting weather: `clear`, `rain` or `thunder`. |
+| `starterKit` | `"none"` | Default starter kit: `none`, `traveller`, `builder` or `farmer`. |
+| `startingCamp` | `false` | Whether a new world starts at a camp with the kit in a Supply Crate. |
 
-![The Before Day One settings screen with default start time Noon and default starter kit Traveller kit.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/settings.png)
+Unknown values fall back to the default for that field, and choice names ignore case and surrounding spaces.
 
-The Before Day One settings screen with defaults selected for new worlds.
+![The Before Day One settings screen with default start time Noon, default starter kit Traveller kit and default starting camp Off.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/settings.png)
 
-## Start Survival
+The Before Day One settings screen with defaults for new worlds.
 
-Choose Start Survival to apply the starting time and weather, grant the kit and let the world tick. Day one begins.
+## Mod settings
 
-## Requirements and compatibility
+With Mod Menu installed, choose **Mod settings** on the preparation screen to open Mod Menu and change compatible mods before the world starts. Each mod controls whether its settings take effect immediately, need a restart, or apply to other saves. Without Mod Menu, the button is disabled and labelled as needing Mod Menu.
 
-Requires Minecraft Java Edition 1.20.1, Fabric Loader 0.20.1 or newer, Fabric API and Java 17 or newer. Mod Menu is optional. The mod works in single-player only: dedicated servers and existing worlds run normally. Opening to LAN is blocked while frozen and works after Start Survival. Preparation state and choices are saved with the world, and removing the mod leaves worlds loadable.
+## Compatibility
 
-Source and issues: https://github.com/cjber/before-day-one
+- Minecraft Java Edition 1.20.1, Fabric Loader 0.20.1 or newer, Fabric API and Java 17 or newer.
+- Single-player only. The preparation screen and frozen world start only for a new single-player Survival world. Dedicated servers and existing worlds run normally.
+- Opening the world to LAN is blocked while frozen and works after **Start Survival**.
+- Preparation state and choices are stored in the save with defaults if missing. Removing the mod leaves worlds loadable, though Supply Crates and Bedrolls already placed disappear from the world.
+- Mod Menu is optional. It provides the **Mod settings** button in preparation and the **Before Day One settings** screen for defaults.
+
+## Support
+
+Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help or bug reports, [join me on Discord](https://discord.gg/FpHugGxRJY) or [open an issue](https://github.com/cjber/before-day-one/issues).
+
+[![Discord](https://raw.githubusercontent.com/cjber/forever-core/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![GitHub Sponsors](https://raw.githubusercontent.com/cjber/forever-core/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Ko-fi](https://raw.githubusercontent.com/cjber/forever-core/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
+
+Made by Cillian Berragan · [cillian.dev](https://cillian.dev/) · [GitHub](https://github.com/cjber)

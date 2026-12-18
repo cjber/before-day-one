@@ -88,18 +88,19 @@ final class ModConfigTest {
   @Test
   void jsonRoundTrips() {
     ModConfig config =
-        new ModConfig(false, StartTime.MIDNIGHT, StartWeather.RAIN, StarterKit.TRAVELLER);
+        new ModConfig(false, StartTime.MIDNIGHT, StartWeather.RAIN, StarterKit.TRAVELLER, true);
     String json = config.toJson();
     assertTrue(json.contains("\"prepareNewWorlds\": false"));
     assertTrue(json.contains("\"startTime\": \"midnight\""));
     assertTrue(json.contains("\"weather\": \"rain\""));
     assertTrue(json.contains("\"starterKit\": \"traveller\""));
+    assertTrue(json.contains("\"startingCamp\": true"));
     assertEquals(config, ModConfig.fromJson(json));
   }
 
   @Test
   void nullChoicesFallBackToDefaults() {
-    ModConfig config = new ModConfig(true, null, null, null);
+    ModConfig config = new ModConfig(true, null, null, null, false);
     assertEquals(StartTime.MORNING, config.startTime());
     assertEquals(StartWeather.CLEAR, config.weather());
     assertEquals(StarterKit.NONE, config.starterKit());
@@ -120,7 +121,7 @@ final class ModConfigTest {
   void savedConfigLoadsBack(@TempDir Path directory) {
     Path path = directory.resolve(ModConfigFile.FILE_NAME);
     ModConfig config =
-        new ModConfig(true, StartTime.NOON, StartWeather.THUNDER, StarterKit.BUILDER);
+        new ModConfig(true, StartTime.NOON, StartWeather.THUNDER, StarterKit.BUILDER, false);
     ModConfigFile.save(path, config);
     assertEquals(config, ModConfigFile.load(path));
   }
@@ -130,5 +131,13 @@ final class ModConfigTest {
     Path path = directory.resolve(ModConfigFile.FILE_NAME);
     Files.writeString(path, "{not json", StandardCharsets.UTF_8);
     assertEquals(ModConfig.defaults(), ModConfigFile.load(path));
+  }
+
+  @Test
+  void startingCampIsOffByDefaultAndIgnoresBadValues() {
+    assertEquals(false, ModConfig.defaults().startingCamp());
+    assertEquals(false, ModConfig.fromJson("{}").startingCamp());
+    assertEquals(false, ModConfig.fromJson("{\"startingCamp\":\"yes\"}").startingCamp());
+    assertTrue(ModConfig.fromJson("{\"startingCamp\":true}").startingCamp());
   }
 }

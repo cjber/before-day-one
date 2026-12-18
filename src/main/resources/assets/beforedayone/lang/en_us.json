@@ -8,7 +8,7 @@
   "beforedayone.start": "Start Survival",
   "beforedayone.summary": "Day one: %s, %s, %s",
   "beforedayone.starting": "Starting conditions",
-  "beforedayone.starting.hint": "Set the time of day and weather for the start of Survival.",
+  "beforedayone.starting.hint": "Set the time of day and weather for the start of Survival, and whether you wake at a camp.",
   "beforedayone.time.button": "Day starts: %s",
   "beforedayone.time.morning": "Morning",
   "beforedayone.time.noon": "Noon",
@@ -42,5 +42,11 @@
   "beforedayone.config.off": "Off",
   "beforedayone.config.time": "Default start time: %s",
   "beforedayone.config.weather": "Default weather: %s",
-  "beforedayone.config.kit": "Default starter kit: %s"
+  "beforedayone.config.kit": "Default starter kit: %s",
+  "block.beforedayone.supply_crate": "Supply Crate",
+  "block.beforedayone.bedroll": "Bedroll",
+  "block.beforedayone.bedroll.set": "Respawn point set",
+  "container.beforedayone.supply_crate": "Supply Crate",
+  "beforedayone.camp.button": "Starting camp: %s",
+  "beforedayone.config.camp": "Default starting camp: %s"
 }
