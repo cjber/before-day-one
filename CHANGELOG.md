@@ -18,7 +18,7 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ### Changed
 
-- New hand-drawn icon of the rising sun.
+- New icon made from the Supply Crate and Bedroll textures.
 - Every screen sits in a vanilla-style panel with readable, wrapped text and even spacing, and fits the smallest window at each GUI scale. The frozen world shows around the panel.
 
 ## [1.0.0]

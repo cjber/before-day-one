@@ -14,6 +14,7 @@ case "$scenes" in
   all)
     shots=(
       lead
+      camp-crate
       preparation
       starting-conditions
       starter-kit
@@ -22,7 +23,7 @@ case "$scenes" in
       settings
     )
     ;;
-  lead) shots=(lead) ;;
+  lead) shots=(lead camp-crate) ;;
   *)
     echo "Usage: scripts/capture.sh [lead]" >&2
     exit 2
