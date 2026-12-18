@@ -1,0 +1,30 @@
+{
+  "textures": {"cloth": "beforedayone:block/bedroll", "particle": "beforedayone:block/bedroll"},
+  "elements": [
+    {
+      "from": [2, 0, 1], "to": [14, 3, 14],
+      "faces": {
+        "up": {"uv": [2, 3, 14, 16], "texture": "#cloth"},
+        "north": {"uv": [2, 0, 14, 3], "texture": "#cloth"},
+        "south": {"uv": [2, 0, 14, 3], "texture": "#cloth"},
+        "west": {"uv": [1, 0, 14, 3], "texture": "#cloth"},
+        "east": {"uv": [1, 0, 14, 3], "texture": "#cloth"},
+        "down": {"uv": [2, 3, 14, 16], "texture": "#cloth"}
+      }
+    },
+    {
+      "from": [3, 3, 2], "to": [13, 4, 6],
+      "faces": {
+        "up": {"uv": [3, 4, 13, 8], "texture": "#cloth"},
+        "north": {"uv": [3, 0, 13, 1], "texture": "#cloth"},
+        "south": {"uv": [3, 0, 13, 1], "texture": "#cloth"},
+        "west": {"uv": [3, 0, 7, 1], "texture": "#cloth"},
+        "east": {"uv": [3, 0, 7, 1], "texture": "#cloth"}
+      }
+    }
+  ],
+  "display": {
+    "gui": {"rotation": [30, 225, 0], "scale": 0.8},
+    "ground": {"scale": 0.5}
+  }
+}

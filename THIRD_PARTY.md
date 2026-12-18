@@ -8,6 +8,8 @@ The screen layout and the sunrise icon (`media/icon-400.png` and
 `src/main/resources/assets/beforedayone/icon.png`, drawn on a 20x20 pixel canvas and scaled with
 nearest-neighbour resampling) are original to this project.
 
+The Supply Crate and Bedroll textures and the bedroll model are original to this project, placed pixel by pixel at 16x16.
+
 The screenshots under `docs/screenshots/` are real captures from the mod running in a Minecraft
 1.20.1 Fabric client with `scripts/capture.sh`.
 

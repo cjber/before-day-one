@@ -9,7 +9,11 @@ import com.google.gson.JsonPrimitive;
 import java.util.Locale;
 
 public record ModConfig(
-    boolean prepareNewWorlds, StartTime startTime, StartWeather weather, StarterKit starterKit) {
+    boolean prepareNewWorlds,
+    StartTime startTime,
+    StartWeather weather,
+    StarterKit starterKit,
+    boolean startingCamp) {
   private static final Gson GSON =
       new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
@@ -20,7 +24,7 @@ public record ModConfig(
   }
 
   public static ModConfig defaults() {
-    return new ModConfig(true, StartTime.MORNING, StartWeather.CLEAR, StarterKit.NONE);
+    return new ModConfig(true, StartTime.MORNING, StartWeather.CLEAR, StarterKit.NONE, false);
   }
 
   public static ModConfig fromJson(String json) {
@@ -41,7 +45,8 @@ public record ModConfig(
     StartTime time = StartTime.fromStored(stringValue(object.get("startTime")));
     StartWeather weather = StartWeather.fromStored(stringValue(object.get("weather")));
     StarterKit kit = StarterKit.fromStored(stringValue(object.get("starterKit")));
-    return new ModConfig(prepare, time, weather, kit);
+    boolean camp = booleanValue(object.get("startingCamp"), false);
+    return new ModConfig(prepare, time, weather, kit, camp);
   }
 
   public String toJson() {
@@ -50,6 +55,7 @@ public record ModConfig(
     object.addProperty("startTime", startTime.id());
     object.addProperty("weather", weather.id());
     object.addProperty("starterKit", starterKit.id());
+    object.addProperty("startingCamp", startingCamp);
     return GSON.toJson(object);
   }
 

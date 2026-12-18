@@ -9,6 +9,7 @@ final class StartingConditionsScreen extends PanelScreen {
   private final IntegratedServer server;
   private StartTime startTime;
   private StartWeather weather;
+  private boolean camp;
 
   StartingConditionsScreen(Screen parent, IntegratedServer server) {
     super(Text.translatable("beforedayone.starting"), parent);
@@ -16,6 +17,7 @@ final class StartingConditionsScreen extends PanelScreen {
     Preparation state = Preparation.of(server);
     this.startTime = state.startTime();
     this.weather = state.weather();
+    this.camp = state.camp();
   }
 
   @Override
@@ -41,12 +43,29 @@ final class StartingConditionsScreen extends PanelScreen {
                   b.setMessage(weatherLabel());
                 })
             .build());
+    buttonRow(
+        4,
+        ButtonWidget.builder(
+                campLabel(),
+                b -> {
+                  boolean next = !camp;
+                  camp = next;
+                  server.execute(() -> Preparation.of(server).setCamp(next));
+                  b.setMessage(campLabel());
+                })
+            .build());
     doneRow();
   }
 
   private Text timeLabel() {
     return Text.translatable(
         "beforedayone.time.button", Text.translatable(startTime.translationKey()));
+  }
+
+  private Text campLabel() {
+    return Text.translatable(
+        "beforedayone.camp.button",
+        Text.translatable(camp ? "beforedayone.config.on" : "beforedayone.config.off"));
   }
 
   private Text weatherLabel() {

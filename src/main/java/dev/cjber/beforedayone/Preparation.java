@@ -1,9 +1,11 @@
 package dev.cjber.beforedayone;
 
+import java.util.Optional;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.PersistentState;
 import net.minecraft.world.PersistentStateManager;
 
@@ -14,6 +16,7 @@ public final class Preparation extends PersistentState {
   private volatile StartTime startTime = StartTime.MORNING;
   private volatile StartWeather weather = StartWeather.CLEAR;
   private volatile StarterKit kit = StarterKit.NONE;
+  private volatile boolean camp;
 
   public static Preparation of(MinecraftServer server) {
     return ((Session) server).beforedayone$getPreparation();
@@ -29,6 +32,7 @@ public final class Preparation extends PersistentState {
     state.startTime = StartTime.fromStored(tag.getString("StartTime"));
     state.weather = StartWeather.fromStored(tag.getString("Weather"));
     state.kit = StarterKit.fromStored(tag.getString("Kit"));
+    state.camp = tag.getBoolean("Camp");
     return state;
   }
 
@@ -38,6 +42,7 @@ public final class Preparation extends PersistentState {
     tag.putString("StartTime", startTime.id());
     tag.putString("Weather", weather.id());
     tag.putString("Kit", kit.id());
+    tag.putBoolean("Camp", camp);
     return tag;
   }
 
@@ -57,15 +62,20 @@ public final class Preparation extends PersistentState {
     return kit;
   }
 
+  public boolean camp() {
+    return camp;
+  }
+
   public void begin() {
     preparing = true;
     markDirty();
   }
 
-  public void begin(StartTime time, StartWeather weather, StarterKit kit) {
+  public void begin(StartTime time, StartWeather weather, StarterKit kit, boolean camp) {
     startTime = time;
     this.weather = weather;
     this.kit = kit;
+    this.camp = camp;
     begin();
   }
 
@@ -83,6 +93,11 @@ public final class Preparation extends PersistentState {
 
   public void setKit(StarterKit value) {
     kit = value;
+    markDirty();
+  }
+
+  public void setCamp(boolean value) {
+    camp = value;
     markDirty();
   }
 
@@ -110,10 +125,19 @@ public final class Preparation extends PersistentState {
     preparing = false;
     markDirty();
     applyStartConditions(server.getOverworld());
-    if (kit != StarterKit.NONE) {
-      for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-        StarterKitItems.give(player, kit);
-      }
+    server.getPlayerManager().getPlayerList().forEach(this::deliverKit);
+  }
+
+  /** Puts the starter kit in a new camp's crate, or in the player's inventory without one. */
+  public void deliverKit(ServerPlayerEntity player) {
+    var bedroll =
+        camp
+            ? Camp.build(player.getServerWorld(), player.getBlockPos(), StarterKitItems.stacks(kit))
+            : Optional.<BlockPos>empty();
+    if (bedroll.isPresent()) {
+      BedrollBlock.setRespawn(player, bedroll.get());
+    } else if (kit != StarterKit.NONE) {
+      StarterKitItems.give(player, kit);
     }
   }
 
