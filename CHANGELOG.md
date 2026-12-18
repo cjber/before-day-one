@@ -4,6 +4,8 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
 ### Added
 
 - Starting camp: a choice on the Starting conditions screen (and a `startingCamp` config default, off) that builds a camp beside you on Start Survival, with a Supply Crate holding the starter kit, a Bedroll set as your respawn point and a lit campfire.
