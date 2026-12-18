@@ -12,9 +12,14 @@ updates:
     cooldown: {default-days: 7}
     groups:
       gradle: {patterns: ['*']}
-    # Dependabot's proxy blocks maven.terraformersmc.com, so lookups fail with
-    # private_source_authentication_failure for these dependencies (issue #4).
+    # Dependabot's proxy blocks maven.terraformersmc.com, and build.gradle
+    # declares it as a repository, so the lookup of every dependency fails with
+    # private_source_authentication_failure (issue #4). Only the Gradle wrapper
+    # is updated; the dependencies below are bumped by hand.
     ignore:
+      - dependency-name: "org.junit.jupiter:junit-jupiter"
+      - dependency-name: "org.junit.platform:junit-platform-launcher"
+      - dependency-name: "com.diffplug.spotless"
       - dependency-name: "com.mojang:minecraft"
       - dependency-name: "net.fabricmc:fabric-loader"
       - dependency-name: "net.fabricmc.fabric-api:fabric-api"

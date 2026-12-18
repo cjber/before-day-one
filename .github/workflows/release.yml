@@ -59,8 +59,9 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           test -f "build/libs/before-day-one-$VERSION.jar"
-          gh release create "$GITHUB_REF_NAME" "build/libs/before-day-one-$VERSION.jar" \
-            --verify-tag --title "Before Day One $VERSION" --notes-file release-notes.md
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" "build/libs/before-day-one-$VERSION.jar" \
+              --verify-tag --title "Before Day One $VERSION" --notes-file release-notes.md
       - name: Check for CurseForge token
         id: curseforge
         env:
@@ -71,8 +72,41 @@ jobs:
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Check whether CurseForge already holds this version
+        id: curseforge_held
+        if: steps.curseforge.outputs.enabled == 'true'
+        env:
+          CURSEFORGE_CORE_API_KEY: ${{ secrets.CURSEFORGE_CORE_API_KEY }}
+          PROJECT_ID: '1879286'
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # A re-run of a half-finished release must not upload the same file twice.
+          if [ -z "$CURSEFORGE_CORE_API_KEY" ]; then
+            echo "held=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          index=0
+          held=false
+          while :; do
+            page=$(curl -fsS -H "x-api-key: $CURSEFORGE_CORE_API_KEY" -H 'Accept: application/json' \
+              "https://api.curseforge.com/v1/mods/$PROJECT_ID/files?index=$index&pageSize=50")
+            if echo "$page" | jq -e --arg name "before-day-one-$VERSION.jar" 'any(.data[]; .fileName == $name)' >/dev/null; then
+              held=true
+              break
+            fi
+            count=$(echo "$page" | jq '.data | length')
+            index=$((index + count))
+            total=$(echo "$page" | jq '.pagination.totalCount')
+            if [ "$count" -eq 0 ] || [ "$index" -ge "$total" ]; then
+              break
+            fi
+          done
+          echo "held=$held" >> "$GITHUB_OUTPUT"
+          if [ "$held" = true ]; then
+            echo "CurseForge already holds $VERSION; skipping its upload."
+          fi
       - name: Check the CurseForge 2 h release gap
-        if: ${{ steps.curseforge.outputs.enabled == 'true' && !inputs.rollback }}
+        if: ${{ steps.curseforge.outputs.enabled == 'true' && steps.curseforge_held.outputs.held != 'true' && !inputs.rollback }}
         env:
           CURSEFORGE_CORE_API_KEY: ${{ secrets.CURSEFORGE_CORE_API_KEY }}
           PROJECT_ID: '1879286'
@@ -128,7 +162,7 @@ jobs:
           print(f"The newest CurseForge file of project {project} is {age.total_seconds() / 3600:.1f} h old.")
           PY
       - name: Publish to CurseForge
-        if: steps.curseforge.outputs.enabled == 'true'
+        if: steps.curseforge.outputs.enabled == 'true' && steps.curseforge_held.outputs.held != 'true'
         uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
         with:
           curseforge-id: 1879286
@@ -142,12 +176,20 @@ jobs:
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           if [ -n "$MODRINTH_TOKEN" ] && [ -n "$MODRINTH_PROJECT_ID" ]; then
             echo "present=true" >> "$GITHUB_OUTPUT"
+            held=$(curl -fsS -A "cjber/${GITHUB_REPOSITORY#*/} release workflow" -H "Authorization: $MODRINTH_TOKEN" \
+              "https://api.modrinth.com/v2/project/$MODRINTH_PROJECT_ID/version" |
+              jq -r --arg v "$VERSION" 'any(.[]; .version_number == $v)')
+            echo "held=$held" >> "$GITHUB_OUTPUT"
+            if [ "$held" = true ]; then
+              echo "Modrinth already holds $VERSION; skipping its upload."
+            fi
           fi
       - name: Publish on Modrinth
-        if: steps.modrinth.outputs.present == 'true'
+        if: steps.modrinth.outputs.present == 'true' && steps.modrinth.outputs.held != 'true'
         uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
         with:
           modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
