@@ -2,7 +2,6 @@ package dev.cjber.beforedayone;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockEntityProvider;
-import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -25,11 +24,6 @@ public final class SupplyCrateBlock extends Block implements BlockEntityProvider
   @Override
   public BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
     return new SupplyCrateBlockEntity(pos, state);
-  }
-
-  @Override
-  public BlockRenderType getRenderType(BlockState state) {
-    return BlockRenderType.MODEL;
   }
 
   @Override
