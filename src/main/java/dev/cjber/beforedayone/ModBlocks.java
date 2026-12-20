@@ -1,51 +1,63 @@
 package dev.cjber.beforedayone;
 
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.sound.BlockSoundGroup;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 /** The blocks and items the starting camp is made of. */
-public final class ModBlocks implements ModInitializer {
-  public static final Block SUPPLY_CRATE =
-      new SupplyCrateBlock(AbstractBlock.Settings.copy(Blocks.BARREL));
-  public static final Block BEDROLL =
-      new BedrollBlock(
-          AbstractBlock.Settings.copy(Blocks.WHITE_CARPET)
-              .strength(0.2f)
-              .sounds(BlockSoundGroup.WOOL));
-  public static final BlockEntityType<SupplyCrateBlockEntity> SUPPLY_CRATE_ENTITY =
-      BlockEntityType.Builder.create(SupplyCrateBlockEntity::new, SUPPLY_CRATE).build(null);
-  public static final Item SUPPLY_CRATE_ITEM = new BlockItem(SUPPLY_CRATE, new Item.Settings());
-  public static final Item BEDROLL_ITEM = new BlockItem(BEDROLL, new Item.Settings());
+public final class ModBlocks {
+  public static Block supplyCrate;
+  public static Block bedroll;
+  public static BlockEntityType<SupplyCrateBlockEntity> supplyCrateEntity;
+  public static Item supplyCrateItem;
+  public static Item bedrollItem;
 
-  @Override
-  public void onInitialize() {
-    register("supply_crate", SUPPLY_CRATE, SUPPLY_CRATE_ITEM);
-    register("bedroll", BEDROLL, BEDROLL_ITEM);
-    Registry.register(
-        Registries.BLOCK_ENTITY_TYPE,
-        new Identifier("beforedayone", "supply_crate"),
-        SUPPLY_CRATE_ENTITY);
-    ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL)
-        .register(entries -> {
-          entries.add(SUPPLY_CRATE_ITEM);
-          entries.add(BEDROLL_ITEM);
-        });
-  }
+  private ModBlocks() {}
 
-  private static void register(String name, Block block, Item item) {
-    Identifier id = new Identifier("beforedayone", name);
-    Registry.register(Registries.BLOCK, id, block);
-    Registry.register(Registries.ITEM, id, item);
+  public static void register(Platform platform) {
+    ResourceLocation crateId = Ids.of("supply_crate");
+    ResourceLocation bedrollId = Ids.of("bedroll");
+    platform.registerBlock(
+        crateId,
+        () ->
+            supplyCrate =
+                new SupplyCrateBlock(
+                    Compat.blockProperties(
+                        Compat.copyProperties(Blocks.BARREL), crateId)));
+    platform.registerBlock(
+        bedrollId,
+        () ->
+            bedroll =
+                new BedrollBlock(
+                    Compat.blockProperties(
+                        Compat.woolSound(
+                            //? if >=26.4.1 {
+                            /*Compat.copyProperties(
+                                    Blocks.CARPET.pick(net.minecraft.world.item.DyeColor.WHITE))
+                                .strength(0.2f)),
+                            *///?} else {
+                            Compat.copyProperties(Blocks.WHITE_CARPET).strength(0.2f)),
+                            //?}
+                        bedrollId)));
+    platform.registerBlockEntityType(
+        crateId,
+        () ->
+            supplyCrateEntity =
+                platform.createBlockEntityType(SupplyCrateBlockEntity::new, supplyCrate));
+    platform.registerItem(
+        crateId,
+        () ->
+            supplyCrateItem =
+                new BlockItem(supplyCrate, Compat.itemProperties(new Item.Properties(), crateId)));
+    platform.registerItem(
+        bedrollId,
+        () ->
+            bedrollItem =
+                new BlockItem(bedroll, Compat.itemProperties(new Item.Properties(), bedrollId)));
+    platform.addToFunctionalTab(() -> supplyCrateItem);
+    platform.addToFunctionalTab(() -> bedrollItem);
   }
 }

@@ -1,99 +1,59 @@
 plugins {
-    id 'net.fabricmc.fabric-loom-remap' version '1.19.7'
-    id 'com.diffplug.spotless' version '8.12.0'
+    id 'dev.architectury.loom' apply false
+    id 'dev.architectury.loom-no-remap' apply false
+    id 'architectury-plugin' apply false
 }
 
-loom {
-    splitEnvironmentSourceSets()
-    mods {
-        beforedayone {
-            sourceSet sourceSets.main
-            sourceSet sourceSets.client
-        }
-    }
+def minecraftVersion = stonecutter.current.version
+apply plugin: minecraftVersion == '26.4.1' ? 'dev.architectury.loom-no-remap' : 'dev.architectury.loom'
+apply plugin: 'architectury-plugin'
+def versionProps = new Properties()
+rootProject.file("versions/${minecraftVersion}/gradle.properties").withInputStream { versionProps.load(it) }
+
+group = 'dev.cjber.beforedayone.common'
+version = "${rootProject.mod_version}+${minecraftVersion}"
+base {
+    archivesName = "before-day-one-common-${minecraftVersion}"
+}
+
+architectury {
+    common(versionProps.getProperty('platforms').split(',') as List)
 }
 
 sourceSets {
-    capture {
-        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
-        compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
-        runtimeClasspath += output + compileClasspath + sourceSets.main.runtimeClasspath
-        runtimeClasspath += sourceSets.client.runtimeClasspath
-    }
-}
-
-sourceSets.test {
-    compileClasspath += sourceSets.client.output
-    runtimeClasspath += sourceSets.client.output
-}
-
-loom {
-    mods {
-        beforedayone_capture {
-            sourceSet sourceSets.capture
+    main {
+        def variant = rootProject.file("src/main/resources-${minecraftVersion}")
+        if (variant.isDirectory()) {
+            resources.srcDir(variant)
         }
     }
-    runs {
-        captureClient {
-            client()
-            name 'Before Day One Capture Client'
-            source sourceSets.capture
-            runDir 'run'
-            // The offline name picks the default skin, so a fixed one keeps it the same in every run.
-            programArgs '--username', 'Ranger'
-        }
+    gametest {
+        compileClasspath += sourceSets.main.output + configurations.compileClasspath
+        runtimeClasspath += output + compileClasspath + configurations.runtimeClasspath
     }
-}
-
-repositories {
-    maven { url = 'https://maven.terraformersmc.com/releases/' }
 }
 
 dependencies {
-    minecraft 'com.mojang:minecraft:1.20.1'
-    mappings 'net.fabricmc:yarn:1.20.1+build.10:v2'
-    modImplementation 'net.fabricmc:fabric-loader:0.20.1'
-    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.13+1.20.1'
-    modCompileOnly 'com.terraformersmc:modmenu:7.2.2'
-    modLocalRuntime 'com.terraformersmc:modmenu:7.2.2'
+    minecraft "com.mojang:minecraft:${versionProps.minecraft_version}"
+    if (versionProps.getProperty('mappings', 'mojmap') != 'none') {
+        mappings loom.officialMojangMappings()
+    }
+    if (minecraftVersion == '26.4.1') {
+        implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    } else {
+        modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    }
     testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.1.3'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = Integer.parseInt(versionProps.java_version)
+    options.compilerArgs += ['-Xlint:all,-classfile,-processing', '-Werror', '-Xmaxerrs', '300']
 }
 
 test {
     useJUnitPlatform()
 }
 
-tasks.withType(JavaCompile).configureEach {
-    options.release = 17
-    options.compilerArgs += ['-Xlint:all,-classfile,-processing', '-Werror']
-}
-java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
-}
-processResources {
-    inputs.property 'version', version
-    filesMatching('fabric.mod.json') { expand(version: project.version) }
-}
-jar { from 'LICENSE' }
-
-fabricApi {
-    configureTests {
-        createSourceSet = true
-        modId = 'beforedayone_tests'
-        enableClientGameTests = false
-    }
-}
-tasks.register('runGametest') { dependsOn tasks.named('runGameTest') }
-
-tasks.withType(JavaExec).configureEach {
-    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
-}
-
-spotless {
-    java {
-        target 'src/**/*.java'
-        googleJavaFormat('2.0.0')
-    }
-}
+apply from: rootProject.file('gradle/modern.gradle')

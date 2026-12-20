@@ -1,0 +1,35 @@
+modLoader = "javafml"
+loaderVersion = "[3,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/cjber/before-day-one/issues"
+
+[[mods]]
+modId = "beforedayone"
+version = "${version}"
+displayName = "Before Day One"
+authors = "Cillian Berragan"
+description = '''
+Configure a frozen world before starting Survival.
+'''
+logoFile = "assets/beforedayone/icon.png"
+logoBlur = false
+
+[[mixins]]
+config = "beforedayone.mixins.json"
+
+[[mixins]]
+config = "beforedayone.client.mixins.json"
+
+[[dependencies.beforedayone]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${loader_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.beforedayone]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"

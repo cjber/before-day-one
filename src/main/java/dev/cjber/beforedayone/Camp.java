@@ -3,17 +3,14 @@ package dev.cjber.beforedayone;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.CampfireBlock;
-import net.minecraft.block.HorizontalFacingBlock;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.inventory.Inventory;
-import net.minecraft.item.ItemStack;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.world.Heightmap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 
 /** Builds the camp beside the player: a Supply Crate holding the kit, a Bedroll and a campfire. */
 public final class Camp {
@@ -25,7 +22,7 @@ public final class Camp {
    * Builds a camp around {@code origin} and returns the bedroll's position, or empty when the
    * ground around it has no three level spots.
    */
-  public static Optional<BlockPos> build(ServerWorld world, BlockPos origin, List<ItemStack> kit) {
+  public static Optional<BlockPos> build(ServerLevel world, BlockPos origin, List<ItemStack> kit) {
     List<BlockPos> spots = new ArrayList<>();
     for (int piece = 0; piece < 3; piece++) {
       Optional<BlockPos> spot = findSpot(world, origin, piece, spots);
@@ -37,19 +34,19 @@ public final class Camp {
     BlockPos crate = spots.get(0);
     BlockPos bedroll = spots.get(1);
     BlockPos fire = spots.get(2);
-    world.setBlockState(crate, ModBlocks.SUPPLY_CRATE.getDefaultState());
-    BlockEntity entity = world.getBlockEntity(crate);
-    if (entity instanceof Inventory contents) {
+    world.setBlock(crate, ModBlocks.supplyCrate.defaultBlockState(), 3);
+    if (world.getBlockEntity(crate) instanceof Container contents) {
       for (ItemStack stack : kit) {
-        contents.setStack(firstEmpty(contents), stack.copy());
+        contents.setItem(firstEmpty(contents), stack.copy());
       }
     }
-    world.setBlockState(
+    world.setBlock(
         bedroll,
-        ModBlocks.BEDROLL
-            .getDefaultState()
-            .with(HorizontalFacingBlock.FACING, facing(origin, bedroll)));
-    world.setBlockState(fire, Blocks.CAMPFIRE.getDefaultState().with(CampfireBlock.LIT, true));
+        ModBlocks.bedroll
+            .defaultBlockState()
+            .setValue(HorizontalDirectionalBlock.FACING, facing(origin, bedroll)),
+        3);
+    world.setBlock(fire, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true), 3);
     return Optional.of(bedroll);
   }
 
@@ -63,9 +60,9 @@ public final class Camp {
     return south > 0 ? Direction.SOUTH : Direction.NORTH;
   }
 
-  private static int firstEmpty(Inventory contents) {
-    for (int slot = 0; slot < contents.size(); slot++) {
-      if (contents.getStack(slot).isEmpty()) {
+  private static int firstEmpty(Container contents) {
+    for (int slot = 0; slot < contents.getContainerSize(); slot++) {
+      if (contents.getItem(slot).isEmpty()) {
         return slot;
       }
     }
@@ -73,11 +70,11 @@ public final class Camp {
   }
 
   private static Optional<BlockPos> findSpot(
-      ServerWorld world, BlockPos origin, int piece, List<BlockPos> taken) {
+      ServerLevel world, BlockPos origin, int piece, List<BlockPos> taken) {
     for (CampLayout.Offset offset : CampLayout.candidates(piece)) {
       int x = origin.getX() + offset.east();
       int z = origin.getZ() + offset.south();
-      int top = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
+      int top = Compat.topY(world, x, z);
       BlockPos pos = new BlockPos(x, top, z);
       if (Math.abs(top - origin.getY()) <= MAX_STEP
           && !taken.contains(pos)
@@ -88,12 +85,12 @@ public final class Camp {
     return Optional.empty();
   }
 
-  private static boolean isLevel(ServerWorld world, BlockPos pos) {
-    BlockState ground = world.getBlockState(pos.down());
-    BlockState here = world.getBlockState(pos);
+  private static boolean isLevel(ServerLevel world, BlockPos pos) {
+    var ground = world.getBlockState(pos.below());
+    var here = world.getBlockState(pos);
     return ground.getFluidState().isEmpty()
-        && ground.isSideSolidFullSquare(world, pos.down(), Direction.UP)
-        && (here.isAir() || here.isReplaceable())
-        && world.getBlockState(pos.up()).isAir();
+        && ground.isFaceSturdy(world, pos.below(), Direction.UP)
+        && (here.isAir() || here.canBeReplaced())
+        && world.getBlockState(pos.above()).isAir();
   }
 }
