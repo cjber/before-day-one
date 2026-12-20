@@ -1,6 +1,24 @@
-package dev.cjber.beforedayone;
+package dev.cjber.beforedayone.gametest;
 
-import java.util.List;
+import dev.cjber.beforedayone.BedrollBlock;
+import dev.cjber.beforedayone.Camp;
+import dev.cjber.beforedayone.Compat;
+import dev.cjber.beforedayone.ModBlocks;
+import dev.cjber.beforedayone.ModConfig;
+import dev.cjber.beforedayone.Preparation;
+import dev.cjber.beforedayone.RulePreset;
+import dev.cjber.beforedayone.RulePresets;
+import dev.cjber.beforedayone.StartTime;
+import dev.cjber.beforedayone.StartWeather;
+import dev.cjber.beforedayone.StarterKit;
+import dev.cjber.beforedayone.StarterKitItems;
+import dev.cjber.beforedayone.SupplyCrateBlockEntity;
+import dev.cjber.beforedayone.WorldRule;
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.UUID;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -28,7 +46,7 @@ public final class PreparationTests {
     context.assertTrue(!state.isPreparing(), "An existing world starts normally");
     state.begin();
     try {
-      ServerPlayer player = context.makeMockServerPlayerInLevel();
+      ServerPlayer player = mockPlayer(context);
       player.hurtTime = 8;
       player.doTick();
       context.assertTrue(player.hurtTime == 8, "Player timers changed during setup");
@@ -139,7 +157,7 @@ public final class PreparationTests {
   public void starterKitItemsReachThePlayer(GameTestHelper context) {
     ServerLevel world = context.getLevel();
     MinecraftServer server = world.getServer();
-    ServerPlayer player = context.makeMockServerPlayerInLevel();
+    ServerPlayer player = mockPlayer(context);
     player.getInventory().clearContent();
     StarterKitItems.give(player, StarterKit.BUILDER);
     for (StarterKit.ItemSpec spec : StarterKit.BUILDER.items()) {
@@ -154,7 +172,7 @@ public final class PreparationTests {
       context.assertTrue(
           count == spec.count(), "Kit item count mismatch for " + spec.itemId() + ": " + count);
     }
-    ServerPlayer empty = context.makeMockServerPlayerInLevel();
+    ServerPlayer empty = mockPlayer(context);
     empty.getInventory().clearContent();
     StarterKitItems.give(empty, StarterKit.NONE);
     context.assertTrue(empty.getInventory().isEmpty(), "The none kit must give no items");
@@ -191,6 +209,24 @@ public final class PreparationTests {
       RulePresets.apply(server, RulePreset.DEFAULT);
     }
     context.succeed();
+  }
+
+  private static ServerPlayer mockPlayer(GameTestHelper context) {
+    //? if >=1.21 {
+    return context.makeMockServerPlayerInLevel();
+    //?} else {
+    /*ServerLevel world = context.getLevel();
+    MinecraftServer server = world.getServer();
+    ServerPlayer player =
+        new ServerPlayer(
+            server,
+            world,
+            new GameProfile(UUID.randomUUID(), "test-mock-player"));
+    Connection connection = new Connection(PacketFlow.SERVERBOUND);
+    new EmbeddedChannel(connection);
+    server.getPlayerList().placeNewPlayer(connection, player);
+    return player;
+    *///?}
   }
 
   private static void fill(GameTestHelper context, int y0, int y1, Block block) {
@@ -238,23 +274,14 @@ public final class PreparationTests {
     context.assertTrue(
         crates == 1 && fires == 1 && bedrolls == 1, "Camp pieces: " + crates + fires + bedrolls);
 
-    ServerPlayer player = context.makeMockServerPlayerInLevel();
+    ServerPlayer player = mockPlayer(context);
     BedrollBlock.setRespawn(player, bedroll.get());
     context.assertTrue(bedroll.get().equals(Compat.respawnPosition(player)), "Respawn was not set");
     context.assertTrue(Compat.respawnForced(player), "Respawn at the bedroll was not forced");
-    List<ServerPlayer> online = world.getServer().getPlayerList().getPlayers();
-    boolean added = online.add(player);
-    try {
-      world.destroyBlock(bedroll.get(), false);
-    } finally {
-      if (added) {
-        online.remove(player);
-      }
-    }
-    if (added) {
-      context.assertTrue(
-          Compat.respawnPosition(player) == null, "Breaking the bedroll left the respawn point");
-    }
+    world.destroyBlock(bedroll.get(), false);
+    context.assertTrue(
+        Compat.respawnPosition(player) == null, "Breaking the bedroll left the respawn point");
+    world.getServer().getPlayerList().remove(player);
     context.succeed();
   }
 
@@ -267,7 +294,7 @@ public final class PreparationTests {
         "A camp was built with no ground to stand it on");
     Preparation state = new Preparation();
     state.begin(StartTime.NOON, StartWeather.CLEAR, StarterKit.BUILDER, true);
-    ServerPlayer player = context.makeMockServerPlayerInLevel();
+    ServerPlayer player = mockPlayer(context);
     player.setPos(origin.getX(), origin.getY(), origin.getZ());
     state.deliverKit(player);
     context.assertTrue(
@@ -283,7 +310,7 @@ public final class PreparationTests {
     BlockPos at = context.absolutePos(new BlockPos(6, 1, 6));
     Preparation state = new Preparation();
     state.begin(StartTime.NOON, StartWeather.CLEAR, StarterKit.TRAVELLER, true);
-    ServerPlayer camper = context.makeMockServerPlayerInLevel();
+    ServerPlayer camper = mockPlayer(context);
     camper.setPos(at.getX(), at.getY(), at.getZ());
     state.deliverKit(camper);
     context.assertTrue(
@@ -291,7 +318,7 @@ public final class PreparationTests {
     context.assertTrue(
         Compat.respawnPosition(camper) != null, "The camp did not set the respawn point");
     state.setCamp(false);
-    ServerPlayer walker = context.makeMockServerPlayerInLevel();
+    ServerPlayer walker = mockPlayer(context);
     walker.setPos(at.getX(), at.getY(), at.getZ());
     state.deliverKit(walker);
     context.assertTrue(

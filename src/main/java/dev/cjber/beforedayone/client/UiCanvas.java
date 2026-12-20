@@ -179,7 +179,18 @@ final class UiCanvas {
         (float) v / textureHeight,
         (float) (v + height) / textureHeight);
     *///?} else {
-    graphics.blit(texture, x, y, u, v, width, height);
+    graphics.blit(
+        texture,
+        x,
+        y,
+        width,
+        height,
+        (float) u,
+        (float) v,
+        width,
+        height,
+        textureWidth,
+        textureHeight);
     //?}
   }
 

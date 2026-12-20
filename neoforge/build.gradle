@@ -109,6 +109,10 @@ tasks.withType(JavaExec).configureEach {
     }
 }
 
+tasks.named('processGametestResources') {
+    exclude 'data/beforedayone_test/test_environment/**'
+}
+
 processResources {
     dependsOn commonProject.tasks.named('processResources')
     from commonProject.layout.buildDirectory.dir('resources/main')

@@ -1,6 +1,6 @@
 package dev.cjber.beforedayone.gametest.fabric;
 
-import dev.cjber.beforedayone.PreparationTests;
+import dev.cjber.beforedayone.gametest.PreparationTests;
 import net.minecraft.gametest.framework.GameTestHelper;
 
 public final class FabricPreparationTests {

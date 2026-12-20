@@ -101,15 +101,17 @@ final class PreparationScreen extends PanelScreen {
                     new net.minecraft.client.gui.screens.worldselection
                         .WorldCreationGameRulesScreen(
                         rules,
-                        selection ->
-                            selection.ifPresent(
-                                edited ->
-                                    server.execute(
-                                        () -> {
-                                          if (Preparation.of(server).isPreparing()) {
-                                            server.overworld().getGameRules().setAll(edited, server);
-                                          }
-                                        }))));
+                        selection -> {
+                          selection.ifPresent(
+                              edited ->
+                                  server.execute(
+                                      () -> {
+                                        if (Preparation.of(server).isPreparing()) {
+                                          server.overworld().getGameRules().setAll(edited, server);
+                                        }
+                                      }));
+                          ClientCompat.setScreen(minecraft, this);
+                        }));
               });
           *///?} elif >=1.21.11 {
           /*var rules =
@@ -126,15 +128,17 @@ final class PreparationScreen extends PanelScreen {
                     minecraft,
                     new net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen(
                         rules,
-                        selection ->
-                            selection.ifPresent(
-                                edited ->
-                                    server.execute(
-                                        () -> {
-                                          if (Preparation.of(server).isPreparing()) {
-                                            server.overworld().getGameRules().setAll(edited, server);
-                                          }
-                                        }))));
+                        selection -> {
+                          selection.ifPresent(
+                              edited ->
+                                  server.execute(
+                                      () -> {
+                                        if (Preparation.of(server).isPreparing()) {
+                                          server.overworld().getGameRules().setAll(edited, server);
+                                        }
+                                      }));
+                          ClientCompat.setScreen(minecraft, this);
+                        }));
               });
           *///?} else {
           var rules = server.getGameRules().copy();
@@ -147,15 +151,17 @@ final class PreparationScreen extends PanelScreen {
                     minecraft,
                     new net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen(
                         rules,
-                        selection ->
-                            selection.ifPresent(
-                                edited ->
-                                    server.execute(
-                                        () -> {
-                                          if (Preparation.of(server).isPreparing()) {
-                                            server.getGameRules().assignFrom(edited, server);
-                                          }
-                                        }))));
+                        selection -> {
+                          selection.ifPresent(
+                              edited ->
+                                  server.execute(
+                                      () -> {
+                                        if (Preparation.of(server).isPreparing()) {
+                                          server.getGameRules().assignFrom(edited, server);
+                                        }
+                                      }));
+                          ClientCompat.setScreen(minecraft, this);
+                        }));
               });
           //?}
         });

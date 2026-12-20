@@ -75,7 +75,7 @@ public final class Preparation extends SavedData {
     }
   }
 
-  static Preparation readTag(CompoundTag tag) {
+  public static Preparation readTag(CompoundTag tag) {
     Preparation state = new Preparation();
     //? if >=1.21.11 {
     /*state.preparing = tag.getBoolean("Preparing").orElse(false);
@@ -93,7 +93,7 @@ public final class Preparation extends SavedData {
     return state;
   }
 
-  CompoundTag writeTag() {
+  public CompoundTag writeTag() {
     CompoundTag tag = new CompoundTag();
     tag.putBoolean("Preparing", preparing);
     tag.putString("StartTime", startTime.id());

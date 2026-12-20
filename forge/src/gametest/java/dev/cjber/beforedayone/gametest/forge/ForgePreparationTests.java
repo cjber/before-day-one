@@ -1,6 +1,6 @@
 package dev.cjber.beforedayone.gametest.forge;
 
-import dev.cjber.beforedayone.PreparationTests;
+import dev.cjber.beforedayone.gametest.PreparationTests;
 import net.minecraft.gametest.framework.GameTestHelper;
 
 @net.minecraftforge.gametest.PrefixGameTestTemplate(false)

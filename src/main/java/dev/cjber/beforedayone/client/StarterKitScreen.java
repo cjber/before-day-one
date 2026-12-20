@@ -17,7 +17,11 @@ import net.minecraft.world.item.ItemStack;
 
 final class StarterKitScreen extends PanelScreen {
   private static final ResourceLocation HOTBAR_TEXTURE =
-      Ids.of("minecraft", "textures/gui/widgets.png");
+      //? if >=1.21 {
+      Ids.of("minecraft", "textures/gui/sprites/hud/hotbar.png");
+      //?} else {
+      /*Ids.of("minecraft", "textures/gui/widgets.png");
+      *///?}
   private static final int SLOT_SIZE = 20;
   private static final int HOTBAR_WIDTH = 182;
   private static final int HOTBAR_HEIGHT = 22;
@@ -64,7 +68,12 @@ final class StarterKitScreen extends PanelScreen {
 
   private void drawKit(UiCanvas canvas, int y) {
     int left = (width - HOTBAR_WIDTH) / 2;
-    canvas.texture(HOTBAR_TEXTURE, left, y, 0, 0, HOTBAR_WIDTH, HOTBAR_HEIGHT, 256, 256);
+    //? if >=1.21 {
+    canvas.texture(
+        HOTBAR_TEXTURE, left, y, 0, 0, HOTBAR_WIDTH, HOTBAR_HEIGHT, HOTBAR_WIDTH, HOTBAR_HEIGHT);
+    //?} else {
+    /*canvas.texture(HOTBAR_TEXTURE, left, y, 0, 0, HOTBAR_WIDTH, HOTBAR_HEIGHT, 256, 256);
+    *///?}
     int mouseX = canvas.mouseX();
     int mouseY = canvas.mouseY();
     for (int i = 0; i < preview.size(); i++) {

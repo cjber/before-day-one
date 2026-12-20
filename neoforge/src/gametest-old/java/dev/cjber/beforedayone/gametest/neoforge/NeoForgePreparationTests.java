@@ -1,6 +1,6 @@
 package dev.cjber.beforedayone.gametest.neoforge;
 
-import dev.cjber.beforedayone.PreparationTests;
+import dev.cjber.beforedayone.gametest.PreparationTests;
 import net.minecraft.gametest.framework.GameTestHelper;
 
 @net.neoforged.neoforge.gametest.PrefixGameTestTemplate(false)

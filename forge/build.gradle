@@ -91,6 +91,18 @@ tasks.withType(JavaExec).configureEach {
             def eula = new File(runDir, 'eula.txt')
             eula.parentFile.mkdirs()
             eula.text = 'eula=true\n'
+            def propertiesFile = new File(runDir, 'server.properties')
+            def properties = propertiesFile.exists() ? propertiesFile.text : ''
+            for (def entry : ['level-type=minecraft\\:flat', 'level-seed=0', 'generate-structures=false']) {
+                def key = entry.substring(0, entry.indexOf('=') + 1)
+                if (properties.readLines().any { it.startsWith(key) }) {
+                    properties = properties.replaceAll(
+                        '(?m)^' + java.util.regex.Pattern.quote(key) + '.*$', entry)
+                } else {
+                    properties += (properties.isEmpty() || properties.endsWith('\n') ? '' : '\n') + entry + '\n'
+                }
+            }
+            propertiesFile.text = properties
             delete new File(runDir, 'world')
         }
     }

@@ -2,7 +2,7 @@ package dev.cjber.beforedayone.gametest.neoforge;
 
 import com.mojang.serialization.MapCodec;
 import dev.cjber.beforedayone.Ids;
-import dev.cjber.beforedayone.PreparationTests;
+import dev.cjber.beforedayone.gametest.PreparationTests;
 import java.util.function.Consumer;
 import net.minecraft.core.Holder;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
