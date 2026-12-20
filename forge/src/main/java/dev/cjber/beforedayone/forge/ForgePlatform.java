@@ -79,7 +79,4 @@ public final class ForgePlatform implements Platform {
   public void addToFunctionalTab(Supplier<Item> item) {
     tabItems.add(item);
   }
-
-  @Override
-  public void registerClientHandlers() {}
 }

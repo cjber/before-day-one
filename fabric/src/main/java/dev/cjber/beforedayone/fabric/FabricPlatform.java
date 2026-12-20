@@ -80,6 +80,4 @@ public final class FabricPlatform implements Platform {
     tabItems.add(item);
   }
 
-  @Override
-  public void registerClientHandlers() {}
 }

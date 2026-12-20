@@ -38,6 +38,21 @@ abstract class MinecraftServerMixin implements Preparation.Session {
   }
   //?}
 
+//? if >=26.4.1 {
+  /*// The clock manager advances before ServerLevel.tick in tickChildren on 26.4.1, so a
+  // preparation hold must skip its tick as well or the sky time keeps moving.
+  @org.spongepowered.asm.mixin.injection.Redirect(
+      method = "tickChildren",
+      at = @At(
+          value = "INVOKE",
+          target = "Lnet/minecraft/world/clock/ServerClockManager;tick()V"))
+  private void beforedayone$holdClock(net.minecraft.world.clock.ServerClockManager clockManager) {
+    if (!Preparation.of((MinecraftServer) (Object) this).isPreparing()) {
+      clockManager.tick();
+    }
+  }
+  *///?}
+
   @Inject(method = "loadLevel", at = @At("RETURN"))
   private void beforedayone$loadSession(CallbackInfo ci) {
     MinecraftServer server = (MinecraftServer) (Object) this;

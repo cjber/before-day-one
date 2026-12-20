@@ -19,7 +19,7 @@ final class PreparationScreen extends PanelScreen {
   @Override
   protected void addRows() {
     textRow(6, Component.translatable("beforedayone.frozen"), TEXT_COLOUR);
-    textRow(4, font.lineHeight, this::summary, 0xffe080);
+    textRow(4, font.lineHeight, this::summary, 0xFFFFE080);
     buttonRow(
         12,
         opens("beforedayone.starting", () -> new StartingConditionsScreen(this, server)),
@@ -74,11 +74,16 @@ final class PreparationScreen extends PanelScreen {
             Component.translatable("menu.savingLevel")));
     ClientCompat.setScreen(minecraft, new TitleScreen());
     *///?} elif <1.21.11 {
+    if (minecraft.level != null) {
+      minecraft.level.disconnect();
+    }
     minecraft.disconnect(
         new net.minecraft.client.gui.screens.GenericMessageScreen(
             Component.translatable("menu.savingLevel")));
+    ClientCompat.setScreen(minecraft, new TitleScreen());
     //?} else {
-    /*minecraft.disconnectWithSavingScreen();
+    /*minecraft.disconnectFromWorld(
+        net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE);
     *///?}
   }
 

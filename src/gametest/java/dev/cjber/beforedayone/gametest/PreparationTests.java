@@ -42,6 +42,7 @@ public final class PreparationTests {
     MinecraftServer server = world.getServer();
     Preparation state = Preparation.of(server);
     long time = world.getGameTime();
+    long dayTime = Compat.dayTime(world);
     boolean original = Compat.rule(server, WorldRule.KEEP_INVENTORY);
     context.assertTrue(!state.isPreparing(), "An existing world starts normally");
     state.begin();
@@ -51,7 +52,8 @@ public final class PreparationTests {
       player.doTick();
       context.assertTrue(player.hurtTime == 8, "Player timers changed during setup");
       world.tick(() -> false);
-      context.assertTrue(world.getGameTime() == time, "World time changed during setup");
+      context.assertTrue(world.getGameTime() == time, "World tick time changed during setup");
+      context.assertTrue(Compat.dayTime(world) == dayTime, "World day time changed during setup");
       Compat.setRule(server, WorldRule.KEEP_INVENTORY, !original);
       context.assertTrue(
           Compat.rule(server, WorldRule.KEEP_INVENTORY) != original, "Rule edit was lost");

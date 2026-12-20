@@ -11,7 +11,7 @@ import net.minecraft.util.FormattedCharSequence;
 
 /** A screen whose rows sit in one centred panel, with the world visible around it. */
 abstract class PanelScreen extends Screen {
-  static final int TEXT_COLOUR = 0xe0e0e0;
+  static final int TEXT_COLOUR = 0xFFE0E0E0;
   static final int BUTTON_HEIGHT = 20;
   private static final int WIDE_BUTTON_WIDTH = 200;
   private final Screen parent;
@@ -32,7 +32,7 @@ abstract class PanelScreen extends Screen {
     rows.clear();
     placers.clear();
     painters.clear();
-    textRow(0, title, 0xffffff);
+    textRow(0, title, 0xFFFFFFFF);
     addRows();
     layout = new PanelLayout(width, height, rows);
     for (int i = 0; i < placers.size(); i++) {

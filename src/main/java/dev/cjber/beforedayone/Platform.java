@@ -40,6 +40,4 @@ public interface Platform {
       BiFunction<BlockPos, BlockState, T> factory, Block... blocks);
 
   void addToFunctionalTab(Supplier<Item> item);
-
-  void registerClientHandlers();
 }

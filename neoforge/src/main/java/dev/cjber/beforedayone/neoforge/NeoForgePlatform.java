@@ -86,6 +86,4 @@ public final class NeoForgePlatform implements Platform {
     tabItems.add(item);
   }
 
-  @Override
-  public void registerClientHandlers() {}
 }

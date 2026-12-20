@@ -52,7 +52,9 @@ public final class Compat {
 
   public static Item.Properties itemProperties(Item.Properties properties, ResourceLocation id) {
     //? if >=1.21.11 {
-    /*return properties.setId(ResourceKey.create(Registries.ITEM, id));
+    /*return properties
+        .setId(ResourceKey.create(Registries.ITEM, id))
+        .useBlockDescriptionPrefix();
     *///?} else {
     return properties;
     //?}

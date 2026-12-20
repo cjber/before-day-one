@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class IntegratedServerMixin {
   // No loader API exposes a hook that can veto opening the integrated server to LAN.
   //? if >=26.4.1 {
-  /*@Inject(method = "publishServer", at = @At("HEAD"), cancellable = true)
+  /*@Inject(method = "publishServer(Lnet/minecraft/server/MinecraftServer$MultiplayerScope;ZI)Z", at = @At("HEAD"), cancellable = true)
   private void beforedayone$waitForSurvival(
       MinecraftServer.MultiplayerScope scope,
       boolean allowCommands,
@@ -23,7 +23,7 @@ abstract class IntegratedServerMixin {
     }
   }
 
-  @Inject(method = "publishServer", at = @At("HEAD"), cancellable = true)
+  @Inject(method = "publishServer(Lnet/minecraft/server/MinecraftServer$MultiplayerScope;I)Z", at = @At("HEAD"), cancellable = true)
   private void beforedayone$waitForSurvival(
       MinecraftServer.MultiplayerScope scope,
       int port,
