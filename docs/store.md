@@ -77,7 +77,7 @@ Builder rules have turned Keep inventory after death on.
 
 ## Settings
 
-The mod writes `config/before-dayone.json` the first time a new single-player Survival world opens. It works without editing the file. Change the file or use the **Before Day One settings** screen from Mod Menu, and the values apply to the next new world you create. Existing saves keep their own choices.
+The mod writes `config/before-dayone.json` the first time a new single-player Survival world opens. It works without editing the file. Change the file, choose **Mod settings** on the preparation screen, or open **Before Day One settings** from Mod Menu, and the values apply to the next new world you create. Existing saves keep their own choices.
 
 | Field | Default | Meaning |
 |---|---|---|
@@ -95,15 +95,27 @@ The Before Day One settings screen with defaults for new worlds.
 
 ## Mod settings
 
-With Mod Menu installed, choose **Mod settings** on the preparation screen to open Mod Menu and change compatible mods before the world starts. Each mod controls whether its settings take effect immediately, need a restart, or apply to other saves. Without Mod Menu, the button is disabled and labelled as needing Mod Menu.
+Choose **Mod settings** on the preparation screen to open the Before Day One settings screen and change the defaults above before the world starts. Mod Menu is optional; with it installed, the same screen is also available from Mod Menu's mod list.
 
 ## Compatibility
 
-- Minecraft Java Edition 1.20.1, Fabric Loader 0.20.1 or newer, Fabric API and Java 17 or newer.
+| Minecraft | Loader | Loader version | Java |
+| --- | --- | --- | --- |
+| 1.20.1 | Fabric | Fabric Loader 0.20.1 or newer and Fabric API | 17 |
+| 1.20.1 | Forge | Forge 47.4.29 or newer | 17 |
+| 1.21.1 | Fabric | Fabric Loader 0.20.1 or newer and Fabric API | 21 |
+| 1.21.1 | NeoForge | NeoForge 21.1.268 or newer | 21 |
+| 1.21.11 | Fabric | Fabric Loader 0.20.1 or newer and Fabric API | 21 |
+| 1.21.11 | NeoForge | NeoForge 21.11.48 or newer | 21 |
+| 26.4.1 | Fabric | Fabric Loader 0.20.1 or newer and Fabric API | 25 |
+| 26.4.1 | NeoForge | NeoForge 26.4.1.1-beta or newer | 25 |
+
+Fabric versions need Fabric API; Forge and NeoForge need only their loader.
+
 - Single-player only. The preparation screen and frozen world start only for a new single-player Survival world. Dedicated servers and existing worlds run normally.
 - Opening the world to LAN is blocked while frozen and works after **Start Survival**.
 - Preparation state and choices are stored in the save with defaults if missing. Removing the mod leaves worlds loadable, though Supply Crates and Bedrolls already placed disappear from the world.
-- Mod Menu is optional. It provides the **Mod settings** button in preparation and the **Before Day One settings** screen for defaults.
+- Mod Menu is optional. It adds the **Before Day One settings** entry to Mod Menu's mod list; the same screen is available from **Mod settings** on the preparation screen.
 
 ## Support
 
