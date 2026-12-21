@@ -230,7 +230,14 @@ public final class PreparationTests {
   }
 
   public void ingredientsUnlockCampRecipes(GameTestHelper context) {
-    unlocksOnly(context, wool(), "bedroll", "supply_crate");
+    //? if >=26.4.1 {
+    /*unlocksOnly(context, Items.WOOL.pick(DyeColor.WHITE), "bedroll", "supply_crate");
+    unlocksOnly(context, Items.WOOL.pick(DyeColor.RED), "bedroll", "supply_crate");
+    *///?} else {
+    unlocksOnly(context, Items.WHITE_WOOL, "bedroll", "supply_crate");
+    unlocksOnly(context, Items.RED_WOOL, "bedroll", "supply_crate");
+    //?}
+    unlocksOnly(context, Items.BIRCH_PLANKS, "supply_crate", "bedroll");
     unlocksOnly(context, Items.OAK_PLANKS, "supply_crate", "bedroll");
     context.succeed();
   }
@@ -240,10 +247,10 @@ public final class PreparationTests {
     ServerPlayer player = mockPlayer(context);
     try {
       context.assertTrue(
-          !recipeKnown(player, unlocked), ingredient + " recipe was known before " + unlocked);
+          !recipeKnown(player, unlocked), unlocked + " was already known");
       context.assertTrue(
           !recipeKnown(player, stillLocked),
-          ingredient + " recipe was known before " + stillLocked);
+          stillLocked + " was already known");
       player.getInventory().add(new ItemStack(ingredient));
       player.inventoryMenu.broadcastChanges();
       context.assertTrue(
@@ -254,14 +261,6 @@ public final class PreparationTests {
     } finally {
       context.getLevel().getServer().getPlayerList().remove(player);
     }
-  }
-
-  private static Item wool() {
-    //? if >=26.4.1 {
-    /*return Items.WOOL.pick(DyeColor.WHITE);
-    *///?} else {
-    return Items.WHITE_WOOL;
-    //?}
   }
 
   private static boolean recipeKnown(ServerPlayer player, String path) {
