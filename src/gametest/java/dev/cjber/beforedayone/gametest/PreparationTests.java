@@ -3,6 +3,7 @@ package dev.cjber.beforedayone.gametest;
 import dev.cjber.beforedayone.BedrollBlock;
 import dev.cjber.beforedayone.Camp;
 import dev.cjber.beforedayone.Compat;
+import dev.cjber.beforedayone.Ids;
 import dev.cjber.beforedayone.ModBlocks;
 import dev.cjber.beforedayone.ModConfig;
 import dev.cjber.beforedayone.Preparation;
@@ -20,13 +21,16 @@ import java.util.UUID;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -223,6 +227,48 @@ public final class PreparationTests {
       RulePresets.apply(server, RulePreset.DEFAULT);
     }
     context.succeed();
+  }
+
+  public void ingredientsUnlockCampRecipes(GameTestHelper context) {
+    //? if >=26.4.1 {
+    /*unlocksOnly(context, Items.WOOL.pick(DyeColor.WHITE), "bedroll", "supply_crate");
+    unlocksOnly(context, Items.WOOL.pick(DyeColor.RED), "bedroll", "supply_crate");
+    *///?} else {
+    unlocksOnly(context, Items.WHITE_WOOL, "bedroll", "supply_crate");
+    unlocksOnly(context, Items.RED_WOOL, "bedroll", "supply_crate");
+    //?}
+    unlocksOnly(context, Items.BIRCH_PLANKS, "supply_crate", "bedroll");
+    unlocksOnly(context, Items.OAK_PLANKS, "supply_crate", "bedroll");
+    context.succeed();
+  }
+
+  private static void unlocksOnly(
+      GameTestHelper context, Item ingredient, String unlocked, String stillLocked) {
+    ServerPlayer player = mockPlayer(context);
+    try {
+      context.assertTrue(
+          !recipeKnown(player, unlocked), unlocked + " was already known");
+      context.assertTrue(
+          !recipeKnown(player, stillLocked),
+          stillLocked + " was already known");
+      player.getInventory().add(new ItemStack(ingredient));
+      player.inventoryMenu.broadcastChanges();
+      context.assertTrue(
+          recipeKnown(player, unlocked), ingredient + " did not unlock " + unlocked);
+      context.assertTrue(
+          !recipeKnown(player, stillLocked),
+          ingredient + " also unlocked " + stillLocked);
+    } finally {
+      context.getLevel().getServer().getPlayerList().remove(player);
+    }
+  }
+
+  private static boolean recipeKnown(ServerPlayer player, String path) {
+    //? if >=1.21.11 {
+    /*return player.getRecipeBook().contains(ResourceKey.create(Registries.RECIPE, Ids.of(path)));
+    *///?} else {
+    return player.getRecipeBook().contains(Ids.of(path));
+    //?}
   }
 
   private static ServerPlayer mockPlayer(GameTestHelper context) {

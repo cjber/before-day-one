@@ -33,6 +33,11 @@ public final class ForgePreparationTests {
   }
 
   @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
+  public void ingredientsUnlockCampRecipes(GameTestHelper helper) {
+    test.ingredientsUnlockCampRecipes(helper);
+  }
+
+  @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
   public void rulePresetsChangeRulesAndAllowEdits(GameTestHelper helper) {
     test.rulePresetsChangeRulesAndAllowEdits(helper);
   }
