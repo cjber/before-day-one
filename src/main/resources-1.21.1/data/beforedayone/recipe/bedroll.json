@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["WWW", "SSS"],
+  "key": {"W": {"tag": "minecraft:wool"}, "S": {"item": "minecraft:string"}},
+  "result": {"id": "beforedayone:bedroll"}
+}

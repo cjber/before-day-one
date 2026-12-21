@@ -15,35 +15,121 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 60
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        id: java25
         with:
           distribution: temurin
           java-version: '25'
-      - name: Check the tag matches the version
+          set-default: false
+      - name: Check the signed tag matches the version
         id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(sed -n 's/^version=//p' gradle.properties)
-          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match version=$version in gradle.properties."
+          set -euo pipefail
+          version=$(sed -n 's/^mod_version=//p' gradle.properties)
+          if [ -z "$version" ] || [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match mod_version=$version in gradle.properties."
             exit 1
           fi
-          if ! grep -Fq "\"version\": \"\${version}\"" src/main/resources/fabric.mod.json; then
-            echo "::error::fabric.mod.json must take its version from gradle.properties."
+          if ! grep -Fq "\"version\": \"\${version}\"" fabric/src/main/resources/fabric.mod.json; then
+            echo "::error::fabric/src/main/resources/fabric.mod.json must take its version from gradle.properties."
             exit 1
           fi
+          if [ "${GITHUB_REF_TYPE:-}" != tag ]; then
+            echo "::error::Release must run on a tag ref, not $GITHUB_REF_TYPE."
+            exit 1
+          fi
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$GITHUB_REF_NAME^{commit}")"
+          git merge-base --is-ancestor HEAD origin/main
+          tag_object=$(git rev-parse "refs/tags/$GITHUB_REF_NAME")
+          test "$(git cat-file -t "$tag_object")" = tag
+          verified=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_object" --jq '.verification.verified')
+          test "$verified" = true
           echo "version=$version" >> "$GITHUB_OUTPUT"
-      - run: ./gradlew --no-daemon build runGametest
+      - name: Build and test every cell
+        env:
+          JAVA25_HOME: ${{ steps.java25.outputs.path }}
+        run: |
+          set -eo pipefail
+          check_cell() {
+            local log=$1 passed mod_tests
+            passed=$(grep -oE 'All [0-9]+ required tests passed' "$log" | grep -oE '[0-9]+' | tail -n 1 || true)
+            mod_tests=$( (grep -E "Running test environment 'beforedayone_test:default'|Running test batch" "$log" || true) | grep -oE '\([0-9]+ tests\)' | grep -oE '[0-9]+' | awk '{sum += $1} END {print sum + 0}' || true)
+            passed=${passed:-0}
+            mod_tests=${mod_tests:-0}
+            if [ "$mod_tests" -lt 10 ] || [ "$passed" -lt "$mod_tests" ]; then
+              echo "::error::Expected at least 10 mod game tests and all of them passed; got mod_tests=$mod_tests passed=$passed in $log"
+              exit 1
+            fi
+          }
+          run_cell() {
+            local version=$1 project=$2 java_home=${3:-}
+            local log="$RUNNER_TEMP/gametest-${version}-${project//:/_}.log"
+            if [ -n "$java_home" ]; then
+              JAVA_HOME="$java_home" PATH="$java_home/bin:$PATH" ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g ":$version:test" "$project:build" "$project:runGameTest" 2>&1 | tee "$log"
+            else
+              ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g ":$version:test" "$project:build" "$project:runGameTest" 2>&1 | tee "$log"
+            fi
+            check_cell "$log"
+          }
+          run_cell 1.20.1 :fabric:1.20.1
+          run_cell 1.20.1 :forge:1.20.1
+          run_cell 1.21.1 :fabric:1.21.1
+          run_cell 1.21.1 :neoforge:1.21.1
+          run_cell 1.21.11 :fabric:1.21.11
+          run_cell 1.21.11 :neoforge:1.21.11
+          run_cell 26.4.1 :fabric:26.4.1 "$JAVA25_HOME"
+          run_cell 26.4.1 :neoforge:26.4.1 "$JAVA25_HOME"
+      - name: Collect the release jars
+        run: |
+          set -e
+          mkdir -p dist
+          for jar in */versions/*/build/libs/before-day-one-*.jar; do
+            case "$jar" in
+              *-dev.jar|*-dev-shadow.jar|*-sources.jar) continue ;;
+            esac
+            cp "$jar" dist/
+          done
+          test "$(find dist -name '*.jar' | wc -l)" -eq 8
+      - name: Verify the packaged versions
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -e
+          for cell in "fabric 1.20.1" "forge 1.20.1" "fabric 1.21.1" "neoforge 1.21.1" "fabric 1.21.11" "neoforge 1.21.11" "fabric 26.4.1" "neoforge 26.4.1"; do
+            read -r loader minecraft <<< "$cell"
+            jar="dist/before-day-one-$loader-$VERSION+$minecraft.jar"
+            test -f "$jar"
+            expected="$VERSION+$minecraft"
+            case "$loader" in
+              fabric)
+                actual=$(unzip -p "$jar" fabric.mod.json | jq -r .version)
+                test "$actual" = "$expected"
+                ;;
+              forge)
+                metadata=$(unzip -p "$jar" META-INF/mods.toml)
+                grep -Fq "version = \"$expected\"" <<< "$metadata"
+                ;;
+              neoforge)
+                metadata=$(unzip -p "$jar" META-INF/neoforge.mods.toml)
+                grep -Fq "version = \"$expected\"" <<< "$metadata"
+                ;;
+            esac
+          done
       - name: Extract release notes
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -53,15 +139,6 @@ jobs:
             echo "::error::CHANGELOG.md has no section for $VERSION."
             exit 1
           fi
-      - name: Publish GitHub release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          test -f "build/libs/before-day-one-$VERSION.jar"
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
-            gh release create "$GITHUB_REF_NAME" "build/libs/before-day-one-$VERSION.jar" \
-              --verify-tag --title "Before Day One $VERSION" --notes-file release-notes.md
       - name: Check for CurseForge token
         id: curseforge
         env:
@@ -77,34 +154,62 @@ jobs:
         if: steps.curseforge.outputs.enabled == 'true'
         env:
           CURSEFORGE_CORE_API_KEY: ${{ secrets.CURSEFORGE_CORE_API_KEY }}
-          PROJECT_ID: '1879286'
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          # A re-run of a half-finished release must not upload the same file twice.
+          # A re-run of a half-finished release must not upload the same files twice.
           if [ -z "$CURSEFORGE_CORE_API_KEY" ]; then
             echo "held=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          index=0
-          held=false
-          while :; do
-            page=$(curl -fsS -H "x-api-key: $CURSEFORGE_CORE_API_KEY" -H 'Accept: application/json' \
-              "https://api.curseforge.com/v1/mods/$PROJECT_ID/files?index=$index&pageSize=50")
-            if echo "$page" | jq -e --arg name "before-day-one-$VERSION.jar" 'any(.data[]; .fileName == $name)' >/dev/null; then
-              held=true
-              break
-            fi
-            count=$(echo "$page" | jq '.data | length')
-            index=$((index + count))
-            total=$(echo "$page" | jq '.pagination.totalCount')
-            if [ "$count" -eq 0 ] || [ "$index" -ge "$total" ]; then
-              break
-            fi
-          done
-          echo "held=$held" >> "$GITHUB_OUTPUT"
-          if [ "$held" = true ]; then
-            echo "CurseForge already holds $VERSION; skipping its upload."
-          fi
+          python3 - <<'PY'
+          import json, os, sys, urllib.error, urllib.request
+
+          version = os.environ["VERSION"]
+          names = [
+              f"before-day-one-{loader}-{version}+{minecraft}.jar"
+              for loader, minecraft in [
+                  ("fabric", "1.20.1"),
+                  ("forge", "1.20.1"),
+                  ("fabric", "1.21.1"),
+                  ("neoforge", "1.21.1"),
+                  ("fabric", "1.21.11"),
+                  ("neoforge", "1.21.11"),
+                  ("fabric", "26.4.1"),
+                  ("neoforge", "26.4.1"),
+              ]
+          ]
+          key = os.environ["CURSEFORGE_CORE_API_KEY"]
+          found, index = set(), 0
+          while True:
+              request = urllib.request.Request(
+                  f"https://api.curseforge.com/v1/mods/1879286/files?index={index}&pageSize=50",
+                  headers={"x-api-key": key, "Accept": "application/json"},
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      page = json.load(response)
+              except (urllib.error.URLError, ValueError) as error:
+                  print(f"::error::Could not read the files of CurseForge project 1879286 from the Core API: {error}")
+                  sys.exit(1)
+              files = page["data"]
+              for item in files:
+                  if item["fileName"] in names:
+                      found.add(item["fileName"])
+              index += len(files)
+              if not files or index >= page["pagination"]["totalCount"]:
+                  break
+          if len(found) == len(names):
+              held = "true"
+          elif found:
+              print(f"::error::CurseForge project 1879286 holds {len(found)} of {len(names)} files for {version}; refusing a partial upload. Resolve the held files, then re-run.")
+              sys.exit(1)
+          else:
+              held = "false"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"held={held}\n")
+          if held == "true":
+              print(f"CurseForge already holds {version}; skipping its upload.")
+          PY
       - name: Check the CurseForge 2 h release gap
         if: ${{ steps.curseforge.outputs.enabled == 'true' && steps.curseforge_held.outputs.held != 'true' && !inputs.rollback }}
         env:
@@ -161,16 +266,129 @@ jobs:
               fail(f"CurseForge project {project} received a file at {newest:%Y-%m-%d %H:%M}Z, {age.total_seconds() / 3600:.1f} h ago. Releases of one project must be at least 2 h apart: re-run in {wait.total_seconds() / 3600:.1f} h, or run this workflow on the tag with rollback=true for a reported-regression fix.")
           print(f"The newest CurseForge file of project {project} is {age.total_seconds() / 3600:.1f} h old.")
           PY
-      - name: Publish to CurseForge
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/before-day-one-*.jar --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" --title "Before Day One $VERSION" \
+              --notes-file release-notes.md --verify-tag dist/before-day-one-*.jar
+          fi
+      - name: Publish 1.20.1 fabric to CurseForge
         if: steps.curseforge.outputs.enabled == 'true' && steps.curseforge_held.outputs.held != 'true'
         uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
         with:
           curseforge-id: 1879286
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-          files: build/libs/before-day-one-${{ steps.version.outputs.version }}.jar
+          files: dist/before-day-one-fabric-${{ steps.version.outputs.version }}+1.20.1.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 1.20.1 (fabric)
+          version: ${{ steps.version.outputs.version }}+1.20.1-fabric
+          version-type: release
           changelog-file: release-notes.md
           loaders: fabric
           game-versions: 1.20.1
+          java: 17
+      - name: Publish 1.20.1 forge to CurseForge
+        if: steps.curseforge.outputs.enabled == 'true' && steps.curseforge_held.outputs.held != 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: 1879286
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/before-day-one-forge-${{ steps.version.outputs.version }}+1.20.1.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 1.20.1 (forge)
+          version: ${{ steps.version.outputs.version }}+1.20.1-forge
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: forge
+          game-versions: 1.20.1
+          java: 17
+      - name: Publish 1.21.1 fabric to CurseForge
+        if: steps.curseforge.outputs.enabled == 'true' && steps.curseforge_held.outputs.held != 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: 1879286
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/before-day-one-fabric-${{ steps.version.outputs.version }}+1.21.1.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 1.21.1 (fabric)
+          version: ${{ steps.version.outputs.version }}+1.21.1-fabric
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: fabric
+          game-versions: 1.21.1
+          java: 21
+      - name: Publish 1.21.1 neoforge to CurseForge
+        if: steps.curseforge.outputs.enabled == 'true' && steps.curseforge_held.outputs.held != 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: 1879286
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/before-day-one-neoforge-${{ steps.version.outputs.version }}+1.21.1.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 1.21.1 (neoforge)
+          version: ${{ steps.version.outputs.version }}+1.21.1-neoforge
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: neoforge
+          game-versions: 1.21.1
+          java: 21
+      - name: Publish 1.21.11 fabric to CurseForge
+        if: steps.curseforge.outputs.enabled == 'true' && steps.curseforge_held.outputs.held != 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: 1879286
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/before-day-one-fabric-${{ steps.version.outputs.version }}+1.21.11.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 1.21.11 (fabric)
+          version: ${{ steps.version.outputs.version }}+1.21.11-fabric
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: fabric
+          game-versions: 1.21.11
+          java: 21
+      - name: Publish 1.21.11 neoforge to CurseForge
+        if: steps.curseforge.outputs.enabled == 'true' && steps.curseforge_held.outputs.held != 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: 1879286
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/before-day-one-neoforge-${{ steps.version.outputs.version }}+1.21.11.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 1.21.11 (neoforge)
+          version: ${{ steps.version.outputs.version }}+1.21.11-neoforge
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: neoforge
+          game-versions: 1.21.11
+          java: 21
+      - name: Publish 26.4.1 fabric to CurseForge
+        if: steps.curseforge.outputs.enabled == 'true' && steps.curseforge_held.outputs.held != 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: 1879286
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/before-day-one-fabric-${{ steps.version.outputs.version }}+26.4.1.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 26.4.1 (fabric)
+          version: ${{ steps.version.outputs.version }}+26.4.1-fabric
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: fabric
+          game-versions: 26.4.1
+          java: 25
+      - name: Publish 26.4.1 neoforge to CurseForge
+        if: steps.curseforge.outputs.enabled == 'true' && steps.curseforge_held.outputs.held != 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: 1879286
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/before-day-one-neoforge-${{ steps.version.outputs.version }}+26.4.1.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 26.4.1 (neoforge)
+          version: ${{ steps.version.outputs.version }}+26.4.1-neoforge
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: neoforge
+          game-versions: 26.4.1
+          java: 25
       - name: Check for the Modrinth project
         id: modrinth
         env:
@@ -180,29 +398,142 @@ jobs:
         run: |
           if [ -n "$MODRINTH_TOKEN" ] && [ -n "$MODRINTH_PROJECT_ID" ]; then
             echo "present=true" >> "$GITHUB_OUTPUT"
-            held=$(curl -fsS -A "cjber/${GITHUB_REPOSITORY#*/} release workflow" -H "Authorization: $MODRINTH_TOKEN" \
-              "https://api.modrinth.com/v2/project/$MODRINTH_PROJECT_ID/version" |
-              jq -r --arg v "$VERSION" 'any(.[]; .version_number == $v)')
-            echo "held=$held" >> "$GITHUB_OUTPUT"
-            if [ "$held" = true ]; then
+            response=$(curl -fsS -A "cjber/${GITHUB_REPOSITORY#*/} release workflow" -H "Authorization: $MODRINTH_TOKEN" \
+              "https://api.modrinth.com/v2/project/$MODRINTH_PROJECT_ID/version")
+            count=$(jq -r --arg v "$VERSION" '
+              [ $v + "+1.20.1-fabric", $v + "+1.20.1-forge", $v + "+1.21.1-fabric", $v + "+1.21.1-neoforge",
+                $v + "+1.21.11-fabric", $v + "+1.21.11-neoforge", $v + "+26.4.1-fabric", $v + "+26.4.1-neoforge" ] as $expected
+              | map(.version_number) as $got
+              | [$expected[] | select(. as $e | $got | index($e))] | length
+            ' <<< "$response")
+            if [ "$count" -eq 8 ]; then
+              echo "held=true" >> "$GITHUB_OUTPUT"
               echo "Modrinth already holds $VERSION; skipping its upload."
+            elif [ "$count" -gt 0 ]; then
+              echo "::error::Modrinth already holds $count of 8 files for $VERSION; refusing a partial upload. Resolve the held files, then re-run."
+              exit 1
+            else
+              echo "held=false" >> "$GITHUB_OUTPUT"
             fi
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: Publish on Modrinth
+      - name: Publish 1.20.1 fabric on Modrinth
         if: steps.modrinth.outputs.present == 'true' && steps.modrinth.outputs.held != 'true'
         uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
         with:
           modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: build/libs/before-day-one-${{ steps.version.outputs.version }}.jar
-          name: Before Day One ${{ steps.version.outputs.version }}
-          version: ${{ steps.version.outputs.version }}
+          files: dist/before-day-one-fabric-${{ steps.version.outputs.version }}+1.20.1.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 1.20.1 (fabric)
+          version: ${{ steps.version.outputs.version }}+1.20.1-fabric
           version-type: release
           changelog-file: release-notes.md
           loaders: fabric
           game-versions: 1.20.1
           java: 17
           dependencies: fabric-api(required)
+      - name: Publish 1.20.1 forge on Modrinth
+        if: steps.modrinth.outputs.present == 'true' && steps.modrinth.outputs.held != 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/before-day-one-forge-${{ steps.version.outputs.version }}+1.20.1.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 1.20.1 (forge)
+          version: ${{ steps.version.outputs.version }}+1.20.1-forge
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: forge
+          game-versions: 1.20.1
+          java: 17
+      - name: Publish 1.21.1 fabric on Modrinth
+        if: steps.modrinth.outputs.present == 'true' && steps.modrinth.outputs.held != 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/before-day-one-fabric-${{ steps.version.outputs.version }}+1.21.1.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 1.21.1 (fabric)
+          version: ${{ steps.version.outputs.version }}+1.21.1-fabric
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: fabric
+          game-versions: 1.21.1
+          java: 21
+          dependencies: fabric-api(required)
+      - name: Publish 1.21.1 neoforge on Modrinth
+        if: steps.modrinth.outputs.present == 'true' && steps.modrinth.outputs.held != 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/before-day-one-neoforge-${{ steps.version.outputs.version }}+1.21.1.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 1.21.1 (neoforge)
+          version: ${{ steps.version.outputs.version }}+1.21.1-neoforge
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: neoforge
+          game-versions: 1.21.1
+          java: 21
+      - name: Publish 1.21.11 fabric on Modrinth
+        if: steps.modrinth.outputs.present == 'true' && steps.modrinth.outputs.held != 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/before-day-one-fabric-${{ steps.version.outputs.version }}+1.21.11.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 1.21.11 (fabric)
+          version: ${{ steps.version.outputs.version }}+1.21.11-fabric
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: fabric
+          game-versions: 1.21.11
+          java: 21
+          dependencies: fabric-api(required)
+      - name: Publish 1.21.11 neoforge on Modrinth
+        if: steps.modrinth.outputs.present == 'true' && steps.modrinth.outputs.held != 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/before-day-one-neoforge-${{ steps.version.outputs.version }}+1.21.11.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 1.21.11 (neoforge)
+          version: ${{ steps.version.outputs.version }}+1.21.11-neoforge
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: neoforge
+          game-versions: 1.21.11
+          java: 21
+      - name: Publish 26.4.1 fabric on Modrinth
+        if: steps.modrinth.outputs.present == 'true' && steps.modrinth.outputs.held != 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/before-day-one-fabric-${{ steps.version.outputs.version }}+26.4.1.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 26.4.1 (fabric)
+          version: ${{ steps.version.outputs.version }}+26.4.1-fabric
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: fabric
+          game-versions: 26.4.1
+          java: 25
+          dependencies: fabric-api(required)
+      - name: Publish 26.4.1 neoforge on Modrinth
+        if: steps.modrinth.outputs.present == 'true' && steps.modrinth.outputs.held != 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/before-day-one-neoforge-${{ steps.version.outputs.version }}+26.4.1.jar
+          name: Before Day One ${{ steps.version.outputs.version }} for Minecraft 26.4.1 (neoforge)
+          version: ${{ steps.version.outputs.version }}+26.4.1-neoforge
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: neoforge
+          game-versions: 26.4.1
+          java: 25
       - name: Submit the Modrinth project for review
         if: steps.modrinth.outputs.present == 'true'
         env:

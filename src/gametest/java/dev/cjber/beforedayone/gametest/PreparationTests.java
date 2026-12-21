@@ -1,0 +1,376 @@
+package dev.cjber.beforedayone.gametest;
+
+import dev.cjber.beforedayone.BedrollBlock;
+import dev.cjber.beforedayone.Camp;
+import dev.cjber.beforedayone.Compat;
+import dev.cjber.beforedayone.ModBlocks;
+import dev.cjber.beforedayone.ModConfig;
+import dev.cjber.beforedayone.Preparation;
+import dev.cjber.beforedayone.RulePreset;
+import dev.cjber.beforedayone.RulePresets;
+import dev.cjber.beforedayone.StartTime;
+import dev.cjber.beforedayone.StartWeather;
+import dev.cjber.beforedayone.StarterKit;
+import dev.cjber.beforedayone.StarterKitItems;
+import dev.cjber.beforedayone.SupplyCrateBlockEntity;
+import dev.cjber.beforedayone.WorldRule;
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.UUID;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+
+/** Shared game tests run by every loader cell. */
+@SuppressWarnings("removal")
+public final class PreparationTests {
+  public void frozenWorldAcceptsRulesThenResumes(GameTestHelper context) {
+    ServerLevel world = context.getLevel();
+    MinecraftServer server = world.getServer();
+    Preparation state = Preparation.of(server);
+    long time = world.getGameTime();
+    long dayTime = Compat.dayTime(world);
+    boolean original = Compat.rule(server, WorldRule.KEEP_INVENTORY);
+    context.assertTrue(!state.isPreparing(), "An existing world starts normally");
+    state.begin();
+    try {
+      ServerPlayer player = mockPlayer(context);
+      player.hurtTime = 8;
+      player.doTick();
+      context.assertTrue(player.hurtTime == 8, "Player timers changed during setup");
+      world.tick(() -> false);
+      context.assertTrue(world.getGameTime() == time, "World tick time changed during setup");
+      context.assertTrue(Compat.dayTime(world) == dayTime, "World day time changed during setup");
+      //? if >=26.4.1 {
+      /*long beforeClock = Compat.dayTime(world);
+      server.clockManager().tick();
+      context.assertTrue(
+          Compat.dayTime(world) == beforeClock, "Server clock advanced during setup");
+      *///?}
+      Compat.setRule(server, WorldRule.KEEP_INVENTORY, !original);
+      context.assertTrue(
+          Compat.rule(server, WorldRule.KEEP_INVENTORY) != original, "Rule edit was lost");
+    } finally {
+      state.finish(server);
+      Compat.setRule(server, WorldRule.KEEP_INVENTORY, original);
+    }
+    //? if >=26.4.1 {
+    /*long resumedClock = Compat.dayTime(world);
+    server.clockManager().tick();
+    context.assertTrue(
+        Compat.dayTime(world) != resumedClock, "Server clock stayed frozen after start");
+    *///?}
+    context.runAfterDelay(
+        3,
+        () -> {
+          context.assertTrue(world.getGameTime() > time, "World time stayed frozen after start");
+          context.succeed();
+        });
+  }
+
+  public void savesPreparationAndCompletion(GameTestHelper context) {
+    ServerLevel world = context.getLevel();
+    MinecraftServer server = world.getServer();
+    Preparation state = Preparation.load(world);
+    state.begin();
+    state.setStartTime(server, StartTime.SUNSET);
+    state.setWeather(server, StartWeather.RAIN);
+    state.setKit(StarterKit.FARMER);
+    try {
+      CompoundTag saved = state.writeTag();
+      Preparation restored = Preparation.readTag(saved);
+      context.assertTrue(restored.isPreparing(), "An unfinished session must reopen");
+      context.assertTrue(restored.startTime() == StartTime.SUNSET, "Start time was lost");
+      context.assertTrue(restored.weather() == StartWeather.RAIN, "Weather was lost");
+      context.assertTrue(restored.kit() == StarterKit.FARMER, "Starter kit was lost");
+    } finally {
+      state.finish(server);
+    }
+    Preparation completed = Preparation.readTag(state.writeTag());
+    context.assertTrue(!completed.isPreparing(), "A completed session must stay finished");
+    context.succeed();
+  }
+
+  public void startConditionsApplyToWorld(GameTestHelper context) {
+    ServerLevel world = context.getLevel();
+    MinecraftServer server = world.getServer();
+    Preparation state = Preparation.of(server);
+    long originalTime = Compat.dayTime(world);
+    boolean originalRaining = Compat.isRaining(world);
+    boolean originalThundering = Compat.isThundering(world);
+    state.begin();
+    try {
+      state.setStartTime(server, StartTime.NOON);
+      context.assertTrue(
+          Compat.dayTime(world) == StartTime.NOON.ticks(), "Start time did not reach the world");
+      state.setWeather(server, StartWeather.THUNDER);
+      context.assertTrue(Compat.isRaining(world), "Thunder weather must rain");
+      context.assertTrue(Compat.isThundering(world), "Thunder weather must thunder");
+      state.setWeather(server, StartWeather.CLEAR);
+      context.assertTrue(!Compat.isRaining(world), "Clear weather must stop rain");
+      context.assertTrue(!Compat.isThundering(world), "Clear weather must stop thunder");
+      state.setWeather(server, StartWeather.RAIN);
+      context.assertTrue(Compat.isRaining(world), "Rain weather must rain");
+      context.assertTrue(!Compat.isThundering(world), "Rain weather must not thunder");
+      Compat.setDayTime(world, 0);
+      Compat.setWeather(world, StartWeather.CLEAR);
+      state.finish(server);
+      context.assertTrue(!state.isPreparing(), "Finishing must leave preparation");
+      context.assertTrue(
+          Compat.dayTime(world) == StartTime.NOON.ticks(), "Finish must apply the start time");
+      context.assertTrue(Compat.isRaining(world), "Finish must apply the weather");
+    } finally {
+      state.finish(server);
+      Compat.setDayTime(world, originalTime);
+      Compat.setWeatherParameters(world, 6000, 0, originalRaining, originalThundering);
+    }
+    context.succeed();
+  }
+
+  public void configDefaultsSeedANewSession(GameTestHelper context) {
+    ServerLevel world = context.getLevel();
+    MinecraftServer server = world.getServer();
+    Preparation state = Preparation.of(server);
+    long originalTime = Compat.dayTime(world);
+    boolean originalRaining = Compat.isRaining(world);
+    boolean originalThundering = Compat.isThundering(world);
+    ModConfig config =
+        new ModConfig(true, StartTime.SUNSET, StartWeather.RAIN, StarterKit.FARMER, false);
+    state.begin(config.startTime(), config.weather(), config.starterKit(), config.startingCamp());
+    try {
+      context.assertTrue(state.isPreparing(), "Configured new world must start preparing");
+      context.assertTrue(state.startTime() == StartTime.SUNSET, "Configured start time was lost");
+      context.assertTrue(state.weather() == StartWeather.RAIN, "Configured weather was lost");
+      context.assertTrue(state.kit() == StarterKit.FARMER, "Configured starter kit was lost");
+      state.applyStartConditions(world);
+      context.assertTrue(
+          Compat.dayTime(world) == StartTime.SUNSET.ticks(), "Configured time did not apply");
+      context.assertTrue(Compat.isRaining(world), "Configured rain did not apply");
+      context.assertTrue(!Compat.isThundering(world), "Configured rain must not thunder");
+    } finally {
+      state.finish(server);
+      Compat.setDayTime(world, originalTime);
+      Compat.setWeatherParameters(world, 6000, 0, originalRaining, originalThundering);
+    }
+    context.succeed();
+  }
+
+  public void starterKitItemsReachThePlayer(GameTestHelper context) {
+    ServerLevel world = context.getLevel();
+    MinecraftServer server = world.getServer();
+    ServerPlayer player = mockPlayer(context);
+    player.getInventory().clearContent();
+    StarterKitItems.give(player, StarterKit.BUILDER);
+    for (StarterKit.ItemSpec spec : StarterKit.BUILDER.items()) {
+      Item item = Compat.item(spec.itemId());
+      int count = 0;
+      for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+        ItemStack stack = player.getInventory().getItem(slot);
+        if (stack.getItem() == item) {
+          count += stack.getCount();
+        }
+      }
+      context.assertTrue(
+          count == spec.count(), "Kit item count mismatch for " + spec.itemId() + ": " + count);
+    }
+    ServerPlayer empty = mockPlayer(context);
+    empty.getInventory().clearContent();
+    StarterKitItems.give(empty, StarterKit.NONE);
+    context.assertTrue(empty.getInventory().isEmpty(), "The none kit must give no items");
+    context.succeed();
+  }
+
+  public void rulePresetsChangeRulesAndAllowEdits(GameTestHelper context) {
+    MinecraftServer server = context.getLevel().getServer();
+    try {
+      RulePresets.apply(server, RulePreset.BUILDER);
+      context.assertTrue(Compat.rule(server, WorldRule.KEEP_INVENTORY), "Builder keeps inventory");
+      context.assertTrue(
+          !Compat.rule(server, WorldRule.DO_MOB_GRIEFING), "Builder stops mob griefing");
+      context.assertTrue(!Compat.rule(server, WorldRule.DO_FIRE_TICK), "Builder stops fire spread");
+      context.assertTrue(Compat.rule(server, WorldRule.DISABLE_RAIDS), "Builder disables raids");
+      Compat.setRule(server, WorldRule.KEEP_INVENTORY, false);
+      context.assertTrue(
+          !Compat.rule(server, WorldRule.KEEP_INVENTORY), "Rules stay editable after a preset");
+      RulePresets.apply(server, RulePreset.CHALLENGING);
+      context.assertTrue(
+          !Compat.rule(server, WorldRule.NATURAL_REGENERATION), "Challenging stops regeneration");
+      context.assertTrue(
+          Compat.rule(server, WorldRule.DO_MOB_GRIEFING), "Challenging allows griefing");
+      RulePresets.apply(server, RulePreset.DEFAULT);
+      context.assertTrue(
+          !Compat.rule(server, WorldRule.KEEP_INVENTORY), "Default preset restores keep inventory");
+      context.assertTrue(
+          Compat.rule(server, WorldRule.DO_MOB_GRIEFING), "Default preset restores mob griefing");
+      context.assertTrue(
+          Compat.rule(server, WorldRule.DO_FIRE_TICK), "Default preset restores fire spread");
+      context.assertTrue(
+          !Compat.rule(server, WorldRule.DISABLE_RAIDS), "Default preset restores raids");
+    } finally {
+      RulePresets.apply(server, RulePreset.DEFAULT);
+    }
+    context.succeed();
+  }
+
+  private static ServerPlayer mockPlayer(GameTestHelper context) {
+    //? if >=1.21 {
+    return context.makeMockServerPlayerInLevel();
+    //?} else {
+    /*ServerLevel world = context.getLevel();
+    MinecraftServer server = world.getServer();
+    ServerPlayer player =
+        new ServerPlayer(
+            server,
+            world,
+            new GameProfile(UUID.randomUUID(), "test-mock-player"));
+    Connection connection = new Connection(PacketFlow.SERVERBOUND);
+    new EmbeddedChannel(connection);
+    server.getPlayerList().placeNewPlayer(connection, player);
+    return player;
+    *///?}
+  }
+
+  private static void fill(GameTestHelper context, int y0, int y1, Block block) {
+    BlockPos min = context.absolutePos(new BlockPos(0, y0, 0));
+    BlockPos max = context.absolutePos(new BlockPos(12, y1, 12));
+    for (BlockPos pos : BlockPos.betweenClosed(min, max)) {
+      context.getLevel().setBlock(pos.immutable(), block.defaultBlockState(), 3);
+    }
+  }
+
+  private static void floor(GameTestHelper context) {
+    fill(context, 0, 0, Blocks.STONE);
+    fill(context, 1, 4, Blocks.AIR);
+  }
+
+  public void campHoldsTheKitAndSetsTheRespawn(GameTestHelper context) {
+    floor(context);
+    ServerLevel world = context.getLevel();
+    BlockPos origin = context.absolutePos(new BlockPos(6, 1, 6));
+    var bedroll = Camp.build(world, origin, StarterKitItems.stacks(StarterKit.BUILDER));
+    context.assertTrue(bedroll.isPresent(), "A camp needs level ground around the player");
+    int crates = 0;
+    int fires = 0;
+    int bedrolls = 0;
+    for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-5, 0, -5), origin.offset(5, 2, 5))) {
+      var state = world.getBlockState(pos);
+      if (state.is(ModBlocks.supplyCrate)) {
+        crates++;
+        var contents = (Container) world.getBlockEntity(pos);
+        int planks = 0;
+        for (int slot = 0; slot < contents.getContainerSize(); slot++) {
+          if (contents.getItem(slot).getItem() == Items.COBBLESTONE) {
+            planks += contents.getItem(slot).getCount();
+          }
+        }
+        context.assertTrue(planks == 32, "The crate lost the cobblestone: " + planks);
+      }
+      if (state.is(Blocks.CAMPFIRE)) {
+        fires++;
+      }
+      if (state.is(ModBlocks.bedroll)) {
+        bedrolls++;
+      }
+    }
+    context.assertTrue(
+        crates == 1 && fires == 1 && bedrolls == 1, "Camp pieces: " + crates + fires + bedrolls);
+
+    ServerPlayer player = mockPlayer(context);
+    BedrollBlock.setRespawn(player, bedroll.get());
+    context.assertTrue(bedroll.get().equals(Compat.respawnPosition(player)), "Respawn was not set");
+    context.assertTrue(Compat.respawnForced(player), "Respawn at the bedroll was not forced");
+    world.destroyBlock(bedroll.get(), false);
+    context.assertTrue(
+        Compat.respawnPosition(player) == null, "Breaking the bedroll left the respawn point");
+    world.getServer().getPlayerList().remove(player);
+    context.succeed();
+  }
+
+  public void campNeedsLevelGroundAndFallsBackToTheInventory(GameTestHelper context) {
+    fill(context, 0, 12, Blocks.AIR);
+    ServerLevel world = context.getLevel();
+    BlockPos origin = context.absolutePos(new BlockPos(6, 12, 6));
+    context.assertTrue(
+        Camp.build(world, origin, StarterKitItems.stacks(StarterKit.BUILDER)).isEmpty(),
+        "A camp was built with no ground to stand it on");
+    Preparation state = new Preparation();
+    state.begin(StartTime.NOON, StartWeather.CLEAR, StarterKit.BUILDER, true);
+    ServerPlayer player = mockPlayer(context);
+    player.setPos(origin.getX(), origin.getY(), origin.getZ());
+    state.deliverKit(player);
+    context.assertTrue(
+        !player.getInventory().isEmpty(),
+        "With no room for a camp the kit must reach the inventory");
+    context.succeed();
+  }
+
+  public void kitGoesToTheCrateWithACampAndTheInventoryWithout(GameTestHelper context) {
+    floor(context);
+    ServerLevel world = context.getLevel();
+    MinecraftServer server = world.getServer();
+    BlockPos at = context.absolutePos(new BlockPos(6, 1, 6));
+    Preparation state = new Preparation();
+    state.begin(StartTime.NOON, StartWeather.CLEAR, StarterKit.TRAVELLER, true);
+    ServerPlayer camper = mockPlayer(context);
+    camper.setPos(at.getX(), at.getY(), at.getZ());
+    state.deliverKit(camper);
+    context.assertTrue(
+        camper.getInventory().isEmpty(), "The kit went to the inventory despite a camp");
+    context.assertTrue(
+        Compat.respawnPosition(camper) != null, "The camp did not set the respawn point");
+    state.setCamp(false);
+    ServerPlayer walker = mockPlayer(context);
+    walker.setPos(at.getX(), at.getY(), at.getZ());
+    state.deliverKit(walker);
+    context.assertTrue(
+        !walker.getInventory().isEmpty(), "Without a camp the kit must reach the inventory");
+    context.assertTrue(
+        Compat.respawnPosition(walker) == null, "No camp must not set a respawn point");
+    context.succeed();
+  }
+
+  public void crateKeepsItemsThroughSaveAndMining(GameTestHelper context) {
+    ServerLevel world = context.getLevel();
+    BlockPos pos = context.absolutePos(new BlockPos(2, 1, 2));
+    world.setBlock(pos, ModBlocks.supplyCrate.defaultBlockState(), 3);
+    SupplyCrateBlockEntity crate = (SupplyCrateBlockEntity) world.getBlockEntity(pos);
+    crate.setItem(3, new ItemStack(Items.BREAD, 5));
+    SupplyCrateBlockEntity reloaded = new SupplyCrateBlockEntity(pos, world.getBlockState(pos));
+    Compat.copyBlockEntityData(crate, reloaded, world);
+    context.assertTrue(
+        reloaded.getItem(3).getItem() == Items.BREAD && reloaded.getItem(3).getCount() == 5,
+        "The crate lost its bread when saved");
+    world.destroyBlock(pos, true);
+    AABB around = new AABB(pos).inflate(2);
+    context.assertTrue(
+        world
+                .getEntitiesOfClass(
+                    ItemEntity.class, around, e -> e.getItem().getItem() == Items.BREAD)
+                .size()
+            == 1,
+        "Mining the crate did not drop its bread");
+    context.assertTrue(
+        world
+                .getEntitiesOfClass(
+                    ItemEntity.class,
+                    around,
+                    e -> e.getItem().getItem() == ModBlocks.supplyCrateItem)
+                .size()
+            == 1,
+        "Mining the crate did not drop the crate");
+    context.succeed();
+  }
+}

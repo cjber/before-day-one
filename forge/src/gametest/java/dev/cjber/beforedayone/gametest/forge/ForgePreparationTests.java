@@ -1,0 +1,59 @@
+package dev.cjber.beforedayone.gametest.forge;
+
+import dev.cjber.beforedayone.gametest.PreparationTests;
+import net.minecraft.gametest.framework.GameTestHelper;
+
+@net.minecraftforge.gametest.PrefixGameTestTemplate(false)
+public final class ForgePreparationTests {
+  private final PreparationTests test = new PreparationTests();
+
+  @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
+  public void frozenWorldAcceptsRulesThenResumes(GameTestHelper helper) {
+    test.frozenWorldAcceptsRulesThenResumes(helper);
+  }
+
+  @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
+  public void savesPreparationAndCompletion(GameTestHelper helper) {
+    test.savesPreparationAndCompletion(helper);
+  }
+
+  @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
+  public void startConditionsApplyToWorld(GameTestHelper helper) {
+    test.startConditionsApplyToWorld(helper);
+  }
+
+  @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
+  public void configDefaultsSeedANewSession(GameTestHelper helper) {
+    test.configDefaultsSeedANewSession(helper);
+  }
+
+  @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
+  public void starterKitItemsReachThePlayer(GameTestHelper helper) {
+    test.starterKitItemsReachThePlayer(helper);
+  }
+
+  @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
+  public void rulePresetsChangeRulesAndAllowEdits(GameTestHelper helper) {
+    test.rulePresetsChangeRulesAndAllowEdits(helper);
+  }
+
+  @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
+  public void campHoldsTheKitAndSetsTheRespawn(GameTestHelper helper) {
+    test.campHoldsTheKitAndSetsTheRespawn(helper);
+  }
+
+  @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
+  public void campNeedsLevelGroundAndFallsBackToTheInventory(GameTestHelper helper) {
+    test.campNeedsLevelGroundAndFallsBackToTheInventory(helper);
+  }
+
+  @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
+  public void kitGoesToTheCrateWithACampAndTheInventoryWithout(GameTestHelper helper) {
+    test.kitGoesToTheCrateWithACampAndTheInventoryWithout(helper);
+  }
+
+  @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
+  public void crateKeepsItemsThroughSaveAndMining(GameTestHelper helper) {
+    test.crateKeepsItemsThroughSaveAndMining(helper);
+  }
+}

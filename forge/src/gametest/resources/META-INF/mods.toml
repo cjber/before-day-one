@@ -1,0 +1,17 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "MIT"
+
+[[mods]]
+modId = "beforedayone_test"
+version = "1.0.0"
+displayName = "Before Day One Game Tests"
+authors = "Cillian Berragan"
+description = "Game tests for Before Day One."
+
+[[dependencies.beforedayone_test]]
+modId = "beforedayone"
+mandatory = true
+versionRange = "[1,)"
+ordering = "AFTER"
+side = "BOTH"

@@ -79,7 +79,7 @@ Builder rules have turned Keep inventory after death on.
 
 ## Settings
 
-The mod writes `config/before-dayone.json` the first time a new single-player Survival world opens. It works without editing the file. Change the file or use the **Before Day One settings** screen from Mod Menu, and the values apply to the next new world you create. Existing saves keep their own choices.
+The mod writes `config/before-dayone.json` the first time a new single-player Survival world opens. It works without editing the file. Change the file, choose **Mod settings** on the preparation screen, or open **Before Day One settings** from Mod Menu, and the values apply to the next new world you create. Existing saves keep their own choices.
 
 | Field | Default | Meaning |
 |---|---|---|
@@ -97,34 +97,45 @@ The Before Day One settings screen with defaults for new worlds.
 
 ## Mod settings
 
-With Mod Menu installed, choose **Mod settings** on the preparation screen to open Mod Menu and change compatible mods before the world starts. Each mod controls whether its settings take effect immediately, need a restart, or apply to other saves. Without Mod Menu, the button is disabled and labelled as needing Mod Menu.
+Choose **Mod settings** on the preparation screen to open the Before Day One settings screen and change the defaults above before the world starts. Mod Menu is optional; with it installed, the same screen is also available from Mod Menu's mod list.
 
 ## Compatibility
 
-- Minecraft Java Edition 1.20.1, Fabric Loader 0.20.1 or newer, Fabric API and Java 17 or newer.
+| Minecraft | Loader | Loader version | Java |
+| --- | --- | --- | --- |
+| 1.20.1 | Fabric | Fabric Loader 0.20.1 or newer and Fabric API | 17 |
+| 1.20.1 | Forge | Forge 47.4.29 or newer | 17 |
+| 1.21.1 | Fabric | Fabric Loader 0.20.1 or newer and Fabric API | 21 |
+| 1.21.1 | NeoForge | NeoForge 21.1.268 or newer | 21 |
+| 1.21.11 | Fabric | Fabric Loader 0.20.1 or newer and Fabric API | 21 |
+| 1.21.11 | NeoForge | NeoForge 21.11.48 or newer | 21 |
+| 26.4.1 | Fabric | Fabric Loader 0.20.1 or newer and Fabric API | 25 |
+| 26.4.1 | NeoForge | NeoForge 26.4.1.1-beta or newer | 25 |
+
+Fabric versions need Fabric API; Forge and NeoForge need only their loader.
+
 - Single-player only. The preparation screen and frozen world start only for a new single-player Survival world. Dedicated servers and existing worlds run normally.
 - Opening the world to LAN is blocked while frozen and works after **Start Survival**.
 - Preparation state and choices are stored in the save with defaults if missing. Removing the mod leaves worlds loadable, though Supply Crates and Bedrolls already placed disappear from the world.
-- Mod Menu is optional. It provides the **Mod settings** button in preparation and the **Before Day One settings** screen for defaults.
+- Mod Menu is optional. It adds the **Before Day One settings** entry to Mod Menu's mod list; the same screen is available from **Mod settings** on the preparation screen.
 
 ## Install
 
-Install Fabric Loader 0.20.1 or newer for Minecraft Java Edition 1.20.1. Put Fabric API and the Before Day One jar in your `mods` folder. Mod Menu is optional; install it if you want the settings screen for Before Day One and for other mods that provide one.
-
-Download on [Modrinth](https://modrinth.com/mod/before-day-one) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/before-day-one).
+You need Java 17 for 1.20.1, Java 21 for 1.21.1 and 1.21.11, or Java 25 for 26.4.1. Download the jar for your Minecraft version and loader from [Modrinth](https://modrinth.com/mod/before-day-one) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/before-day-one). On Fabric you also need Fabric Loader 0.20.1 or newer and [Fabric API](https://modrinth.com/mod/fabric-api); Forge and NeoForge need only their loader. Put the jar, and Fabric API on Fabric, in your `mods` folder. Mod Menu is optional.
 
 ## Build from source
 
-Use a Java 25 or newer JVM to run Gradle. The jar targets Java 17.
+Use JDK 21 for 1.20.1 to 1.21.11 and JDK 25 for 26.4.1 with the Gradle wrapper. All eight cells build from one source tree with [Stonecutter](https://stonecutter.kikugie.dev/) and Architectury Loom. Build and test one cell at a time, for example `./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.1:test :fabric:1.21.1:build :fabric:1.21.1:runGameTest`; the jar lands in `fabric/versions/1.21.1/build/libs/`. Project paths are `:fabric:<version>`, `:forge:1.20.1` and `:neoforge:<version>` for the cells in the table above.
 
 ```sh
-./gradlew spotlessApply         # format the Java sources
-./gradlew build runGametest     # format check, compile, unit tests, jar and headless game tests
-./gradlew runClient             # the game with the mod loaded
-scripts/capture.sh              # rebuild docs/screenshots on Xvfb from a fixed seed world
+./gradlew spotlessApply
+./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.1:test :fabric:1.21.1:build :fabric:1.21.1:runGameTest
+./gradlew :fabric:1.21.1:runClient
+scripts/capture.sh
 ```
 
-Rules, config parsing, the camp layout and the choice tables live apart from loader types with unit tests under `src/test`. World behaviour is covered by Fabric game tests under `src/gametest`. The capture script runs the client on its own Xvfb display with muted audio and writes the PNGs to `docs/screenshots/`.
+Rules, config parsing, the camp layout and the choice tables live apart from loader types with unit tests under `src/test`. World behaviour is covered by shared game tests under `src/gametest`, with loader wrappers for Fabric, Forge and NeoForge. The capture script runs the 1.21.1 Fabric capture client on its own Xvfb display with muted audio from a fixed seed world and writes the PNGs to `docs/screenshots/`.
+
 
 ## Licence
 
