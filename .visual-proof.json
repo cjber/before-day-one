@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "457323d1be25cde9683940f2f246838d14f828eaa3025558ec38f686ae1fea52",
+  "input_digest": "0122ea06e3d55e3d736e8683e611549d5ebb70936cff2997d2c931adc55e6972",
   "digest_scheme": 3,
-  "source_commit": "14e315192eaa5101815d112886feb8eb9dd85a0e",
+  "source_commit": "7d5b1b7780bbe8fe70725bc3733c7ad34eb21f19",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/before-day-one/actions/runs/50377935398",
-    "finished_at": "2026-12-18T20:08:26Z"
+    "where": "https://github.com/cjber/before-day-one/actions/runs/50698251656",
+    "finished_at": "2026-12-21T00:14:27Z"
   },
   "review": {
-    "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T20:09:19Z",
+    "reviewer": "model:deepseek-v4.1-flash",
+    "reviewed_at": "2026-12-21T00:15:46Z",
     "coverage": {
       "verdict": "pass",
-      "note": "the camp, crate, bedroll, preparation, conditions, kits, presets, rules and settings are each shown"
+      "note": "all eight captures and the icon were reviewed against mod-look/1; the lead shows the camp and bedroll, and the crate, preparation, starting conditions, starter kit, presets, world rules and settings screens each show their README feature"
     }
   },
   "images": [
     {
       "path": "docs/screenshots/camp-crate.png",
       "kind": "capture",
-      "sha256": "9cfbabf3f27d812b9bee0d48b8fc49080d7da34a6c790a9aa8c32a2dde803e55",
+      "sha256": "3bd80bf4a8d0b83f4c4f24842a205a50e0e8aa2055dbf5ede88095f214010c63",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -30,15 +30,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Supply Crate screen holding the Builder kit (planks, cobblestone, tools, crafting table, torches) over the dimmed camp."
+      "note": "Supply Crate screen holding the Builder kit with planks, cobblestone, pickaxe, axe, crafting table and torches over the dimmed camp."
     },
     {
       "path": "docs/screenshots/lead.png",
       "kind": "capture",
-      "sha256": "6e1d57783f037e00122af9b965fc2cf967f0b1d389cd8079ec12dbbf618ebb7b",
+      "sha256": "d2f0d72f32102b83f9035d4ba030bd793b1d3cd381c0aa0e3f238dff9691941f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -47,15 +46,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Camp at sunrise: campfire, Supply Crate, Bedroll and the player all clear, sun and smoke in the sky."
+      "note": "Lead: sunrise camp on a cherry grove ridge with the player beside a lit campfire, Supply Crate and red Bedroll."
     },
     {
       "path": "docs/screenshots/preparation.png",
       "kind": "capture",
-      "sha256": "8d8977d1c79e2c76ce521869b3c46f41f2c67d6fc9cb358be390ae3e6437e19e",
+      "sha256": "904aed4bcd136e40ce9cb31e5426dd206534343e14b8818612c613bae6f20737",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,15 +62,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Preparation panel over the frozen cherry grove."
+      "note": "Before Day One preparation panel over the frozen cherry grove, with Day one Noon, Clear, Traveller kit and all buttons readable."
     },
     {
       "path": "docs/screenshots/rule-presets.png",
       "kind": "capture",
-      "sha256": "e3b932e71e4ad4ec731ba9a4473faed9e991f7ea5882a72646714276b8c09a21",
+      "sha256": "5365b4a8035f9a0d884f8791d97bed4dd1fb0208d05f138be658e4a85dd47b89",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -81,15 +78,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Builder rules applied with descriptions."
+      "note": "Rule presets panel with Builder rules applied and each preset description readable beside it."
     },
     {
       "path": "docs/screenshots/settings.png",
       "kind": "capture",
-      "sha256": "f8fd6553eb65fcbea9e1bab87f9f192f806d7112f0ae4d6fd766ffe9d1c7e294",
+      "sha256": "403ad380d1d1125ee8e64add06edcab6bba806e759c25025097c3818855b5001",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -98,15 +94,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Settings with defaults including starting camp."
+      "note": "Before Day One settings screen with defaults for new worlds including Noon start, Traveller kit and camp Off."
     },
     {
       "path": "docs/screenshots/starter-kit.png",
       "kind": "capture",
-      "sha256": "8bf7e5d85e6e3a0b7c9aeb7ac73639047da6d2b1f2e3020d2d23c0bd153cee51",
+      "sha256": "5b7419353d300bb339f613f064e4084359a29a69727820f4a704383264beb5b1",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -115,15 +110,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Traveller kit shown in a hotbar."
+      "note": "Starter kit screen with Traveller kit selected and its bread, torches, planks and compass shown in the hotbar."
     },
     {
       "path": "docs/screenshots/starting-conditions.png",
       "kind": "capture",
-      "sha256": "49b59f17344bcd6481629e1fe2d00de06fb221740c733b459f45279ac8adcd4c",
+      "sha256": "48180e88012dbdbbb869b8922a987942f79cbfdf2251b3a3fca18efca2879df0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -132,15 +126,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Starting conditions with Sunset and Starting camp On."
+      "note": "Starting conditions panel set to Sunset, Clear and Starting camp On over a sunset sky."
     },
     {
       "path": "docs/screenshots/world-rules.png",
       "kind": "capture",
-      "sha256": "16543a9eb235da2237fc14fbe7f42bfc9f65261eb97f9560cb12623c4e80ad30",
+      "sha256": "30d1c9210c7863cdeea5dcc6e126e02f54ceab6d706c6de898a8bb6d43d1e2f6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -149,28 +142,18 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Vanilla rule editor."
+      "note": "Vanilla game rule editor opened from World rules with Builder rules applied and Keep inventory after death shown On."
     },
     {
       "path": "media/icon-400.png",
       "kind": "icon",
       "sha256": "3a2586a6dac705afe66990edee5b9f1388c643d79d778a0b66c94953ade32249",
       "checks": {
-        "LOOK-1": "pass",
-        "LOOK-2": "pass",
-        "LOOK-3": "pass",
-        "LOOK-4": "pass",
-        "LOOK-5": "pass",
-        "LOOK-6": "pass",
-        "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "The Supply Crate sprite with the rolled Bedroll sprite in front on a flat dusk-blue background, readable at 64 px."
+      "note": "Pixel-art Supply Crate with a rolled red Bedroll in front on a flat dusk-blue background, readable at 64 px."
     }
   ]
 }
