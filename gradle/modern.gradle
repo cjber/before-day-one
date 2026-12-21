@@ -25,3 +25,20 @@ if (packText != null) {
         }
     }
 }
+
+// The 26.4.1 server clock advances for every level before ServerLevel.tick in tickChildren, so
+// its mixin is loaded only by 26.4.1, where the clock manager exists.
+if (stonecutter.current.version == '26.4.1') {
+    ['processResources', 'processGametestResources'].each { taskName ->
+        def resourceTask = tasks.findByName(taskName)
+        if (resourceTask != null) {
+            resourceTask.doLast {
+                def mixins = new File(destinationDir, 'beforedayone.mixins.json')
+                if (mixins.exists() && !mixins.text.contains('ServerClockManagerMixin')) {
+                    mixins.text = mixins.text.replace(
+                        '"ServerLevelMixin"]', '"ServerLevelMixin", "ServerClockManagerMixin"]')
+                }
+            }
+        }
+    }
+}

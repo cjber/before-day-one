@@ -54,6 +54,12 @@ public final class PreparationTests {
       world.tick(() -> false);
       context.assertTrue(world.getGameTime() == time, "World tick time changed during setup");
       context.assertTrue(Compat.dayTime(world) == dayTime, "World day time changed during setup");
+      //? if >=26.4.1 {
+      /*long beforeClock = Compat.dayTime(world);
+      server.clockManager().tick();
+      context.assertTrue(
+          Compat.dayTime(world) == beforeClock, "Server clock advanced during setup");
+      *///?}
       Compat.setRule(server, WorldRule.KEEP_INVENTORY, !original);
       context.assertTrue(
           Compat.rule(server, WorldRule.KEEP_INVENTORY) != original, "Rule edit was lost");
@@ -61,6 +67,12 @@ public final class PreparationTests {
       state.finish(server);
       Compat.setRule(server, WorldRule.KEEP_INVENTORY, original);
     }
+    //? if >=26.4.1 {
+    /*long resumedClock = Compat.dayTime(world);
+    server.clockManager().tick();
+    context.assertTrue(
+        Compat.dayTime(world) != resumedClock, "Server clock stayed frozen after start");
+    *///?}
     context.runAfterDelay(
         3,
         () -> {
