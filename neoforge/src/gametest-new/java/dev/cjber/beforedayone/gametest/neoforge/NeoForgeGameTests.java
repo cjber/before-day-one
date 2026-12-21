@@ -52,6 +52,8 @@ public final class NeoForgeGameTests {
         "starter_kit_items_reach_the_player",
         test::starterKitItemsReachThePlayer);
     register(
+        event, environment, "ingredients_unlock_camp_recipes", test::ingredientsUnlockCampRecipes);
+    register(
         event,
         environment,
         "rule_presets_change_rules_and_allow_edits",

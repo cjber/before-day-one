@@ -26,6 +26,10 @@ public final class NeoForgePreparationTests {
     test.starterKitItemsReachThePlayer(helper);
   }
 
+  public void ingredientsUnlockCampRecipes(GameTestHelper helper) {
+    test.ingredientsUnlockCampRecipes(helper);
+  }
+
   public void rulePresetsChangeRulesAndAllowEdits(GameTestHelper helper) {
     test.rulePresetsChangeRulesAndAllowEdits(helper);
   }
