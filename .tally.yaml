@@ -15,3 +15,11 @@ keys:
       - github: CURSEFORGE_CORE_API_KEY
     expires: unknown
     limit: unknown
+  - id: modrinth-token
+    service: modrinth
+    group: before-day-one
+    owner: cjber
+    locations:
+      - github: MODRINTH_TOKEN
+    expires: unknown
+    limit: unknown
