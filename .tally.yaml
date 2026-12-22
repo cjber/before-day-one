@@ -1,5 +1,3 @@
-sources:
-  - github: cjber/before-day-one
 keys:
   - id: curseforge-token
     service: curseforge
