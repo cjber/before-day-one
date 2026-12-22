@@ -48,7 +48,8 @@ final class PreparationScreen extends PanelScreen {
         "beforedayone.summary",
         Component.translatable(state.startTime().translationKey()),
         Component.translatable(state.weather().translationKey()),
-        Component.translatable(state.kit().translationKey()));
+        Component.translatable(state.kit().translationKey()),
+        Component.translatable(state.camp() ? "beforedayone.camp.on" : "beforedayone.camp.off"));
   }
 
   private void startSurvival() {

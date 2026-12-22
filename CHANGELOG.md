@@ -8,6 +8,7 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 - Runs on Minecraft 1.20.1 (Fabric and Forge), 1.21.1 (Fabric and NeoForge), 1.21.11 (Fabric and NeoForge) and 26.4.1 (Fabric and NeoForge) from one build, with a jar for each Minecraft version and loader.
 - The **Mod settings** button on the preparation screen opens the Before Day One settings screen directly. Mod Menu is optional and lists the same screen from its mod list.
+- The preparation summary also shows whether the starting camp is on or off.
 
 ### Fixed
 

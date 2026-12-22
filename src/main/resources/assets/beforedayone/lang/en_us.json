@@ -6,7 +6,7 @@
   "beforedayone.mods": "Mod settings",
   "beforedayone.modmenu": "Mod settings (needs Mod Menu)",
   "beforedayone.start": "Start Survival",
-  "beforedayone.summary": "Day one: %s, %s, %s",
+  "beforedayone.summary": "Day one: %s, %s, %s, %s",
   "beforedayone.starting": "Starting conditions",
   "beforedayone.starting.hint": "Set the time of day and weather for the start of Survival, and whether you wake at a camp.",
   "beforedayone.time.button": "Day starts: %s",
@@ -48,5 +48,7 @@
   "block.beforedayone.bedroll.set": "Respawn point set",
   "container.beforedayone.supply_crate": "Supply Crate",
   "beforedayone.camp.button": "Starting camp: %s",
+  "beforedayone.camp.on": "Camp on",
+  "beforedayone.camp.off": "Camp off",
   "beforedayone.config.camp": "Default starting camp: %s"
 }
