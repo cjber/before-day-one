@@ -14,6 +14,14 @@ import net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking;
 //?}
 
 public final class FabricEntrypoint implements ModInitializer {
+  // The path of the registry sync channel that a client with Fabric API declares.
+  public static final String SYNC_CHANNEL =
+      //? if >=1.21.11 {
+      /*"registry/sync";
+      *///?} else {
+      "registry/sync/direct";
+      //?}
+
   @Override
   public void onInitialize() {
     BeforeDayOne.init(new FabricPlatform());
@@ -25,7 +33,7 @@ public final class FabricEntrypoint implements ModInitializer {
             return;
           }
           if (!ServerPlayNetworking.canSend(
-              handler, Ids.of("fabric", "registry/sync/direct"))) {
+              handler, Ids.of("fabric", SYNC_CHANNEL))) {
             handler.disconnect(BeforeDayOne.CLIENT_REQUIRED);
           }
         });
@@ -41,7 +49,7 @@ public final class FabricEntrypoint implements ModInitializer {
             return;
           }
           if (!ServerConfigurationNetworking.canSend(
-              handler, Ids.of("fabric", "registry/sync/direct"))) {
+              handler, Ids.of("fabric", SYNC_CHANNEL))) {
             handler.disconnect(BeforeDayOne.CLIENT_REQUIRED);
           }
         });

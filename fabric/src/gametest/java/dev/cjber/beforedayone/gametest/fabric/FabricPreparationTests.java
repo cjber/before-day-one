@@ -2,6 +2,10 @@ package dev.cjber.beforedayone.gametest.fabric;
 
 import dev.cjber.beforedayone.gametest.PreparationTests;
 import net.minecraft.gametest.framework.GameTestHelper;
+//? if >=1.21 {
+import dev.cjber.beforedayone.fabric.FabricEntrypoint;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+//?}
 //? if <1.21 {
 /*import com.mojang.authlib.GameProfile;
 import dev.cjber.beforedayone.BeforeDayOne;
@@ -17,6 +21,26 @@ import net.minecraft.server.level.ServerPlayer;
 
 public final class FabricPreparationTests {
   private final PreparationTests test = new PreparationTests();
+
+  //? if >=1.21 {
+  // A channel Fabric API no longer declares would refuse every client, with or without the mod.
+  private static void assertSyncChannelMatchesFabric(GameTestHelper helper) {
+    //? if >=1.21.11 {
+    /*String payload = "net.fabricmc.fabric.impl.registry.sync.packet.RegistrySyncPayload";
+    *///?} else {
+    String payload =
+        "net.fabricmc.fabric.impl.registry.sync.packet.DirectRegistryPacketHandler$Payload";
+    //?}
+    try {
+      var type = (CustomPacketPayload.Type<?>) Class.forName(payload).getField("ID").get(null);
+      helper.assertTrue(
+          type.id().toString().equals("fabric:" + FabricEntrypoint.SYNC_CHANNEL),
+          "Fabric API syncs registries on " + type.id());
+    } catch (ReflectiveOperationException e) {
+      throw new IllegalStateException(e);
+    }
+  }
+  //?}
 
   //? if <1.21 {
   /*private static void refuseVanillaClient(GameTestHelper context) {
@@ -180,6 +204,7 @@ public final class FabricPreparationTests {
     //? if <1.21 {
     /*refuseVanillaClient(helper);
     *///?} else {
+    assertSyncChannelMatchesFabric(helper);
     test.vanillaClientIsRefusedWithAMessage(helper);
     //?}
   }
