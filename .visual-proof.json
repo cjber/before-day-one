@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "e537971fc49be11bb82db73ac527b2eabfca55cc6d982872cba776bef18a904c",
+  "input_digest": "a0d5466488700b843e2652bf822a07ef3b289af85192b1957cc7fa851d924247",
   "digest_scheme": 3,
-  "source_commit": "24e544fe3e387f668bd5f8f189dcdd89513994bb",
+  "source_commit": "13162fd64159d3922d3dd3565119a5fb666ad743",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/before-day-one/actions/runs/50984048485",
-    "finished_at": "2026-12-22T05:52:45Z"
+    "where": "https://github.com/cjber/before-day-one/actions/runs/51224608364",
+    "finished_at": "2026-12-23T02:17:59Z"
   },
   "review": {
-    "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-22T05:53:30Z",
+    "reviewer": "model:claude-opus-5-6",
+    "reviewed_at": "2026-12-23T02:19:51Z",
     "coverage": {
       "verdict": "pass",
       "note": "The gallery covers frozen preparation, the camp and crate, starting choices, kits, presets, rule editing and defaults."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/camp-crate.png",
       "kind": "capture",
-      "sha256": "08988531dbb419004305fd189e52c437cfdeaf236c4caa5fa3155ca60dae6a03",
+      "sha256": "cc178edc942b01d201ea165e6dfafe7d6d642453066af256fa2463fae079b9b1",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "All six Builder kit items line the top row of the Supply Crate, with counts and empty inventory unobscured."
+      "note": "The Supply Crate lists the Builder kit in readable slots over the dimmed camp."
     },
     {
       "path": "docs/screenshots/lead.png",
       "kind": "capture",
-      "sha256": "08a6adcd6abac7313ca9c1ac07515fd28522cd0cf2f0d8ad22394045f6ab65ae",
+      "sha256": "86be2ca3c7d2cc85b931e454db9ae59eb13502dc05525689a6ad0f832fbe977e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The sunrise side view separates the smoking fire, crate and red bedroll against the cherry ridge more clearly than the overhead flat-world view."
+      "note": "The camp at sunset shows the campfire, bedroll and crate around the player with nothing cut off."
     },
     {
       "path": "docs/screenshots/preparation.png",
       "kind": "capture",
-      "sha256": "7ce2d087f5ba54c9c096f5e6a10ec16d4c2111a703c842dfd0075e8c5e350dfc",
+      "sha256": "b94da8d751636c70f11772ceaffb2d5f82484c40e7bce186f86e2a138d33a23f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The yellow line shows Noon, Clear, Traveller kit and Camp on together, with room before the buttons below."
+      "note": "The panel states that the world is frozen and sums up the choices in yellow; every button is legible."
     },
     {
       "path": "docs/screenshots/rule-presets.png",
       "kind": "capture",
-      "sha256": "2b6f363a2bc9be5d2229c4e5a262b8d32ee792913028a549c1584d8992c1379c",
+      "sha256": "b6f84d194024742edb3c4745ce6ba46a61f4c125196526d9be32d1558362c8f8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Applied Builder rules stands out beside its description and all three explanations fit."
+      "note": "The applied Builder preset is outlined and named, and each description fits beside its button."
     },
     {
       "path": "docs/screenshots/settings.png",
       "kind": "capture",
-      "sha256": "9cb3bf10e2d1c00a5f2fc5b269f1918260f7514303a6d00012c7e3311c87d269",
+      "sha256": "b87636b82a79d745be99ba906b084998b2995558aaa0c82bfc6319ae0012a477",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The default camp choice and four other settings form an evenly spaced column above Done."
+      "note": "All five defaults read clearly in one column and no label is cut."
     },
     {
       "path": "docs/screenshots/starter-kit.png",
       "kind": "capture",
-      "sha256": "a6c0e62b5c0ace84c54895a0eed329dbeebad4d5b74cad21323f6062852aace8",
+      "sha256": "c7f1b3267c65eb9fbbc3d76b22657abef1f5a98b6d2bb977ef8301dc72fe9580",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The outlined Traveller kit matches the bread, torches, planks and compass preview and description."
+      "note": "The outlined Traveller kit matches the four items and the sentence below them."
     },
     {
       "path": "docs/screenshots/starting-conditions.png",
       "kind": "capture",
-      "sha256": "9837569a25af42ad823b26aaa570e259adf143be812154afb73a4748dd80c9a6",
+      "sha256": "48cb581387547c6abe276d779bb5af90233d2c51edfe12d078344ab3910afcd9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Sunset is visible beside the panel with clear weather and the Starting camp switch on."
+      "note": "Time, weather and camp each show their value, and the sunset sky matches the choice."
     },
     {
       "path": "docs/screenshots/world-rules.png",
       "kind": "capture",
-      "sha256": "a32160ccd428773c80d18874c9510428fb83d86ef4ceb080ca7f195639ed122e",
+      "sha256": "961bc86d399a92f81275efdc66fd37206e9084ba5944532df4317b7fb8d95ade",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -144,7 +144,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Keep inventory after death reads ON in the vanilla rule editor, with aligned switches and footer."
+      "note": "The vanilla rule editor opens with readable toggles and Keep inventory on from the Builder preset."
     },
     {
       "path": "media/icon-400.png",
@@ -153,7 +153,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "The brown crate and red bedroll remain distinct at 64 pixels with sharp outlines."
+      "note": "The roped brown crate and red bedroll stay distinct on the blue ground with sharp pixel edges."
     }
   ]
 }
