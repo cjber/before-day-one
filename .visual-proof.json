@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "a0d5466488700b843e2652bf822a07ef3b289af85192b1957cc7fa851d924247",
+  "input_digest": "01c83c8f34d8cd8715abcdb140f47d60d23c6593e04182fd7a8d1369830d1035",
   "digest_scheme": 3,
-  "source_commit": "13162fd64159d3922d3dd3565119a5fb666ad743",
+  "source_commit": "a7b340cf97cd9c2208cf383b7d6a5879ba0c4305",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/before-day-one/actions/runs/51224608364",
-    "finished_at": "2026-12-23T02:17:59Z"
+    "where": "https://github.com/cjber/before-day-one/actions/runs/51371651595",
+    "finished_at": "2026-12-23T15:48:02Z"
   },
   "review": {
-    "reviewer": "model:claude-opus-5-6",
-    "reviewed_at": "2026-12-23T02:19:51Z",
+    "reviewer": "model:claude-sonnet-5-6",
+    "reviewed_at": "2026-12-23T15:56:39Z",
     "coverage": {
       "verdict": "pass",
       "note": "The gallery covers frozen preparation, the camp and crate, starting choices, kits, presets, rule editing and defaults."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/camp-crate.png",
       "kind": "capture",
-      "sha256": "cc178edc942b01d201ea165e6dfafe7d6d642453066af256fa2463fae079b9b1",
+      "sha256": "b49446df1686fcdb6e1af9eab20709860eaca05d0769538ece8e80a8ad7f97ab",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/lead.png",
       "kind": "capture",
-      "sha256": "86be2ca3c7d2cc85b931e454db9ae59eb13502dc05525689a6ad0f832fbe977e",
+      "sha256": "4887f8729dc94d6d6149786cd314f21e3e86b1557e816cd1314e5d1bc54c73cb",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/preparation.png",
       "kind": "capture",
-      "sha256": "b94da8d751636c70f11772ceaffb2d5f82484c40e7bce186f86e2a138d33a23f",
+      "sha256": "c767742a5f2e6c43d5abb1910e90a5ae7f4fa26ddc2aa47ded4741c362f783c4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The panel states that the world is frozen and sums up the choices in yellow; every button is legible."
+      "note": "The frozen world behind the preparation panel, with every choice readable."
     },
     {
       "path": "docs/screenshots/rule-presets.png",
       "kind": "capture",
-      "sha256": "b6f84d194024742edb3c4745ce6ba46a61f4c125196526d9be32d1558362c8f8",
+      "sha256": "f19692d3d8df32f60cb8324ace433bf53eb99012b9af188019cf69630f232060",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The applied Builder preset is outlined and named, and each description fits beside its button."
+      "note": "The three presets with readable descriptions and Builder rules applied."
     },
     {
       "path": "docs/screenshots/settings.png",
       "kind": "capture",
-      "sha256": "b87636b82a79d745be99ba906b084998b2995558aaa0c82bfc6319ae0012a477",
+      "sha256": "7dd178093725ca68abaeb4150396dea90781df1096c001ba1b05033ad918c9f9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "All five defaults read clearly in one column and no label is cut."
+      "note": "The mod settings panel with each default readable and aligned."
     },
     {
       "path": "docs/screenshots/starter-kit.png",
       "kind": "capture",
-      "sha256": "c7f1b3267c65eb9fbbc3d76b22657abef1f5a98b6d2bb977ef8301dc72fe9580",
+      "sha256": "5cc3c5fe6ce969dccf2a7c0dd264e0d9ffcbd7061ca48cc5c22562d699113731",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The outlined Traveller kit matches the four items and the sentence below them."
+      "note": "The Traveller kit choices and its item row."
     },
     {
       "path": "docs/screenshots/starting-conditions.png",
       "kind": "capture",
-      "sha256": "48cb581387547c6abe276d779bb5af90233d2c51edfe12d078344ab3910afcd9",
+      "sha256": "bcf15f5687b5283acb81870c0f10ca191603d4218dfecb79d09cd0808a4e0bc7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Time, weather and camp each show their value, and the sunset sky matches the choice."
+      "note": "Sunset start, clear weather and the starting camp turned on."
     },
     {
       "path": "docs/screenshots/world-rules.png",
       "kind": "capture",
-      "sha256": "961bc86d399a92f81275efdc66fd37206e9084ba5944532df4317b7fb8d95ade",
+      "sha256": "fe8f243e6f7d96ad8827e9f01985603e93c5e5b8a1456088ce4bb6417469395a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -144,7 +144,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The vanilla rule editor opens with readable toggles and Keep inventory on from the Builder preset."
+      "note": "The game rules editor over the frozen world."
     },
     {
       "path": "media/icon-400.png",

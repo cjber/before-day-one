@@ -1,5 +1,6 @@
 package dev.cjber.beforedayone;
 
+import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -92,9 +93,25 @@ public final class Compat {
     //?}
   }
 
+  public static boolean isSingleplayerOwner(MinecraftServer server, GameProfile profile) {
+    //? if >=1.21.11 {
+    /*return server.isSingleplayerOwner(new net.minecraft.server.players.NameAndId(profile));
+    *///?} else {
+    return server.isSingleplayerOwner(profile);
+    //?}
+  }
+
   public static int topY(ServerLevel level, int x, int z) {
     return level.getHeight(
         net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+  }
+
+  public static int minY(ServerLevel level) {
+    //? if >=1.21.11 {
+    /*return level.getMinY();
+    *///?} else {
+    return level.getMinBuildHeight();
+    //?}
   }
 
   public static void setDayTime(ServerLevel level, long ticks) {
