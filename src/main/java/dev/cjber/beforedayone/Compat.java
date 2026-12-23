@@ -1,5 +1,6 @@
 package dev.cjber.beforedayone;
 
+import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -89,6 +90,14 @@ public final class Compat {
     /*return player.level();
     *///?} else {
     return player.serverLevel();
+    //?}
+  }
+
+  public static boolean isSingleplayerOwner(MinecraftServer server, GameProfile profile) {
+    //? if >=1.21.11 {
+    /*return server.isSingleplayerOwner(new net.minecraft.server.players.NameAndId(profile));
+    *///?} else {
+    return server.isSingleplayerOwner(profile);
     //?}
   }
 

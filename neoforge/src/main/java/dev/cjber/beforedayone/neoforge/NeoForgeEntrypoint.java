@@ -23,8 +23,7 @@ public final class NeoForgeEntrypoint {
     //?}
   }
 
-  // Vanilla clients cannot decode the mod's registry entries, and the loader only refuses clients
-  // that run it.
+  // NeoForge itself accepts clients without NeoForge; refuse them so they see this message.
   private static void refuseVanillaClients(RegisterConfigurationTasksEvent event) {
     ServerConfigurationPacketListener listener = event.getListener();
     if (!listener.getConnection().isMemoryConnection()
