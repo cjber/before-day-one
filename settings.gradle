@@ -5,8 +5,9 @@ pluginManagement {
         maven { url 'https://maven.minecraftforge.net/' }
         maven { url 'https://maven.neoforged.net/releases/' }
         maven { url 'https://maven.kikugie.dev/releases' }
-        gradlePluginPortal()
+        // Before the portal, which redirects what it does not host to the rate-limited Maven Central.
         maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+        gradlePluginPortal()
     }
 }
 
