@@ -50,5 +50,7 @@
   "beforedayone.camp.button": "Starting camp: %s",
   "beforedayone.camp.on": "Camp on",
   "beforedayone.camp.off": "Camp off",
+  "beforedayone.camp.skipped": "There was no level, dry ground nearby for a camp.",
+  "beforedayone.camp.skipped.kit": "There was no level, dry ground nearby for a camp. Your starter kit is in your inventory.",
   "beforedayone.config.camp": "Default starting camp: %s"
 }

@@ -61,4 +61,9 @@ public final class NeoForgePreparationTests {
   public void crateKeepsItemsThroughSaveAndMining(GameTestHelper helper) {
     test.crateKeepsItemsThroughSaveAndMining(helper);
   }
+
+  @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
+  public void campBuildsOnTheFloorBeneathALeafCanopy(GameTestHelper helper) {
+    test.campBuildsOnTheFloorBeneathALeafCanopy(helper);
+  }
 }

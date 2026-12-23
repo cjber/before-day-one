@@ -6,11 +6,13 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.state.BlockState;
 
 /** Builds the camp beside the player: a Supply Crate holding the kit, a Bedroll and a campfire. */
 public final class Camp {
@@ -23,9 +25,10 @@ public final class Camp {
    * ground around it has no three level spots.
    */
   public static Optional<BlockPos> build(ServerLevel world, BlockPos origin, List<ItemStack> kit) {
+    int ground = groundY(world, origin);
     List<BlockPos> spots = new ArrayList<>();
     for (int piece = 0; piece < 3; piece++) {
-      Optional<BlockPos> spot = findSpot(world, origin, piece, spots);
+      Optional<BlockPos> spot = findSpot(world, origin, ground, piece, spots);
       if (spot.isEmpty()) {
         return Optional.empty();
       }
@@ -69,16 +72,34 @@ public final class Camp {
     throw new IllegalStateException("The crate is full");
   }
 
+  private static int groundY(ServerLevel world, BlockPos origin) {
+    BlockPos below = origin.below();
+    if (!world.getBlockState(below).is(BlockTags.LEAVES)) {
+      return origin.getY();
+    }
+    int minY = Compat.minY(world);
+    for (int y = below.getY(); y >= minY; y--) {
+      BlockState state = world.getBlockState(new BlockPos(origin.getX(), y, origin.getZ()));
+      boolean passable =
+          state.is(BlockTags.LEAVES)
+              || state.is(BlockTags.LOGS)
+              || state.isAir()
+              || (state.canBeReplaced() && state.getFluidState().isEmpty());
+      if (!passable) {
+        return y + 1;
+      }
+    }
+    return origin.getY();
+  }
+
   private static Optional<BlockPos> findSpot(
-      ServerLevel world, BlockPos origin, int piece, List<BlockPos> taken) {
+      ServerLevel world, BlockPos origin, int ground, int piece, List<BlockPos> taken) {
     for (CampLayout.Offset offset : CampLayout.candidates(piece)) {
       int x = origin.getX() + offset.east();
       int z = origin.getZ() + offset.south();
       int top = Compat.topY(world, x, z);
       BlockPos pos = new BlockPos(x, top, z);
-      if (Math.abs(top - origin.getY()) <= MAX_STEP
-          && !taken.contains(pos)
-          && isLevel(world, pos)) {
+      if (Math.abs(top - ground) <= MAX_STEP && !taken.contains(pos) && isLevel(world, pos)) {
         return Optional.of(pos);
       }
     }

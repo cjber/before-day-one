@@ -78,6 +78,11 @@ public final class NeoForgeGameTests {
         environment,
         "crate_keeps_items_through_save_and_mining",
         test::crateKeepsItemsThroughSaveAndMining);
+    register(
+        event,
+        environment,
+        "camp_builds_on_the_floor_beneath_a_leaf_canopy",
+        test::campBuildsOnTheFloorBeneathALeafCanopy);
   }
 
   @SuppressWarnings({"rawtypes", "unchecked"})

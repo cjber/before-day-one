@@ -4,6 +4,7 @@ import java.nio.file.Path;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -189,11 +190,17 @@ public final class Preparation extends SavedData {
     preparing = false;
     setDirty();
     applyStartConditions(server.overworld());
-    server.getPlayerList().getPlayers().forEach(this::deliverKit);
+    server
+        .getPlayerList()
+        .getPlayers()
+        .forEach(player -> deliverKit(player).ifPresent(player::sendSystemMessage));
   }
 
-  /** Puts the starter kit in a new camp's crate, or in the player's inventory without one. */
-  public void deliverKit(ServerPlayer player) {
+  /**
+   * Puts the starter kit in a new camp's crate, or in the player's inventory without one. Returns
+   * the notice to send when the camp was chosen but not built.
+   */
+  public Optional<Component> deliverKit(ServerPlayer player) {
     ServerLevel world = Compat.serverLevel(player);
     Optional<BlockPos> bedroll =
         camp
@@ -201,9 +208,17 @@ public final class Preparation extends SavedData {
             : Optional.empty();
     if (bedroll.isPresent()) {
       BedrollBlock.setRespawn(player, bedroll.get());
-    } else if (kit != StarterKit.NONE) {
+      return Optional.empty();
+    }
+    if (kit != StarterKit.NONE) {
       StarterKitItems.give(player, kit);
     }
+    if (!camp) {
+      return Optional.empty();
+    }
+    String key =
+        kit == StarterKit.NONE ? "beforedayone.camp.skipped" : "beforedayone.camp.skipped.kit";
+    return Optional.of(Component.translatable(key));
   }
 
   public interface Session {

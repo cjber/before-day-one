@@ -97,6 +97,14 @@ public final class Compat {
         net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
   }
 
+  public static int minY(ServerLevel level) {
+    //? if >=1.21.11 {
+    /*return level.getMinY();
+    *///?} else {
+    return level.getMinBuildHeight();
+    //?}
+  }
+
   public static void setDayTime(ServerLevel level, long ticks) {
     //? if >=26.4.1 {
     /*Holder<net.minecraft.world.clock.WorldClock> clock =

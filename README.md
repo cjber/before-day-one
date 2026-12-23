@@ -6,7 +6,7 @@ Before Day One freezes a new single-player Survival world at spawn while you cho
 
 ## A starting camp
 
-Turn on **Starting camp** under Starting conditions and day one begins at a small camp instead of an inventory full of items. When you choose **Start Survival**, the mod builds a lit campfire, a Supply Crate holding your starter kit and a Bedroll within a few blocks of you, on the flattest ground it can find. If the ground around you is too steep or too wet, the kit goes into your inventory as usual.
+Turn on **Starting camp** under Starting conditions and day one begins at a small camp instead of an inventory full of items. When you choose **Start Survival**, the mod builds a lit campfire, a Supply Crate holding your starter kit and a Bedroll within a few blocks of you, on the flattest ground it can find. If the ground around you is too steep or too wet, you get a chat message and the kit goes into your inventory as usual.
 
 ![The player at a camp on a cherry grove ridge at sunrise, with a lit campfire, a Supply Crate and a red Bedroll on the grass.](docs/screenshots/lead.png)
 

@@ -104,4 +104,13 @@ public final class FabricPreparationTests {
   public void crateKeepsItemsThroughSaveAndMining(GameTestHelper helper) {
     test.crateKeepsItemsThroughSaveAndMining(helper);
   }
+
+  //? if >=1.21.11 {
+  /*@net.fabricmc.fabric.api.gametest.v1.GameTest(maxTicks = 100, environment = "beforedayone_test:default")
+  *///?} else {
+  @net.minecraft.gametest.framework.GameTest(template = "fabric-gametest-api-v1:empty", timeoutTicks = 100)
+  //?}
+  public void campBuildsOnTheFloorBeneathALeafCanopy(GameTestHelper helper) {
+    test.campBuildsOnTheFloorBeneathALeafCanopy(helper);
+  }
 }

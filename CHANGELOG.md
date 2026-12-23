@@ -13,6 +13,7 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 ### Fixed
 
 - Collecting wool teaches the Bedroll recipe and planks teach the Supply Crate recipe, so both can be made under limited crafting.
+- A starting camp on a tree now builds on the ground below the leaves, and a camp that cannot be built says so in chat instead of silently moving the kit to your inventory.
 
 ## [1.1.0] - 2026-12-18
 

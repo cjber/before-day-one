@@ -17,6 +17,7 @@ import dev.cjber.beforedayone.SupplyCrateBlockEntity;
 import dev.cjber.beforedayone.WorldRule;
 import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
@@ -24,6 +25,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -356,10 +358,30 @@ public final class PreparationTests {
     state.begin(StartTime.NOON, StartWeather.CLEAR, StarterKit.BUILDER, true);
     ServerPlayer player = mockPlayer(context);
     player.setPos(origin.getX(), origin.getY(), origin.getZ());
-    state.deliverKit(player);
+    Optional<Component> kitNotice = state.deliverKit(player);
+    context.assertTrue(
+        kitNotice.isPresent()
+            && kitNotice
+                .get()
+                .getString()
+                .equals(
+                    "There was no level, dry ground nearby for a camp. Your starter kit is in your inventory."),
+        "Missing kit notice: " + kitNotice.map(Component::getString).orElse("none"));
     context.assertTrue(
         !player.getInventory().isEmpty(),
         "With no room for a camp the kit must reach the inventory");
+
+    state.setKit(StarterKit.NONE);
+    ServerPlayer withoutKit = mockPlayer(context);
+    withoutKit.setPos(origin.getX(), origin.getY(), origin.getZ());
+    Optional<Component> bareNotice = state.deliverKit(withoutKit);
+    context.assertTrue(
+        bareNotice.isPresent()
+            && bareNotice
+                .get()
+                .getString()
+                .equals("There was no level, dry ground nearby for a camp."),
+        "Missing notice without a kit: " + bareNotice.map(Component::getString).orElse("none"));
     context.succeed();
   }
 
@@ -372,7 +394,8 @@ public final class PreparationTests {
     state.begin(StartTime.NOON, StartWeather.CLEAR, StarterKit.TRAVELLER, true);
     ServerPlayer camper = mockPlayer(context);
     camper.setPos(at.getX(), at.getY(), at.getZ());
-    state.deliverKit(camper);
+    Optional<Component> builtNotice = state.deliverKit(camper);
+    context.assertTrue(builtNotice.isEmpty(), "A built camp must not warn");
     context.assertTrue(
         camper.getInventory().isEmpty(), "The kit went to the inventory despite a camp");
     context.assertTrue(
@@ -380,11 +403,45 @@ public final class PreparationTests {
     state.setCamp(false);
     ServerPlayer walker = mockPlayer(context);
     walker.setPos(at.getX(), at.getY(), at.getZ());
-    state.deliverKit(walker);
+    Optional<Component> offNotice = state.deliverKit(walker);
+    context.assertTrue(offNotice.isEmpty(), "A camp that is off must not warn");
     context.assertTrue(
         !walker.getInventory().isEmpty(), "Without a camp the kit must reach the inventory");
     context.assertTrue(
         Compat.respawnPosition(walker) == null, "No camp must not set a respawn point");
+    context.succeed();
+  }
+
+  public void campBuildsOnTheFloorBeneathALeafCanopy(GameTestHelper context) {
+    fill(context, 0, 0, Blocks.STONE);
+    fill(context, 1, 10, Blocks.AIR);
+    ServerLevel world = context.getLevel();
+    BlockPos trunk = context.absolutePos(new BlockPos(6, 1, 6));
+    for (int y = 0; y < 5; y++) {
+      world.setBlock(trunk.above(y), Blocks.OAK_LOG.defaultBlockState(), 3);
+    }
+    for (int x = 5; x <= 7; x++) {
+      for (int z = 5; z <= 7; z++) {
+        world.setBlock(
+            context.absolutePos(new BlockPos(x, 6, z)),
+            Blocks.OAK_LEAVES.defaultBlockState(),
+            3);
+      }
+    }
+    BlockPos origin = context.absolutePos(new BlockPos(6, 7, 6));
+    Preparation state = new Preparation();
+    state.begin(StartTime.NOON, StartWeather.CLEAR, StarterKit.TRAVELLER, true);
+    ServerPlayer player = mockPlayer(context);
+    player.getInventory().clearContent();
+    player.setPos(origin.getX(), origin.getY(), origin.getZ());
+    Optional<Component> notice = state.deliverKit(player);
+    context.assertTrue(notice.isEmpty(), "A camp beneath the canopy must not warn");
+    context.assertTrue(
+        Compat.respawnPosition(player) != null
+            && Compat.respawnPosition(player).getY() == origin.getY() - 6,
+        "The camp was not built on the floor beneath the canopy");
+    context.assertTrue(
+        player.getInventory().isEmpty(), "The kit went to the inventory, not the crate");
     context.succeed();
   }
 
