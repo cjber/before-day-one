@@ -7,7 +7,6 @@ pluginManagement {
         maven { url 'https://maven.kikugie.dev/releases' }
         gradlePluginPortal()
         maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
-        mavenCentral()
     }
 }
 
@@ -34,11 +33,19 @@ stonecutter {
 
 rootProject.name = 'before-day-one'
 
+// Maven Central rate-limits GitHub runners, and a 429 fails the build even for a dependency Central does
+// not host. Its Google mirror answers instead, including where a plugin such as Loom adds Central itself.
+def centralMirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
 gradle.beforeProject { project ->
+    project.repositories.withType(MavenArtifactRepository).configureEach { repository ->
+        if (repository.url.host == 'repo.maven.apache.org') {
+            repository.url = centralMirror
+        }
+    }
     project.repositories {
         maven {
             name = 'MavenCentralMirror'
-            url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+            url = centralMirror
         }
     }
 }
