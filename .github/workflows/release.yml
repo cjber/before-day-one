@@ -387,27 +387,37 @@ jobs:
           MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
+          status="no token or project id"
           if [ -n "$MODRINTH_TOKEN" ] && [ -n "$MODRINTH_PROJECT_ID" ]; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-            response=$(curl -fsS -A "cjber/${GITHUB_REPOSITORY#*/} release workflow" -H "Authorization: $MODRINTH_TOKEN" \
-              "https://api.modrinth.com/v2/project/$MODRINTH_PROJECT_ID/version")
-            count=$(jq -r --arg v "$VERSION" '
-              [ $v + "+1.20.1-fabric", $v + "+1.20.1-forge", $v + "+1.21.1-fabric", $v + "+1.21.1-neoforge",
-                $v + "+1.21.11-fabric", $v + "+1.21.11-neoforge", $v + "+26.4.1-fabric", $v + "+26.4.1-neoforge" ] as $expected
-              | map(.version_number) as $got
-              | [$expected[] | select(. as $e | $got | index($e))] | length
-            ' <<< "$response")
-            if [ "$count" -eq 8 ]; then
-              echo "held=true" >> "$GITHUB_OUTPUT"
-              echo "Modrinth already holds $VERSION; skipping its upload."
-            elif [ "$count" -gt 0 ]; then
-              echo "::error::Modrinth already holds $count of 8 files for $VERSION; refusing a partial upload. Resolve the held files, then re-run."
-              exit 1
-            else
-              echo "held=false" >> "$GITHUB_OUTPUT"
-            fi
+            # Only a live project may be written to; an unreadable status counts as not live.
+            status=$(curl -fsS -A "cjber/${GITHUB_REPOSITORY#*/} release workflow" -H "Authorization: $MODRINTH_TOKEN" \
+              "https://api.modrinth.com/v2/project/$MODRINTH_PROJECT_ID" | jq -r .status) || status=
+          fi
+          case "${status:-unreadable}" in
+            approved|unlisted|private|archived) ;;
+            *)
+              echo "::notice::Modrinth upload skipped: project status is '${status:-unreadable}'."
+              echo "present=false" >> "$GITHUB_OUTPUT"
+              exit 0
+              ;;
+          esac
+          echo "present=true" >> "$GITHUB_OUTPUT"
+          response=$(curl -fsS -A "cjber/${GITHUB_REPOSITORY#*/} release workflow" -H "Authorization: $MODRINTH_TOKEN" \
+            "https://api.modrinth.com/v2/project/$MODRINTH_PROJECT_ID/version")
+          count=$(jq -r --arg v "$VERSION" '
+            [ $v + "+1.20.1-fabric", $v + "+1.20.1-forge", $v + "+1.21.1-fabric", $v + "+1.21.1-neoforge",
+              $v + "+1.21.11-fabric", $v + "+1.21.11-neoforge", $v + "+26.4.1-fabric", $v + "+26.4.1-neoforge" ] as $expected
+            | map(.version_number) as $got
+            | [$expected[] | select(. as $e | $got | index($e))] | length
+          ' <<< "$response")
+          if [ "$count" -eq 8 ]; then
+            echo "held=true" >> "$GITHUB_OUTPUT"
+            echo "Modrinth already holds $VERSION; skipping its upload."
+          elif [ "$count" -gt 0 ]; then
+            echo "::error::Modrinth already holds $count of 8 files for $VERSION; refusing a partial upload. Resolve the held files, then re-run."
+            exit 1
           else
-            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "held=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Publish 1.20.1 fabric on Modrinth
         if: steps.modrinth.outputs.present == 'true' && steps.modrinth.outputs.held != 'true'
@@ -525,15 +535,3 @@ jobs:
           loaders: neoforge
           game-versions: 26.4.1
           java: 25
-      - name: Submit the Modrinth project for review
-        if: steps.modrinth.outputs.present == 'true'
-        env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
-        run: |
-          api="https://api.modrinth.com/v2/project/$MODRINTH_PROJECT_ID"
-          status=$(curl -fsS -A "cjber/${GITHUB_REPOSITORY#*/} release workflow" -H "Authorization: $MODRINTH_TOKEN" "$api" | jq -r .status)
-          if [ "$status" = draft ]; then
-            curl -fsS -X PATCH -A "cjber/${GITHUB_REPOSITORY#*/} release workflow" -H "Authorization: $MODRINTH_TOKEN" \
-              -H 'Content-Type: application/json' -d '{"status":"processing"}' "$api"
-          fi
