@@ -9,6 +9,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.RespawnAnchorBlock;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.ServerLevelData;
 //? if >=1.21 {
@@ -208,6 +209,9 @@ public final class Preparation extends SavedData {
             : Optional.empty();
     if (bedroll.isPresent()) {
       BedrollBlock.setRespawn(player, bedroll.get());
+      if (bedroll.get().getY() < player.blockPosition().getY() - Camp.MAX_STEP) {
+        moveBesideBedroll(world, player, bedroll.get());
+      }
       return Optional.empty();
     }
     if (kit != StarterKit.NONE) {
@@ -219,6 +223,16 @@ public final class Preparation extends SavedData {
     String key =
         kit == StarterKit.NONE ? "beforedayone.camp.skipped" : "beforedayone.camp.skipped.kit";
     return Optional.of(Component.translatable(key));
+  }
+
+  private static void moveBesideBedroll(
+      ServerLevel world, ServerPlayer player, BlockPos bedroll) {
+    RespawnAnchorBlock.findStandUpPosition(player.getType(), world, bedroll)
+        .ifPresent(
+            pos -> {
+              player.teleportTo(pos.x, pos.y, pos.z);
+              player.resetFallDistance();
+            });
   }
 
   public interface Session {

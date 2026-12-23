@@ -281,6 +281,20 @@ public final class PreparationTests {
     //?}
   }
 
+  @SuppressWarnings("unchecked")
+  private static void addFabricRegistrySyncChannel(Connection connection) {
+    try {
+      Class<?> holder = Class.forName("net.fabricmc.fabric.impl.networking.ChannelInfoHolder");
+      if (holder.isInstance(connection)) {
+        ((java.util.Collection<Object>)
+                holder.getMethod("getPendingChannelsNames").invoke(connection))
+            .add(Ids.of("fabric", "registry/sync/direct"));
+      }
+    } catch (ReflectiveOperationException ignored) {
+      // Forge has no Fabric channel registry.
+    }
+  }
+
   private static ServerPlayer mockPlayer(GameTestHelper context) {
     //? if >=1.21 {
     return context.makeMockServerPlayerInLevel();
@@ -293,6 +307,7 @@ public final class PreparationTests {
             world,
             new GameProfile(UUID.randomUUID(), "test-mock-player"));
     Connection connection = new Connection(PacketFlow.SERVERBOUND);
+    addFabricRegistrySyncChannel(connection);
     new EmbeddedChannel(connection);
     server.getPlayerList().placeNewPlayer(connection, player);
     return player;
@@ -405,6 +420,9 @@ public final class PreparationTests {
     Optional<Component> builtNotice = state.deliverKit(camper);
     context.assertTrue(builtNotice.isEmpty(), "A built camp must not warn");
     context.assertTrue(
+        camper.blockPosition().equals(at),
+        "The player moved even though the camp was at their level");
+    context.assertTrue(
         camper.getInventory().isEmpty(), "The kit went to the inventory despite a camp");
     context.assertTrue(
         Compat.respawnPosition(camper) != null, "The camp did not set the respawn point");
@@ -444,12 +462,42 @@ public final class PreparationTests {
     player.setPos(origin.getX(), origin.getY(), origin.getZ());
     Optional<Component> notice = state.deliverKit(player);
     context.assertTrue(notice.isEmpty(), "A camp beneath the canopy must not warn");
+    BlockPos bedroll = Compat.respawnPosition(player);
     context.assertTrue(
-        Compat.respawnPosition(player) != null
-            && Compat.respawnPosition(player).getY() == origin.getY() - 6,
+        bedroll != null && bedroll.getY() == origin.getY() - 6,
         "The camp was not built on the floor beneath the canopy");
     context.assertTrue(
+        Math.abs(player.getY() - (origin.getY() - 6)) < 0.01,
+        "The player was left above the camp: " + player.getY());
+    context.assertTrue(
+        Math.abs(player.blockPosition().getX() - bedroll.getX())
+                + Math.abs(player.blockPosition().getZ() - bedroll.getZ())
+            <= 2,
+        "The player was not moved beside the bedroll");
+    context.assertTrue(player.fallDistance == 0.0, "The move started a fall");
+    context.assertTrue(
         player.getInventory().isEmpty(), "The kit went to the inventory, not the crate");
+
+    fill(context, 0, 12, Blocks.AIR);
+    fill(context, 0, 0, Blocks.STONE);
+    fill(context, 1, 10, Blocks.AIR);
+    world.setBlock(
+        context.absolutePos(new BlockPos(6, 6, 6)), Blocks.OAK_LOG.defaultBlockState(), 3);
+    BlockPos branch = context.absolutePos(new BlockPos(6, 7, 6));
+    Preparation branchState = new Preparation();
+    branchState.begin(StartTime.NOON, StartWeather.CLEAR, StarterKit.TRAVELLER, true);
+    ServerPlayer branchPlayer = mockPlayer(context);
+    branchPlayer.getInventory().clearContent();
+    branchPlayer.setPos(branch.getX(), branch.getY(), branch.getZ());
+    Optional<Component> branchNotice = branchState.deliverKit(branchPlayer);
+    context.assertTrue(branchNotice.isEmpty(), "A camp beneath an exposed branch must not warn");
+    BlockPos branchBedroll = Compat.respawnPosition(branchPlayer);
+    context.assertTrue(
+        branchBedroll != null
+            && branchBedroll.getY() == branch.getY() - 6
+            && Math.abs(branchPlayer.getY() - (branch.getY() - 6)) < 0.01,
+        "A camp beneath an exposed branch did not put the player on the floor");
+    context.assertTrue(branchPlayer.fallDistance == 0.0, "The move from the branch started a fall");
     context.succeed();
   }
 
