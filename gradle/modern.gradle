@@ -42,3 +42,14 @@ if (stonecutter.current.version == '26.4.1') {
         }
     }
 }
+
+// Gradle runs on Java 25 or newer for Stonecutter. Tests and game runs for a Minecraft version that
+// targets an older Java use that Java, the one its players have.
+def cellProps = new Properties()
+rootProject.file("versions/${stonecutter.current.version}/gradle.properties").withInputStream { cellProps.load(it) }
+def targetJava = Integer.parseInt(cellProps.java_version)
+if (targetJava < 25) {
+    def launcher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(targetJava) }
+    tasks.withType(Test).configureEach { javaLauncher = launcher }
+    tasks.withType(JavaExec).configureEach { javaLauncher = launcher }
+}

@@ -125,7 +125,7 @@ You need Java 17 for 1.20.1, Java 21 for 1.21.1 and 1.21.11, or Java 25 for 26.4
 
 ## Build from source
 
-Use JDK 21 for 1.20.1 to 1.21.11 and JDK 25 for 26.4.1 with the Gradle wrapper. All eight cells build from one source tree with [Stonecutter](https://stonecutter.kikugie.dev/) and Architectury Loom. Build and test one cell at a time, for example `./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.1:test :fabric:1.21.1:build :fabric:1.21.1:runGameTest`; the jar lands in `fabric/versions/1.21.1/build/libs/`. Project paths are `:fabric:<version>`, `:forge:1.20.1` and `:neoforge:<version>` for the cells in the table above.
+Run Gradle on JDK 25 or newer, with JDK 17 for 1.20.1 and JDK 21 for 1.21.1 and 1.21.11 also installed: tests and game runs use the Java each Minecraft version targets. All eight cells build from one source tree with [Stonecutter](https://stonecutter.kikugie.dev/) and Architectury Loom. Build and test one cell at a time, for example `./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.1:test :fabric:1.21.1:build :fabric:1.21.1:runGameTest`; the jar lands in `fabric/versions/1.21.1/build/libs/`. Project paths are `:fabric:<version>`, `:forge:1.20.1` and `:neoforge:<version>` for the cells in the table above.
 
 ```sh
 ./gradlew spotlessApply

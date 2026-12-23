@@ -1,6 +1,6 @@
 # Contributing
 
-Use a Java 25 or newer JVM to run Gradle and JDK 17 for the game. Clone this repository and run:
+Run Gradle on JDK 25 or newer, with JDK 17 for 1.20.1 and JDK 21 for 1.21.1 and 1.21.11 also installed: tests and game runs use the Java each Minecraft version targets. Clone this repository and run:
 
 ```sh
 ./gradlew spotlessCheck build runGametest
