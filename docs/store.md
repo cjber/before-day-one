@@ -30,7 +30,7 @@ Create a single-player Survival world. Before Day One opens as you join and hold
 
 The preparation screen over the frozen world.
 
-If you choose **Save and Quit to Title** before starting, your choices stay with the save and the preparation screen returns when you reopen it. Opening the world to LAN is blocked while the world is frozen, then works again after you start. Existing worlds and dedicated servers are left alone.
+If you choose **Save and Quit to Title** before starting, your choices stay with the save and the preparation screen returns when you reopen it. Opening the world to LAN is blocked while the world is frozen, then works again after you start. Existing worlds are left alone, and dedicated servers do not run the preparation.
 
 ## Starting conditions
 
@@ -112,7 +112,7 @@ Choose **Mod settings** on the preparation screen to open the Before Day One set
 
 Fabric versions need Fabric API; Forge and NeoForge need only their loader.
 
-- Single-player only. The preparation screen and frozen world start only for a new single-player Survival world. Dedicated servers and existing worlds run normally.
+- Preparation starts only in new single-player Survival worlds. A server or LAN world that runs the mod needs it on every player's client too, since the mod adds the Supply Crate and Bedroll blocks. Existing worlds are left alone.
 - Opening the world to LAN is blocked while frozen and works after **Start Survival**.
 - Preparation state and choices are stored in the save with defaults if missing. Removing the mod leaves worlds loadable, though Supply Crates and Bedrolls already placed disappear from the world.
 - Mod Menu is optional. It adds the **Before Day One settings** entry to Mod Menu's mod list; the same screen is available from **Mod settings** on the preparation screen.

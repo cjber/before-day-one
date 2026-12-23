@@ -83,6 +83,11 @@ public final class NeoForgeGameTests {
         environment,
         "camp_builds_on_the_floor_beneath_a_leaf_canopy",
         test::campBuildsOnTheFloorBeneathALeafCanopy);
+    register(
+        event,
+        environment,
+        "vanilla_client_is_refused_with_a_message",
+        test::vanillaClientIsRefusedWithAMessage);
   }
 
   @SuppressWarnings({"rawtypes", "unchecked"})

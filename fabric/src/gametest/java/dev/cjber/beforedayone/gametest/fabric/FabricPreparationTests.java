@@ -113,4 +113,11 @@ public final class FabricPreparationTests {
   public void campBuildsOnTheFloorBeneathALeafCanopy(GameTestHelper helper) {
     test.campBuildsOnTheFloorBeneathALeafCanopy(helper);
   }
+
+  //? if >=1.21.1 && <1.21.11 {
+  @net.minecraft.gametest.framework.GameTest(template = "fabric-gametest-api-v1:empty", timeoutTicks = 100)
+  public void vanillaClientIsRefusedWithAMessage(GameTestHelper helper) {
+    test.vanillaClientIsRefusedWithAMessage(helper);
+  }
+  //?}
 }

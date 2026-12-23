@@ -1,6 +1,7 @@
 package dev.cjber.beforedayone.gametest;
 
 import dev.cjber.beforedayone.BedrollBlock;
+import dev.cjber.beforedayone.BeforeDayOne;
 import dev.cjber.beforedayone.Camp;
 import dev.cjber.beforedayone.Compat;
 import dev.cjber.beforedayone.Ids;
@@ -21,6 +22,9 @@ import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
+//? if >=1.21.1 {
+import net.minecraft.network.protocol.common.ServerboundPongPacket;
+//?}
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -30,6 +34,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+//? if >=1.21.1 {
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
+//?}
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.DyeColor;
@@ -444,6 +452,38 @@ public final class PreparationTests {
         player.getInventory().isEmpty(), "The kit went to the inventory, not the crate");
     context.succeed();
   }
+
+  //? if >=1.21.1 {
+  public void vanillaClientIsRefusedWithAMessage(GameTestHelper context) {
+    MinecraftServer server = context.getLevel().getServer();
+    GameProfile profile = new GameProfile(UUID.randomUUID(), "vanilla-test-client");
+    Connection connection = new Connection(PacketFlow.SERVERBOUND);
+    EmbeddedChannel channel = new EmbeddedChannel(connection);
+    try {
+      ServerConfigurationPacketListenerImpl listener =
+          new ServerConfigurationPacketListenerImpl(
+              server, connection, CommonListenerCookie.createInitial(profile, false));
+      listener.startConfiguration();
+      listener.handlePong(new ServerboundPongPacket(0));
+      context.assertTrue(
+          connection.getDisconnectionDetails() != null,
+          "A vanilla client was not refused during configuration");
+      context.assertTrue(
+          connection
+              .getDisconnectionDetails()
+              .reason()
+              .getString()
+              .equals(BeforeDayOne.CLIENT_REQUIRED.getString()),
+          "Unexpected refusal message: "
+              + connection.getDisconnectionDetails().reason().getString());
+    } finally {
+      if (channel.isOpen()) {
+        channel.close();
+      }
+    }
+    context.succeed();
+  }
+  //?}
 
   public void crateKeepsItemsThroughSaveAndMining(GameTestHelper context) {
     ServerLevel world = context.getLevel();
