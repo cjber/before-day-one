@@ -110,6 +110,7 @@ if (versionProps.getProperty('client_gametest') == 'true') {
                 source sourceSets.clientGametest
                 runDir clientGametestDir.absolutePath
                 property 'fabric.client.gametest', ''
+                property 'fabric.client.gametest.modid', 'beforedayone_client_test'
                 programArgs '--width', '1600', '--height', '900'
             }
         }
