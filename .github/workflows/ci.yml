@@ -69,7 +69,7 @@ jobs:
           fi
       - name: Check for pack metadata warnings
         run: |
-          if grep -F "Couldn't load beforedayone" gradle.log; then
+          if grep -E "Couldn't load (mod/)?beforedayone" gradle.log; then
             echo "::error::The game logged invalid pack metadata for the mod"
             exit 1
           fi
