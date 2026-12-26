@@ -88,6 +88,43 @@ if (versionProps.getProperty('capture') == 'true') {
     }
 }
 
+// Fabric's client game tests exist from 1.21.4, so they run on the cells that set client_gametest.
+if (versionProps.getProperty('client_gametest') == 'true') {
+    def clientGametestDir = layout.buildDirectory.dir('run/clientGametest').get().asFile
+    sourceSets {
+        clientGametest {
+            compileClasspath += sourceSets.main.output + configurations.compileClasspath
+            runtimeClasspath += output + sourceSets.main.output + compileClasspath + configurations.runtimeClasspath
+        }
+    }
+    loom {
+        mods {
+            beforedayone_client_test {
+                sourceSet sourceSets.clientGametest
+            }
+        }
+        runs {
+            clientGametest {
+                client()
+                name 'Before Day One Client Game Test'
+                source sourceSets.clientGametest
+                runDir clientGametestDir.absolutePath
+                property 'fabric.client.gametest', ''
+                property 'fabric.client.gametest.modid', 'beforedayone_client_test'
+            }
+        }
+    }
+    tasks.withType(JavaExec).configureEach {
+        if (name == 'runClientGametest') {
+            doFirst {
+                delete clientGametestDir
+                clientGametestDir.mkdirs()
+                new File(clientGametestDir, 'options.txt').text = 'soundCategory_master:0.0\n'
+            }
+        }
+    }
+}
+
 def commonProject = rootProject.project(":${minecraftVersion}")
 def commonGametest = stonecutter.current.isActive
     ? rootProject.file('src/gametest')

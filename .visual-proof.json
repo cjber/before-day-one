@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "01c83c8f34d8cd8715abcdb140f47d60d23c6593e04182fd7a8d1369830d1035",
+  "input_digest": "4471c21081ab9089c4323d78d2ae065e9e9aa5d5b1cd6694a2a94c2e079a67a7",
   "digest_scheme": 3,
-  "source_commit": "a7b340cf97cd9c2208cf383b7d6a5879ba0c4305",
+  "source_commit": "69e874ff6aedbe7acdad265b85e00b9996cf431a",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/before-day-one/actions/runs/51371651595",
-    "finished_at": "2026-12-23T15:48:02Z"
+    "where": "https://github.com/cjber/before-day-one/actions/runs/51987320635",
+    "finished_at": "2026-12-26T18:17:26Z"
   },
   "review": {
-    "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-23T15:56:39Z",
+    "reviewer": "model:claude-opus-5-6",
+    "reviewed_at": "2026-12-26T18:20:15Z",
     "coverage": {
       "verdict": "pass",
       "note": "The gallery covers frozen preparation, the camp and crate, starting choices, kits, presets, rule editing and defaults."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/camp-crate.png",
       "kind": "capture",
-      "sha256": "b49446df1686fcdb6e1af9eab20709860eaca05d0769538ece8e80a8ad7f97ab",
+      "sha256": "cd83d73df76228246f1a9263c20a0a400804b708a30854ed329d86a1871b6218",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/lead.png",
       "kind": "capture",
-      "sha256": "4887f8729dc94d6d6149786cd314f21e3e86b1557e816cd1314e5d1bc54c73cb",
+      "sha256": "7646a048fc7abdcf98b3520ffb0cd567f32890883f0f1157d0abf588398006d2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The camp at sunset shows the campfire, bedroll and crate around the player with nothing cut off."
+      "note": "The camp at sunrise shows the campfire, bedroll and crate around the player with nothing cut off."
     },
     {
       "path": "docs/screenshots/preparation.png",
       "kind": "capture",
-      "sha256": "c767742a5f2e6c43d5abb1910e90a5ae7f4fa26ddc2aa47ded4741c362f783c4",
+      "sha256": "0ef5fd15c352c690fbc73ee659c3d85dc38f536d6d2df004395763ba2a23b897",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The frozen world behind the preparation panel, with every choice readable."
+      "note": "The preparation panel has crisp edges over the clear frozen cherry grove, with every choice readable."
     },
     {
       "path": "docs/screenshots/rule-presets.png",
       "kind": "capture",
-      "sha256": "f19692d3d8df32f60cb8324ace433bf53eb99012b9af188019cf69630f232060",
+      "sha256": "aa219c363e1910400684981dbf76b24286677d799bf08b27c5c00e892350999c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The three presets with readable descriptions and Builder rules applied."
+      "note": "The three presets with readable descriptions and Builder rules applied, over the clear frozen world."
     },
     {
       "path": "docs/screenshots/settings.png",
       "kind": "capture",
-      "sha256": "7dd178093725ca68abaeb4150396dea90781df1096c001ba1b05033ad918c9f9",
+      "sha256": "1d02c7aab4740bc68558cacadcf95bada424366517b2617b46b06ba331e8eab4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The mod settings panel with each default readable and aligned."
+      "note": "The mod settings panel with each default readable and aligned, over the clear frozen world."
     },
     {
       "path": "docs/screenshots/starter-kit.png",
       "kind": "capture",
-      "sha256": "5cc3c5fe6ce969dccf2a7c0dd264e0d9ffcbd7061ca48cc5c22562d699113731",
+      "sha256": "2bb43128e30be21a4629e47210f5d95b0c114f899a65ae30590f759f327a550e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The Traveller kit choices and its item row."
+      "note": "The Traveller kit selected with its bread, torches, planks and compass in a hotbar."
     },
     {
       "path": "docs/screenshots/starting-conditions.png",
       "kind": "capture",
-      "sha256": "bcf15f5687b5283acb81870c0f10ca191603d4218dfecb79d09cd0808a4e0bc7",
+      "sha256": "2a73e376de5d5a18ea3166eeaeade09d7c976f7c760d64e9a41c1e0d59d04133",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Sunset start, clear weather and the starting camp turned on."
+      "note": "Sunset start, clear weather and the starting camp turned on, with the sunset sky visible behind the panel."
     },
     {
       "path": "docs/screenshots/world-rules.png",
       "kind": "capture",
-      "sha256": "fe8f243e6f7d96ad8827e9f01985603e93c5e5b8a1456088ce4bb6417469395a",
+      "sha256": "5b61db2faef481aeeb860d307f27ef43a49fb8cc210d46e555fecfdf3454ef04",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -144,7 +144,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The game rules editor over the frozen world."
+      "note": "The game's own rule editor over the frozen world."
     },
     {
       "path": "media/icon-400.png",

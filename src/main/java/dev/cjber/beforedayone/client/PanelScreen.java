@@ -1,5 +1,6 @@
 package dev.cjber.beforedayone.client;
 
+import dev.cjber.beforedayone.Ids;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntConsumer;
@@ -7,6 +8,7 @@ import java.util.function.Supplier;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 
 /** A screen whose rows sit in one centred panel, with the world visible around it. */
@@ -14,6 +16,8 @@ abstract class PanelScreen extends Screen {
   static final int TEXT_COLOUR = 0xFFE0E0E0;
   static final int BUTTON_HEIGHT = 20;
   private static final int WIDE_BUTTON_WIDTH = 200;
+  private static final ResourceLocation PANEL_TEXTURE =
+      Ids.of("minecraft", "textures/gui/social_interactions.png");
   private final Screen parent;
   private final List<PanelLayout.Row> rows = new ArrayList<>();
   private final List<IntConsumer> placers = new ArrayList<>();
@@ -135,46 +139,60 @@ abstract class PanelScreen extends Screen {
 
   protected void paintOverlay(UiCanvas canvas) {}
 
+  // From 1.21 the game itself draws the background each frame, and a second draw crashes 1.21.11.
   //? if >=26.4.1 {
   /*@Override
-  public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor graphics) {
-    UiCanvas canvas = new UiCanvas(graphics);
+  public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor graphics) {
     if (minecraft.level == null) {
-      extractBackground(graphics);
-    } else {
-      canvas.fill(0, 0, width, height, 0x40101010);
+      super.extractBackground(graphics);
     }
-    canvas.nineSliced(
-        PANEL_TEXTURE, layout.x(), layout.y(), layout.width(), layout.height(), 8, 236, 34, 1, 1);
+    paintPanel(new UiCanvas(graphics));
+  }
+
+  @Override
+  public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor graphics) {
     super.extractRenderState(graphics);
-    for (int i = 0; i < rows.size(); i++) {
-      RowPainter painter = painters.get(i);
-      if (painter != null) {
-        painter.paint(canvas, layout.rowY(i));
-      }
-    }
-    paintOverlay(canvas);
+    paintRows(new UiCanvas(graphics));
   }
   *///?} else {
-  private static final net.minecraft.resources.ResourceLocation PANEL_TEXTURE =
-      dev.cjber.beforedayone.Ids.of("minecraft", "textures/gui/social_interactions.png");
+  //? if >=1.21 {
+  @Override
+  public void renderBackground(
+      net.minecraft.client.gui.GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+    if (minecraft.level == null) {
+      super.renderBackground(graphics, mouseX, mouseY, delta);
+    }
+    paintPanel(new UiCanvas(graphics, mouseX, mouseY));
+  }
+  //?} else {
+  /*@Override
+  public void renderBackground(net.minecraft.client.gui.GuiGraphics graphics) {
+    if (minecraft.level == null) {
+      super.renderBackground(graphics);
+    }
+    paintPanel(new UiCanvas(graphics, 0, 0));
+  }
+  *///?}
 
   @Override
   public void render(
       net.minecraft.client.gui.GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-    UiCanvas canvas = new UiCanvas(graphics, mouseX, mouseY);
-    if (minecraft.level == null) {
-      //? if <1.21 {
-      /*renderBackground(graphics);
-      *///?} else {
-      renderBackground(graphics, mouseX, mouseY, delta);
-      //?}
-    } else {
+    //? if <1.21
+    /*renderBackground(graphics);*/
+    super.render(graphics, mouseX, mouseY, delta);
+    paintRows(new UiCanvas(graphics, mouseX, mouseY));
+  }
+  //?}
+
+  private void paintPanel(UiCanvas canvas) {
+    if (minecraft.level != null) {
       canvas.fill(0, 0, width, height, 0x40101010);
     }
     canvas.nineSliced(
         PANEL_TEXTURE, layout.x(), layout.y(), layout.width(), layout.height(), 8, 236, 34, 1, 1);
-    super.render(graphics, mouseX, mouseY, delta);
+  }
+
+  private void paintRows(UiCanvas canvas) {
     for (int i = 0; i < rows.size(); i++) {
       RowPainter painter = painters.get(i);
       if (painter != null) {
@@ -183,10 +201,4 @@ abstract class PanelScreen extends Screen {
     }
     paintOverlay(canvas);
   }
-  //?}
-
-  //? if >=26.4.1 {
-  /*private static final net.minecraft.resources.Identifier PANEL_TEXTURE =
-      dev.cjber.beforedayone.Ids.of("minecraft", "textures/gui/social_interactions.png");
-  *///?}
 }

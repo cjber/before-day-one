@@ -15,6 +15,7 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 - Collecting wool teaches the Bedroll recipe and planks teach the Supply Crate recipe, so both can be made under limited crafting.
 - A starting camp on a tree now builds on the ground below the leaves or an exposed branch and starts you beside the camp on that ground. A camp that cannot be built says so in chat instead of silently moving the kit to your inventory.
 - Clients without the mod are told to install it when joining a server that runs Before Day One, instead of being dropped with a packet decode error.
+- Opening the settings from the mod list on the title screen no longer crashes on 1.21.11 and 26.4.1, and panels stay sharp on 1.21.1.
 
 ## [1.1.0] - 2026-12-18
 
