@@ -8,7 +8,7 @@ Before Day One is a multiloader mod for Minecraft 1.20.1, 1.21.1, 1.21.11 and 26
 ./gradlew spotlessApply                      # format (google-java-format)
 ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.1:test :fabric:1.21.1:build :fabric:1.21.1:runGameTest  # one cell: compile, unit tests, jar, headless game tests
 ./gradlew :fabric:1.21.1:runClient           # the game with the mod loaded
-xvfb-run -a ./gradlew :fabric:1.21.11:runClientGametest  # draws every mod screen in a real client (1.21.11 and 26.4.1)
+xvfb-run -n "$((400 + RANDOM % 400))" -a ./gradlew :fabric:1.21.11:runClientGametest  # draws every mod screen in a real client (1.21.11 and 26.4.1)
 scripts/capture.sh                           # rebuild docs/screenshots on Xvfb with muted audio from a fixed seed world
 ```
 
