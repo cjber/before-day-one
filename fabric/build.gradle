@@ -109,8 +109,6 @@ if (versionProps.getProperty('client_gametest') == 'true') {
                 name 'Before Day One Client Game Test'
                 source sourceSets.clientGametest
                 runDir clientGametestDir.absolutePath
-                // Keep the default small window. The client and server tick together, and the server
-                // stops loading chunks when a software-drawn frame takes longer than a tick.
                 property 'fabric.client.gametest', ''
                 property 'fabric.client.gametest.modid', 'beforedayone_client_test'
             }

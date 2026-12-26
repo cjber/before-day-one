@@ -5,6 +5,7 @@ import dev.cjber.beforedayone.client.BeforeDayOneClient;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.client.gui.screens.TitleScreen;
 
 /**
@@ -22,6 +23,10 @@ public final class ScreenTests implements FabricClientGameTest {
     context.clickScreenButton("gui.done");
     context.waitForScreen(TitleScreen.class);
 
+    // The client and server tick together, and a server that is behind skips its chunk tasks unless
+    // it sprints. Without this the world never loads where a frame takes longer than a tick.
+    ServerLifecycleEvents.SERVER_STARTED.register(
+        server -> server.tickRateManager().requestGameToSprint(Integer.MAX_VALUE));
     try (TestSingleplayerContext world = context.worldBuilder().create()) {
       for (int ticks = 0; !context.tryClickScreenButton("beforedayone.starting"); ticks++) {
         if (ticks == ClientGameTestContext.DEFAULT_TIMEOUT) {

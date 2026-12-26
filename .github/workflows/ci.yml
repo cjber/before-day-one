@@ -72,6 +72,8 @@ jobs:
         if: matrix.loader == 'fabric' && (matrix.minecraft == '1.21.11' || matrix.minecraft == '26.4.1')
         env:
           ALSOFT_DRIVERS: "null"
+          # 26.4.1 asks for an sRGB window, which this Xvfb offers through EGL but not GLX.
+          SDL_VIDEO_FORCE_EGL: "1"
         run: xvfb-run -n "$((400 + RANDOM % 400))" -a -s "-screen 0 1600x900x24" ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g ${{ matrix.project }}:runClientGametest
       - name: Collect the tested mod
         run: |
