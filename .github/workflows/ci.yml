@@ -67,18 +67,20 @@ jobs:
             echo "::error::Expected at least 10 mod game tests and all of them passed; got mod_tests=$mod_tests passed=$passed"
             exit 1
           fi
+      # Fabric's client game tests need 1.21.4 or newer. They draw each screen in a real client.
+      - name: Run the client game tests
+        if: matrix.loader == 'fabric' && (matrix.minecraft == '1.21.11' || matrix.minecraft == '26.4.1')
+        env:
+          ALSOFT_DRIVERS: "null"
+        run: |
+          set -o pipefail
+          xvfb-run -a -s "-screen 0 1600x900x24" ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g ${{ matrix.project }}:runClientGametest 2>&1 | tee -a gradle.log
       - name: Check for pack metadata warnings
         run: |
           if grep -E "Couldn't load (mod/)?beforedayone" gradle.log; then
             echo "::error::The game logged invalid pack metadata for the mod"
             exit 1
           fi
-      # Fabric's client game tests need 1.21.4 or newer. They draw each screen in a real client.
-      - name: Run the client game tests
-        if: matrix.loader == 'fabric' && (matrix.minecraft == '1.21.11' || matrix.minecraft == '26.4.1')
-        env:
-          ALSOFT_DRIVERS: "null"
-        run: xvfb-run -a -s "-screen 0 1600x900x24" ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g ${{ matrix.project }}:runClientGametest
       - name: Collect the tested mod
         run: |
           mkdir -p dist
