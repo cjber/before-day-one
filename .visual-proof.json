@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "07d195a159736ed667cba237a89ccc947dff99627691894d97673210d041082f",
+  "input_digest": "4471c21081ab9089c4323d78d2ae065e9e9aa5d5b1cd6694a2a94c2e079a67a7",
   "digest_scheme": 3,
-  "source_commit": "49c241bede526770602182b92b45ed0d44315f8f",
+  "source_commit": "69e874ff6aedbe7acdad265b85e00b9996cf431a",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/before-day-one/actions/runs/51981431211",
-    "finished_at": "2026-12-26T17:27:35Z"
+    "where": "https://github.com/cjber/before-day-one/actions/runs/51987320635",
+    "finished_at": "2026-12-26T18:17:26Z"
   },
   "review": {
     "reviewer": "model:claude-opus-5-6",
-    "reviewed_at": "2026-12-26T17:29:17Z",
+    "reviewed_at": "2026-12-26T18:20:15Z",
     "coverage": {
       "verdict": "pass",
       "note": "The gallery covers frozen preparation, the camp and crate, starting choices, kits, presets, rule editing and defaults."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/camp-crate.png",
       "kind": "capture",
-      "sha256": "62028e6b40050955d7d47c066eea5003622bef957d4d2bddc608ec233cd4d301",
+      "sha256": "cd83d73df76228246f1a9263c20a0a400804b708a30854ed329d86a1871b6218",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/lead.png",
       "kind": "capture",
-      "sha256": "12f6d6edc8621f8b8455a6160786df989b8349b20bdd20b1a187b4773b642723",
+      "sha256": "7646a048fc7abdcf98b3520ffb0cd567f32890883f0f1157d0abf588398006d2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/preparation.png",
       "kind": "capture",
-      "sha256": "8bd7979b5fa41ac46f4d15c0b0cc2046e4b694f25abeff2371a53f986198df0f",
+      "sha256": "0ef5fd15c352c690fbc73ee659c3d85dc38f536d6d2df004395763ba2a23b897",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -69,7 +69,7 @@
     {
       "path": "docs/screenshots/rule-presets.png",
       "kind": "capture",
-      "sha256": "0e3e0e0c76f0188cf7ff779d469a39673ee72a03dc57e36b7d69f6afd53ecfb9",
+      "sha256": "aa219c363e1910400684981dbf76b24286677d799bf08b27c5c00e892350999c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -85,7 +85,7 @@
     {
       "path": "docs/screenshots/settings.png",
       "kind": "capture",
-      "sha256": "fc197c885c66be738fdc095410122a5dd4b5abc839526611545d391de313e5ca",
+      "sha256": "1d02c7aab4740bc68558cacadcf95bada424366517b2617b46b06ba331e8eab4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/starter-kit.png",
       "kind": "capture",
-      "sha256": "e207366576e958984b5a19527c69398517f8cb844c8d48828f1dc2de723bdd77",
+      "sha256": "2bb43128e30be21a4629e47210f5d95b0c114f899a65ae30590f759f327a550e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -117,7 +117,7 @@
     {
       "path": "docs/screenshots/starting-conditions.png",
       "kind": "capture",
-      "sha256": "801ceb7afeaae07e7f463b077ab71b57071304e44fa7d2c859f8f49956184533",
+      "sha256": "2a73e376de5d5a18ea3166eeaeade09d7c976f7c760d64e9a41c1e0d59d04133",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -133,7 +133,7 @@
     {
       "path": "docs/screenshots/world-rules.png",
       "kind": "capture",
-      "sha256": "049241ef80d16441ff304813eb926229e6ca0e341400a6e19a0ee192bcd3c605",
+      "sha256": "5b61db2faef481aeeb860d307f27ef43a49fb8cc210d46e555fecfdf3454ef04",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
