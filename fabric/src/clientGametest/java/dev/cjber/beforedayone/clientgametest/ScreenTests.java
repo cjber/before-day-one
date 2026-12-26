@@ -23,7 +23,10 @@ public final class ScreenTests implements FabricClientGameTest {
     context.waitForScreen(TitleScreen.class);
 
     try (TestSingleplayerContext world = context.worldBuilder().create()) {
-      while (!context.tryClickScreenButton("beforedayone.starting")) {
+      for (int ticks = 0; !context.tryClickScreenButton("beforedayone.starting"); ticks++) {
+        if (ticks == ClientGameTestContext.DEFAULT_TIMEOUT) {
+          throw new AssertionError("The preparation screen did not open");
+        }
         context.waitTick();
       }
       shootAndClose(context, "world-starting");
