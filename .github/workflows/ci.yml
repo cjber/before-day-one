@@ -74,7 +74,7 @@ jobs:
           ALSOFT_DRIVERS: "null"
         run: |
           set -o pipefail
-          xvfb-run -a -s "-screen 0 1600x900x24" ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g ${{ matrix.project }}:runClientGametest 2>&1 | tee -a gradle.log
+          xvfb-run -n "$((400 + RANDOM % 400))" -a -s "-screen 0 1600x900x24" ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g ${{ matrix.project }}:runClientGametest 2>&1 | tee -a gradle.log
       - name: Check for pack metadata warnings
         run: |
           if grep -E "Couldn't load (mod/)?beforedayone" gradle.log; then
