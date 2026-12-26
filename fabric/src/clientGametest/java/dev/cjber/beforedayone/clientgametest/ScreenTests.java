@@ -1,0 +1,60 @@
+package dev.cjber.beforedayone.clientgametest;
+
+import dev.cjber.beforedayone.Preparation;
+import dev.cjber.beforedayone.client.BeforeDayOneClient;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.gui.screens.TitleScreen;
+
+/**
+ * Draws every panel screen, first from the title screen as a mod list opens it, then in a world.
+ */
+@SuppressWarnings("UnstableApiUsage")
+public final class ScreenTests implements FabricClientGameTest {
+  private static final int SCREEN_TICKS = 5;
+
+  @Override
+  public void runTest(ClientGameTestContext context) {
+    context.waitForScreen(TitleScreen.class);
+    context.setScreen(() -> BeforeDayOneClient.configScreen(new TitleScreen()));
+    shoot(context, "title-settings");
+    context.clickScreenButton("gui.done");
+    context.waitForScreen(TitleScreen.class);
+
+    try (TestSingleplayerContext world = context.worldBuilder().create()) {
+      while (!context.tryClickScreenButton("beforedayone.starting")) {
+        context.waitTick();
+      }
+      shootAndClose(context, "world-starting");
+      open(context, "beforedayone.kit", "world-kit");
+      open(context, "beforedayone.presets", "world-presets");
+      open(context, "beforedayone.mods", "world-settings");
+      shoot(context, "world-preparation");
+      context.clickScreenButton("beforedayone.start");
+      context.waitForScreen(null);
+      world
+          .getServer()
+          .runOnServer(server -> {
+            if (Preparation.of(server).isPreparing()) {
+              throw new AssertionError("Start left the world in preparation");
+            }
+          });
+    }
+  }
+
+  private static void open(ClientGameTestContext context, String button, String shot) {
+    context.clickScreenButton(button);
+    shootAndClose(context, shot);
+  }
+
+  private static void shootAndClose(ClientGameTestContext context, String shot) {
+    shoot(context, shot);
+    context.clickScreenButton("gui.done");
+  }
+
+  private static void shoot(ClientGameTestContext context, String shot) {
+    context.waitTicks(SCREEN_TICKS);
+    context.takeScreenshot(shot);
+  }
+}
