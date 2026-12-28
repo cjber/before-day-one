@@ -4,6 +4,8 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-29
+
 ### Changed
 
 - Runs on Minecraft 1.20.1 (Fabric and Forge), 1.21.1 (Fabric and NeoForge), 1.21.11 (Fabric and NeoForge) and 26.4.1 (Fabric and NeoForge) from one build, with a jar for each Minecraft version and loader.
