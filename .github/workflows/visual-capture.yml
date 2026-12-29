@@ -28,7 +28,7 @@ jobs:
             25
           cache: gradle
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-      - uses: cjber/forever-core/.github/actions/mod-visual-proof@0a5560df4f0a27473a20e74bc038625c9ddd40d3 # main
+      - uses: cjber/forever-core/.github/actions/mod-visual-proof@e73e1df8fe221920d96906e3a442262cb8dacb78 # main
         with:
           mode: capture
         env:

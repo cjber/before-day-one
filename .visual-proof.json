@@ -1,8 +1,8 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "e78a254003d136af419f66b0760dfec9a2fee350b0881da99866fd67b4bbc226",
-  "digest_scheme": 3,
+  "input_digest": "d4f84e6c5dccb68629a61c3ffc4080b0dc0af424eb72674af2ab822161743e2a",
+  "digest_scheme": 4,
   "source_commit": "74b026b6ee64b5d48ad9db7c14c5efad15c33e75",
   "capture": {
     "script": "scripts/capture.sh",
