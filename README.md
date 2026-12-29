@@ -121,7 +121,7 @@ Fabric versions need Fabric API; Forge and NeoForge need only their loader.
 
 ## Install
 
-You need Java 17 for 1.20.1, Java 21 for 1.21.1 and 1.21.11, or Java 25 for 26.4.1. Download the jar for your Minecraft version and loader from [Modrinth](https://modrinth.com/mod/before-day-one) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/before-day-one). On Fabric you also need Fabric Loader 0.20.1 or newer and [Fabric API](https://modrinth.com/mod/fabric-api); Forge and NeoForge need only their loader. Put the jar, and Fabric API on Fabric, in your `mods` folder. Mod Menu is optional.
+You need Java 17 for 1.20.1, Java 21 for 1.21.1 and 1.21.11, or Java 25 for 26.4.1. Download the jar for your Minecraft version and loader from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/before-day-one). On Fabric you also need Fabric Loader 0.20.1 or newer and [Fabric API](https://modrinth.com/mod/fabric-api); Forge and NeoForge need only their loader. Put the jar, and Fabric API on Fabric, in your `mods` folder. Mod Menu is optional.
 
 ## Build from source
 
