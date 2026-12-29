@@ -1,7 +1,6 @@
 {
   "name": "Before Day One",
   "curseforge_project_id": 1879286,
-  "modrinth_project_id": "NWtTdmnv",
   "summary": "Freezes a new Survival world at spawn while you choose its rules, start time, weather and starter kit, then starts day one at an optional camp with a Supply Crate and Bedroll.",
   "categories": [
     "game-mechanics",
