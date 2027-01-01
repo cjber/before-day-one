@@ -33,6 +33,10 @@ bin/
 run/
 logs/
 
+# capture candidates (generated per run for review, never part of the gallery)
+
+media/candidates/
+
 # java
 
 hs_err_*.log
