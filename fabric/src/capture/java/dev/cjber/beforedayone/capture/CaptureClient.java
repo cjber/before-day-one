@@ -411,6 +411,7 @@ public final class CaptureClient implements ClientModInitializer {
     }
     client.getWindow().setWindowed(1600, 900);
     client.options.pauseOnLostFocus = false;
+    client.options.showAutosaveIndicator().set(false);
     client.options.renderDistance().set(VIEW_DISTANCE);
     client.options.hideGui = true;
     // Torch smoke reads as black specks in a still image.
