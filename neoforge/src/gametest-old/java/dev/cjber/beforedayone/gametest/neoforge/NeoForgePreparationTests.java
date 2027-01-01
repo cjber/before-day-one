@@ -68,6 +68,11 @@ public final class NeoForgePreparationTests {
   }
 
   @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
+  public void treeStartMovesPlayerWithinTwoBlocks(GameTestHelper helper) {
+    test.treeStartMovesPlayerWithinTwoBlocks(helper);
+  }
+
+  @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
   public void vanillaClientIsRefusedWithAMessage(GameTestHelper helper) {
     test.vanillaClientIsRefusedWithAMessage(helper);
   }

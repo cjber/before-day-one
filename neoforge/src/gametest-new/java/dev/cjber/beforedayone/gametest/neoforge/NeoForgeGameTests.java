@@ -86,6 +86,11 @@ public final class NeoForgeGameTests {
     register(
         event,
         environment,
+        "tree_start_moves_player_within_two_blocks",
+        test::treeStartMovesPlayerWithinTwoBlocks);
+    register(
+        event,
+        environment,
         "vanilla_client_is_refused_with_a_message",
         test::vanillaClientIsRefusedWithAMessage);
   }

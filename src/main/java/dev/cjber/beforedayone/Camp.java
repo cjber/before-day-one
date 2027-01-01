@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Builds the camp beside the player: a Supply Crate holding the kit, a Bedroll and a campfire. */
 public final class Camp {
-  static final int MAX_STEP = 2;
+  private static final int MAX_STEP = 2;
 
   private Camp() {}
 
@@ -72,14 +72,17 @@ public final class Camp {
     throw new IllegalStateException("The crate is full");
   }
 
+  static boolean isOnTree(ServerLevel world, BlockPos origin) {
+    BlockState below = world.getBlockState(origin.below());
+    return below.is(BlockTags.LEAVES) || below.is(BlockTags.LOGS);
+  }
+
   private static int groundY(ServerLevel world, BlockPos origin) {
-    BlockPos below = origin.below();
-    BlockState belowState = world.getBlockState(below);
-    if (!belowState.is(BlockTags.LEAVES) && !belowState.is(BlockTags.LOGS)) {
+    if (!isOnTree(world, origin)) {
       return origin.getY();
     }
     int minY = Compat.minY(world);
-    for (int y = below.getY(); y >= minY; y--) {
+    for (int y = origin.getY() - 1; y >= minY; y--) {
       BlockState state = world.getBlockState(new BlockPos(origin.getX(), y, origin.getZ()));
       boolean passable =
           state.is(BlockTags.LEAVES)
