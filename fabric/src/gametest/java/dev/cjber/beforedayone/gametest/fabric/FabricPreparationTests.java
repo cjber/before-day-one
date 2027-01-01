@@ -200,6 +200,15 @@ public final class FabricPreparationTests {
   *///?} else {
   @net.minecraft.gametest.framework.GameTest(template = "fabric-gametest-api-v1:empty", timeoutTicks = 100)
   //?}
+  public void treeStartMovesPlayerWithinTwoBlocks(GameTestHelper helper) {
+    test.treeStartMovesPlayerWithinTwoBlocks(helper);
+  }
+
+  //? if >=1.21.11 {
+  /*@net.fabricmc.fabric.api.gametest.v1.GameTest(maxTicks = 100, environment = "beforedayone_test:default")
+  *///?} else {
+  @net.minecraft.gametest.framework.GameTest(template = "fabric-gametest-api-v1:empty", timeoutTicks = 100)
+  //?}
   public void vanillaClientIsRefusedWithAMessage(GameTestHelper helper) {
     //? if <1.21 {
     /*refuseVanillaClient(helper);

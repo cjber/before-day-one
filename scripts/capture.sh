@@ -31,10 +31,11 @@ case "$scenes" in
 esac
 rm -rf run/saves/bd-capture
 rm -f run/config/before-dayone.json
-mkdir -p run/screenshots run/logs docs/screenshots
+mkdir -p run/screenshots run/logs docs/screenshots media/candidates
 for shot in "${shots[@]}"; do
   rm -f "run/screenshots/${shot}.png"
 done
+rm -f run/screenshots/lead-alt.png media/candidates/lead-alt.png
 
 pid=
 cleanup() {
@@ -74,4 +75,9 @@ for shot in "${shots[@]}"; do
   fi
   mv "run/screenshots/${shot}.png" "docs/screenshots/${shot}.png"
 done
-echo "Captured ${shots[*]}"
+if [ ! -s run/screenshots/lead-alt.png ]; then
+  echo "Missing capture run/screenshots/lead-alt.png" >&2
+  exit 1
+fi
+mv run/screenshots/lead-alt.png media/candidates/lead-alt.png
+echo "Captured ${shots[*]} (plus candidate media/candidates/lead-alt.png)"

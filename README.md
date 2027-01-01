@@ -8,7 +8,7 @@ Before Day One freezes a new single-player Survival world at spawn while you cho
 
 Turn on **Starting camp** under Starting conditions and day one begins at a small camp instead of an inventory full of items. When you choose **Start Survival**, the mod builds a lit campfire, a Supply Crate holding your starter kit and a Bedroll within a few blocks of you, on the flattest ground it can find. If you spawn on a tree or an exposed branch, the camp is built on the ground below and you start beside it. If the ground around you is too steep or too wet, you get a chat message and the kit goes into your inventory as usual.
 
-![The player at a camp on a cherry grove ridge at sunrise, with a lit campfire, a Supply Crate and a red Bedroll on the grass.](docs/screenshots/lead.png)
+![A camp on a cherry grove ridge at sunrise, with a lit campfire, a Supply Crate and a red Bedroll on the grass.](docs/screenshots/lead.png)
 
 The camp at the first sunrise: a campfire, a Supply Crate and a Bedroll.
 
@@ -28,7 +28,7 @@ Right-click the Bedroll to set your respawn point to it. It works at any time of
 
 Create a single-player Survival world. Before Day One opens as you join and holds the world before it ticks: time, weather, crops, mobs, block updates and player timers stay where they are while you use the screens. Chunks and terrain still load around you, so you can see the world you will start in. Nothing changes until you choose **Start Survival**.
 
-![The preparation screen over a frozen cherry grove, showing Day one: Noon, Clear, Traveller kit above the preparation buttons.](docs/screenshots/preparation.png)
+![The preparation screen over a frozen cherry grove, showing Day one: Noon, Clear, Traveller kit, Camp on above the preparation buttons.](docs/screenshots/preparation.png)
 
 The preparation screen over the frozen world.
 

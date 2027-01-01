@@ -361,9 +361,7 @@ setblock 679 111 -752 pink_petals[flower_amount=2]
 setblock 678 111 -749 short_grass
 setblock 678 111 -753 pink_petals[flower_amount=4]
 setblock 683 111 -752 pink_petals[flower_amount=4]
-setblock 683 111 -751 short_grass
 setblock 683 111 -755 pink_petals[flower_amount=4]
-setblock 686 111 -751 short_grass
 setblock 680 111 -752 pink_petals[flower_amount=4]
 setblock 687 111 -753 pink_petals[flower_amount=4]
 setblock 681 111 -754 pink_petals[flower_amount=2]

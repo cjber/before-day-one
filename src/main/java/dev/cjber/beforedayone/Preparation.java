@@ -203,13 +203,12 @@ public final class Preparation extends SavedData {
    */
   public Optional<Component> deliverKit(ServerPlayer player) {
     ServerLevel world = Compat.serverLevel(player);
+    BlockPos origin = player.blockPosition();
     Optional<BlockPos> bedroll =
-        camp
-            ? Camp.build(world, player.blockPosition(), StarterKitItems.stacks(kit))
-            : Optional.empty();
+        camp ? Camp.build(world, origin, StarterKitItems.stacks(kit)) : Optional.empty();
     if (bedroll.isPresent()) {
       BedrollBlock.setRespawn(player, bedroll.get());
-      if (bedroll.get().getY() < player.blockPosition().getY() - Camp.MAX_STEP) {
+      if (Camp.isOnTree(world, origin)) {
         moveBesideBedroll(world, player, bedroll.get());
       }
       return Optional.empty();

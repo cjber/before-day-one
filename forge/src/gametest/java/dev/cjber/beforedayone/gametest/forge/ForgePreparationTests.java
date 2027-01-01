@@ -99,6 +99,11 @@ public final class ForgePreparationTests {
   }
 
   @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
+  public void treeStartMovesPlayerWithinTwoBlocks(GameTestHelper helper) {
+    test.treeStartMovesPlayerWithinTwoBlocks(helper);
+  }
+
+  @net.minecraft.gametest.framework.GameTest(template = "empty", timeoutTicks = 100)
   public void vanillaClientIsRefusedWithAMessage(GameTestHelper context) {
     MinecraftServer server = context.getLevel().getServer();
     GameProfile profile = new GameProfile(UUID.randomUUID(), "vanilla-test-client");

@@ -4,6 +4,10 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Fixed
+
+- Starting on leaves or an exposed branch with a starting camp now moves you beside the bedroll even when the bedroll is within two blocks of your starting height.
+
 ## [1.2.0] - 2026-12-29
 
 ### Changed

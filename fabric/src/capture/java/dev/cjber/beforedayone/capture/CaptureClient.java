@@ -6,6 +6,7 @@ import dev.cjber.beforedayone.client.BeforeDayOneClient;
 import java.io.File;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.List;
 import java.util.Locale;
 import java.util.function.Predicate;
 import net.fabricmc.api.ClientModInitializer;
@@ -14,10 +15,14 @@ import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.ParticleStatus;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.CycleButton;
+import net.minecraft.client.gui.components.events.ContainerEventHandler;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.client.tutorial.TutorialSteps;
 import net.minecraft.core.BlockPos;
@@ -56,9 +61,14 @@ public final class CaptureClient implements ClientModInitializer {
   private static final Viewpoint CHERRY_VALLEY = new Viewpoint(672.5, 122, -735.5, 290, 5);
   private static final Viewpoint FLOWER_LAKE = new Viewpoint(576.5, 84, -527.5, 180, 5);
   private static final Viewpoint WEST_COAST = new Viewpoint(576.5, 83, -495.5, 50, 10);
+  // Two sunrise angles over the camp: LEAD_CAMERA is the gallery lead, LEAD_ALT_CAMERA is a
+  // second candidate saved outside the gallery for comparison.
   private static final CaptureCamera LEAD_CAMERA =
-      new CaptureCamera(new Vec3(677, 113.6, -745), -130, 12);
+      new CaptureCamera(new Vec3(679.6, 112.5, -747.5), -134, 8);
+  private static final CaptureCamera LEAD_ALT_CAMERA =
+      new CaptureCamera(new Vec3(678.2, 112.4, -749.2), -109, 8);
   private static final int LEAD_FOV = 50;
+  private static final int RULE_ROW_HEIGHT = 24;
   private static final Viewpoint LEAD_SPOT = new Viewpoint(683.5, 111, -751.5, -40, 0);
   // The camp pieces sit two blocks from the player's block: crate east, bedroll south.
   private static final BlockPos LEAD_CRATE = new BlockPos(685, 111, -752);
@@ -129,6 +139,7 @@ public final class CaptureClient implements ClientModInitializer {
     shoot("rule-presets");
     press("gui.done");
     press("beforedayone.rules");
+    scrollWorldRules();
     shoot("world-rules");
     press("gui.cancel");
 
@@ -171,21 +182,9 @@ public final class CaptureClient implements ClientModInitializer {
                 && client.level.getBlockState(LEAD_BEDROLL).is(ModBlocks.bedroll));
     // Starting Survival sets the Midnight clock, so the dawn is set once it has applied.
     command("function beforedayone_capture:lead_light");
-    then(
-        "lead camera",
-        5,
-        client -> {
-          // A teleport turns only the head; the body keeps its old yaw.
-          LocalPlayer player = client.player;
-          player.setYBodyRot(player.getYRot());
-          player.setYHeadRot(player.getYRot());
-          player.yRotO = player.getYRot();
-          client.options.setCameraType(CameraType.THIRD_PERSON_BACK);
-          client.options.fov().set(LEAD_FOV);
-          LEAD_CAMERA.activate();
-          return true;
-        });
-    awaitTerrain();
+    frameLead("lead alt camera", LEAD_ALT_CAMERA);
+    shoot("lead-alt");
+    frameLead("lead camera", LEAD_CAMERA);
     shoot("lead");
     then(
         "open the crate",
@@ -208,6 +207,44 @@ public final class CaptureClient implements ClientModInitializer {
           return true;
         });
     shoot("camp-crate");
+  }
+
+  private void frameLead(String name, CaptureCamera camera) {
+    then(
+        name,
+        5,
+        client -> {
+          // First-person with hideGui hides both the player model and the first-person arm.
+          client.options.setCameraType(CameraType.FIRST_PERSON);
+          client.options.fov().set(LEAD_FOV);
+          camera.activate();
+          return true;
+        });
+    awaitTerrain();
+  }
+
+  private void scrollWorldRules() {
+    then(
+        "scroll world rules",
+        5,
+        client -> {
+          if (!(client.screen instanceof EditGameRulesScreen screen)) {
+            return false;
+          }
+          AbstractSelectionList<?> list = findRuleList(screen);
+          if (list == null) {
+            return false;
+          }
+          int index = ruleRowIndex(list, GameRules.RULE_KEEPINVENTORY.getDescriptionId());
+          if (index < 0) {
+            return false;
+          }
+          // Place Keep inventory after death on the third visible row with whole rows top to
+          // bottom (2 GUI px margin at both scissor edges on the 1600x900 capture window).
+          list.setScrollAmount((index - 2) * RULE_ROW_HEIGHT + 2);
+          parkCursor(client);
+          return true;
+        });
   }
 
   private void tick(Minecraft client) {
@@ -374,6 +411,7 @@ public final class CaptureClient implements ClientModInitializer {
     }
     client.getWindow().setWindowed(1600, 900);
     client.options.pauseOnLostFocus = false;
+    client.options.showAutosaveIndicator().set(false);
     client.options.renderDistance().set(VIEW_DISTANCE);
     client.options.hideGui = true;
     // Torch smoke reads as black specks in a still image.
@@ -401,6 +439,36 @@ public final class CaptureClient implements ClientModInitializer {
     client.getTutorial().setStep(TutorialSteps.NONE);
     client.getToasts().clear();
     client.gui.getChat().clearMessages(true);
+  }
+
+  private static AbstractSelectionList<?> findRuleList(Screen screen) {
+    for (GuiEventListener child : screen.children()) {
+      if (child instanceof AbstractSelectionList<?> list) {
+        return list;
+      }
+    }
+    return null;
+  }
+
+  private static int ruleRowIndex(AbstractSelectionList<?> list, String descriptionId) {
+    String label = Component.translatable(descriptionId).getString();
+    List<?> entries = list.children();
+    for (int i = 0; i < entries.size(); i++) {
+      if (entries.get(i) instanceof ContainerEventHandler row && rowHasRule(row, label)) {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  private static boolean rowHasRule(ContainerEventHandler row, String label) {
+    for (GuiEventListener child : row.children()) {
+      if (child instanceof CycleButton<?> button
+          && button.createDefaultNarrationMessage().getString().contains(label)) {
+        return true;
+      }
+    }
+    return false;
   }
 
   private static Button findButton(Screen screen, Component label) {

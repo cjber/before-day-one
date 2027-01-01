@@ -501,6 +501,96 @@ public final class PreparationTests {
     context.succeed();
   }
 
+  public void treeStartMovesPlayerWithinTwoBlocks(GameTestHelper context) {
+    fill(context, 0, 0, Blocks.STONE);
+    fill(context, 1, 10, Blocks.AIR);
+    ServerLevel world = context.getLevel();
+    BlockPos trunk = context.absolutePos(new BlockPos(6, 1, 6));
+    for (int y = 0; y < 3; y++) {
+      world.setBlock(trunk.above(y), Blocks.OAK_LOG.defaultBlockState(), 3);
+    }
+    for (int x = 5; x <= 7; x++) {
+      for (int z = 5; z <= 7; z++) {
+        world.setBlock(
+            context.absolutePos(new BlockPos(x, 4, z)),
+            Blocks.OAK_LEAVES.defaultBlockState(),
+            3);
+      }
+    }
+    for (int x = 5; x <= 7; x++) {
+      for (int z = 8; z <= 10; z++) {
+        for (int y = 1; y <= 2; y++) {
+          world.setBlock(
+              context.absolutePos(new BlockPos(x, y, z)),
+              Blocks.STONE.defaultBlockState(),
+              3);
+        }
+      }
+    }
+    BlockPos treeOrigin = context.absolutePos(new BlockPos(6, 5, 6));
+    Preparation treeState = new Preparation();
+    treeState.begin(StartTime.NOON, StartWeather.CLEAR, StarterKit.BUILDER, true);
+    ServerPlayer treePlayer = mockPlayer(context);
+    try {
+      treePlayer.getInventory().clearContent();
+      treePlayer.setPos(treeOrigin.getX(), treeOrigin.getY(), treeOrigin.getZ());
+      Optional<Component> treeNotice = treeState.deliverKit(treePlayer);
+      context.assertTrue(treeNotice.isEmpty(), "A camp below a canopy must not warn");
+      BlockPos treeBedroll = Compat.respawnPosition(treePlayer);
+      context.assertTrue(
+          treeBedroll != null && treeBedroll.getY() == treeOrigin.getY() - 2,
+          "Expected the bedroll two blocks below the canopy: " + treeBedroll);
+      context.assertTrue(
+          Math.abs(treePlayer.getY() - treeBedroll.getY()) < 0.01,
+          "The player stayed on the leaves: " + treePlayer.getY());
+      context.assertTrue(
+          Math.abs(treePlayer.blockPosition().getX() - treeBedroll.getX())
+                  + Math.abs(treePlayer.blockPosition().getZ() - treeBedroll.getZ())
+              <= 2,
+          "The player was not moved beside the bedroll");
+      context.assertTrue(treePlayer.fallDistance == 0.0, "The move started a fall");
+      context.assertTrue(
+          treePlayer.getInventory().isEmpty(), "The kit went to the inventory, not the crate");
+    } finally {
+      world.getServer().getPlayerList().remove(treePlayer);
+    }
+
+    fill(context, 0, 10, Blocks.AIR);
+    fill(context, 0, 0, Blocks.STONE);
+    for (int x = 5; x <= 7; x++) {
+      for (int z = 5; z <= 7; z++) {
+        for (int y = 1; y <= 2; y++) {
+          world.setBlock(
+              context.absolutePos(new BlockPos(x, y, z)),
+              Blocks.STONE.defaultBlockState(),
+              3);
+        }
+      }
+    }
+    BlockPos groundOrigin = context.absolutePos(new BlockPos(6, 3, 6));
+    Preparation groundState = new Preparation();
+    groundState.begin(StartTime.NOON, StartWeather.CLEAR, StarterKit.BUILDER, true);
+    ServerPlayer groundPlayer = mockPlayer(context);
+    try {
+      groundPlayer.getInventory().clearContent();
+      groundPlayer.setPos(groundOrigin.getX(), groundOrigin.getY(), groundOrigin.getZ());
+      Optional<Component> groundNotice = groundState.deliverKit(groundPlayer);
+      context.assertTrue(groundNotice.isEmpty(), "A camp on sloped ground must not warn");
+      BlockPos groundBedroll = Compat.respawnPosition(groundPlayer);
+      context.assertTrue(
+          groundBedroll != null && groundBedroll.getY() == groundOrigin.getY() - 2,
+          "Expected the bedroll two blocks below the player: " + groundBedroll);
+      context.assertTrue(
+          groundPlayer.blockPosition().equals(groundOrigin),
+          "The player moved from ordinary ground: " + groundPlayer.blockPosition());
+      context.assertTrue(
+          groundPlayer.getInventory().isEmpty(), "The kit went to the inventory, not the crate");
+    } finally {
+      world.getServer().getPlayerList().remove(groundPlayer);
+    }
+    context.succeed();
+  }
+
   //? if >=1.21.1 {
   public void vanillaClientIsRefusedWithAMessage(GameTestHelper context) {
     MinecraftServer server = context.getLevel().getServer();
