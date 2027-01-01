@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "d4f84e6c5dccb68629a61c3ffc4080b0dc0af424eb72674af2ab822161743e2a",
+  "input_digest": "bb38dfbe3de4e538397ee35b11d2b964e44d06b56587b5cf48848de9f5f67fd8",
   "digest_scheme": 4,
-  "source_commit": "74b026b6ee64b5d48ad9db7c14c5efad15c33e75",
+  "source_commit": "06673a4a83aacea7dc5344c73da3237d1d454ccd",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/before-day-one/actions/runs/51987444222",
-    "finished_at": "2026-12-26T18:16:31Z"
+    "where": "https://github.com/cjber/before-day-one/actions/runs/53196449365",
+    "finished_at": "2027-01-01T20:43:28Z"
   },
   "review": {
     "reviewer": "model:claude-opus-5-6",
-    "reviewed_at": "2026-12-26T18:20:15Z",
+    "reviewed_at": "2027-01-01T20:45:21Z",
     "coverage": {
       "verdict": "pass",
-      "note": "The gallery covers frozen preparation, the camp and crate, starting choices, kits, presets, rule editing and defaults."
+      "note": "The lead shows the camp, Supply Crate and Bedroll; the others show the crate contents, frozen preparation screen, starting conditions, starter kits, rule presets, world rules and settings. Every feature section in the README has an image and none are near-duplicates."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/camp-crate.png",
       "kind": "capture",
-      "sha256": "4843f42dd579bede3871b5856aa4e0f01adece113e240465ccc967ccff54049b",
+      "sha256": "ec9fe26a89404c9d49282aa540ed34c8b734bb61475ad8932fe3fbef6b95147e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The Supply Crate lists the Builder kit in readable slots over the dimmed camp."
+      "note": "Supply Crate screen with the Builder kit in the first six slots: oak planks 32, cobblestone 32, stone pickaxe, stone axe, crafting table, torches 8. Inventory empty, counts readable, campfire and bedroll dimmed behind the panel."
     },
     {
       "path": "docs/screenshots/lead.png",
       "kind": "capture",
-      "sha256": "72ecde46abec2c9f21a8dab8fb6f47742ce79c8118597fa4ed1e47b4ffd6a5dd",
+      "sha256": "6a7b5289d288b351c28d1a4180a2479bd4ea452d007ad43e0a8933cf0c7f64cb",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The camp at sunrise shows the campfire, bedroll and crate around the player with nothing cut off."
+      "note": "Camp at sunrise on a cherry grove ridge: lit campfire left, Supply Crate and red Bedroll right, all large and uncut, no player or HUD. All three read at 300 px. A smoke puff sits beside the flames but the fire stays clear. Chosen over lead-alt.png, whose bedroll is smaller and nearly edge-on and whose frame has cut-off branches and a dirt bank."
     },
     {
       "path": "docs/screenshots/preparation.png",
       "kind": "capture",
-      "sha256": "386861444985e884d92a2336baffd884d6000f3ec33aea4decd420028853b46b",
+      "sha256": "e7f93e9222bc122ce383fa215df6f99ef92744569623fc9bcdb0b6f7df125097",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The preparation panel has crisp edges over the clear frozen cherry grove, with every choice readable."
+      "note": "Before Day One panel over a cherry grove: 'Your world is frozen while you prepare.', 'Day one: Noon, Clear, Traveller kit, Camp on' and seven aligned buttons from Starting conditions to Save and Quit to Title. Matches the alt text."
     },
     {
       "path": "docs/screenshots/rule-presets.png",
       "kind": "capture",
-      "sha256": "f4a7b581eedca7967f24afa71201773ee9fecaaf693663a5f89902fc6d302e10",
+      "sha256": "2762d1c9161562f278e9471adaed14b17522cd88b94838fa153b4e319affc9a1",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The three presets with readable descriptions and Builder rules applied, over the clear frozen world."
+      "note": "Rule presets panel with 'Applied: Builder rules' outlined. The Default, Builder and Challenging descriptions wrap beside their buttons, inside the panel."
     },
     {
       "path": "docs/screenshots/settings.png",
       "kind": "capture",
-      "sha256": "b52b31a5aa91047578976652642855f124ad1c6fb5999dc8950ea3cd0d2288a4",
+      "sha256": "1e51e375951a03506d7d078552f96ccc31159d3b3e3dd2d42913d3a7f7499d9c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The mod settings panel with each default readable and aligned, over the clear frozen world."
+      "note": "Before Day One settings panel: Prepare new worlds On, Noon, Clear, Traveller kit, Default starting camp Off and Done, all centred and readable. Matches the alt text and the 'Defaults for new worlds' caption."
     },
     {
       "path": "docs/screenshots/starter-kit.png",
       "kind": "capture",
-      "sha256": "f1152136f255d294532613b7cfebf18b801a1a6ca9ebba49e51e92543275b537",
+      "sha256": "fe8df2769e42a091e1fdfa910e88c11e719b9557bc0633ca37bf67310669941f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The Traveller kit selected with its bread, torches, planks and compass in a hotbar."
+      "note": "Starter kit panel with Traveller kit outlined and a hotbar preview of bread 4, torches 8, planks 16 and a compass, matching the README table. Four kit buttons and the item line are whole."
     },
     {
       "path": "docs/screenshots/starting-conditions.png",
       "kind": "capture",
-      "sha256": "3312a38643393e6afd7a22998f5c198bc2785e739bc2e571145a6c6d26539196",
+      "sha256": "57e65e525c583b1a7f13c250f2dab6f73d7d3155c2258313ce8cc69bcf2c04a0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Sunset start, clear weather and the starting camp turned on, with the sunset sky visible behind the panel."
+      "note": "Starting conditions panel with Day starts: Sunset, Weather: Clear and Starting camp: On. The low sun and orange horizon behind it show the chosen time, as the caption says."
     },
     {
       "path": "docs/screenshots/world-rules.png",
       "kind": "capture",
-      "sha256": "a1026b204ed0cb06740faeb9a2e77d21d91518f5affd3c237491cb890c278b57",
+      "sha256": "43ae0894dc1ea48decb01b1eb3348cd5acfec81cceb86f770458a1d32bd85fec",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -144,7 +144,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The game's own rule editor over the frozen world."
+      "note": "The game's Edit Game Rules list with 'Keep inventory after death' ON as the whole third row, as the caption says. No row is cut by the list edge and no autosave message is on screen."
     },
     {
       "path": "media/icon-400.png",
@@ -153,7 +153,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "The roped brown crate and red bedroll stay distinct on the blue ground with sharp pixel edges."
+      "note": "Pixel-art Supply Crate tied with rope and a strapped red bedroll in front, dark outlines on plain navy. Both shapes stay distinct at 64 px. The subject sits slightly up and left, with clear margins on every side."
     }
   ]
 }
