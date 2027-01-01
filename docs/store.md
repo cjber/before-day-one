@@ -2,7 +2,7 @@
 
 Before Day One freezes a new single-player Survival world at spawn while you choose its rules, start time, weather and starter kit, then starts day one when you are ready. Turn on a starting camp and you wake beside a campfire, a Supply Crate holding your kit and a Bedroll.
 
-![The player at a camp on a cherry grove ridge at sunrise, with a lit campfire, a Supply Crate and a red Bedroll on the grass.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/lead.png)
+![A camp on a cherry grove ridge at sunrise, with a lit campfire, a Supply Crate and a red Bedroll on the grass.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/lead.png)
 
 ## A starting camp
 
@@ -26,7 +26,7 @@ Right-click the Bedroll to set your respawn point to it. It works at any time of
 
 Create a single-player Survival world. Before Day One opens as you join and holds the world before it ticks: time, weather, crops, mobs, block updates and player timers stay where they are while you use the screens. Chunks and terrain still load around you, so you can see the world you will start in. Nothing changes until you choose **Start Survival**.
 
-![The preparation screen over a frozen cherry grove, showing Day one: Noon, Clear, Traveller kit above the preparation buttons.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/preparation.png)
+![The preparation screen over a frozen cherry grove, showing Day one: Noon, Clear, Traveller kit, Camp on above the preparation buttons.](https://raw.githubusercontent.com/cjber/before-day-one/main/docs/screenshots/preparation.png)
 
 The preparation screen over the frozen world.
 
